@@ -3,27 +3,38 @@
 import React, { useState, useEffect } from 'react';
 import { Share2, Link2, Send, Check } from 'lucide-react';
 
-export default function ShareButtons() {
+interface ShareButtonsProps {
+  url?: string;
+  text?: string;
+}
+
+export default function ShareButtons({ url, text }: ShareButtonsProps = {}) {
   const [copied, setCopied] = useState(false);
-  const [currentUrl, setCurrentUrl] = useState('');
+  const [currentUrl, setCurrentUrl] = useState(url || '');
 
   useEffect(() => {
-    setCurrentUrl(window.location.href);
-  }, []);
+    if (!url) {
+      setCurrentUrl(window.location.href);
+    }
+  }, [url]);
 
   const copyToClipboard = () => {
-    navigator.clipboard.writeText(currentUrl).then(() => {
+    const linkToCopy = url || currentUrl;
+    navigator.clipboard.writeText(linkToCopy).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     });
   };
 
   const getTwitterLink = () => {
-    return `https://twitter.com/intent/tweet?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent('Check out this awesome free utility tool!')}`;
+    const shareUrl = url || currentUrl;
+    const shareText = text || 'Check out this awesome free utility tool!';
+    return `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
   };
 
   const getWhatsAppLink = () => {
-    return `https://api.whatsapp.com/send?text=${encodeURIComponent('Check out this tool: ' + currentUrl)}`;
+    const shareUrl = url || currentUrl;
+    return `https://api.whatsapp.com/send?text=${encodeURIComponent('Check out this tool: ' + shareUrl)}`;
   };
 
   return (

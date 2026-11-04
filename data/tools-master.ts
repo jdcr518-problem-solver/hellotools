@@ -637,12 +637,12 @@ export const toolsMaster: ToolMetadata[] = [
     "title": "Currency Converter - Free Online Currency Converter | HelloTools",
     "description": "Convert between global currencies using reference exchange rates to estimate travel expenses, cross-border payments, and foreign currency values.",
     "keywords": "currency converter, money exchange rates, dollar to euro, rupee conversion, travel exchange",
-    "howToUse": "Select the starting currency, input the amount, and choose the target currency. The converted amount updates instantly using static reference exchange rates.",
+    "howToUse": "Select the starting currency, input the amount, and choose the target currency. The converted amount updates instantly using daily reference exchange rates.",
     "formula": "Amount in Target = Amount in Source * (Target Rate / Source Rate), relative to USD base.",
     "faqs": [
       {
-        "q": "Does this use real-time market rates?",
-        "a": "This tool uses offline daily reference rates. For financial transactions, always check active banking quotes."
+        "q": "Where do the exchange rates come from and how often are they updated?",
+        "a": "Rates are fetched daily from a public financial exchange rates API (open.er-api.com) and cached in your browser for 24 hours. For commercial transactions or trading, always check real-time quotes with your bank or payment provider."
       },
       {
         "q": "What is base currency?",
@@ -673,8 +673,8 @@ export const toolsMaster: ToolMetadata[] = [
     "seoHowItWorks": "The tool converts the input amount to a USD base value and multiplies it by the exchange rate coefficient of the target currency.",
     "seoFaqs": [
       {
-        "q": "Does this use real-time market rates?",
-        "a": "This tool uses offline daily reference rates. For financial transactions, always check active banking quotes."
+        "q": "Where do the exchange rates come from and how often are they updated?",
+        "a": "Rates are fetched daily from a public financial exchange rates API (open.er-api.com) and cached in your browser for 24 hours. For commercial transactions or trading, always check real-time quotes with your bank or payment provider."
       },
       {
         "q": "What is base currency?",
@@ -3721,7 +3721,7 @@ export const toolsMaster: ToolMetadata[] = [
     "seoFaqs": [
       {
         "q": "What is a good interest rate for an auto loan?",
-        "a": "For borrowers with excellent credit (720+), auto loan rates typically range from 4%–7% for new cars and 6%–9% for used cars (as of 2024). Rates increase significantly for lower credit scores — borrowers with poor credit (below 580) may face rates above 15%."
+        "a": "For borrowers with excellent credit (720+), auto loan rates typically range from 5%–7% for new cars and 7%–10% for used cars (as of 2025, sourced from Experian's State of the Automotive Finance Market report). Rates increase significantly for lower credit scores — borrowers with poor credit (below 580) may face rates above 15%."
       },
       {
         "q": "Is a longer loan term (72 or 84 months) a good idea?",

@@ -321,7 +321,14 @@ export default async function ToolPage(props: ToolPageProps) {
         {/* Right Side: Sidebar Widgets */}
         <div className="space-y-6">
           {/* Share buttons widget */}
-          <ShareButtons />
+          {resolvedParams?.slug === 'auto-loan-calculator' ? (
+            <ShareButtons 
+              url={`${baseUrl}/tools/${tool.slug}`} 
+              text="Calculate monthly car payments, total loan interest, and amortization with HelloTools Auto Loan Calculator" 
+            />
+          ) : (
+            <ShareButtons />
+          )}
 
           {/* Sidebar Advertisement placeholder (160x600, desktop only) */}
           <div className="hidden lg:block">

@@ -2,6 +2,14 @@
 
 import React, { useState, useEffect } from 'react';
 import { Percent, DollarSign, Calendar, Clock, RefreshCw } from 'lucide-react';
+import {
+  convertCurrency,
+  fetchExchangeRates,
+  STATIC_RATES,
+  SUPPORTED_CURRENCIES,
+  RATE_SOURCE_FALLBACK,
+  CurrencyRatesResult,
+} from '@/lib/currency-rates';
 
 // ==========================================
 // 1. EMI / LOAN CALCULATOR
@@ -863,28 +871,31 @@ export function CurrencyConverter() {
   const [amount, setAmount] = useState(100);
   const [fromCurrency, setFromCurrency] = useState('USD');
   const [toCurrency, setToCurrency] = useState('EUR');
-  const [converted, setConverted] = useState(0);
-
-  // Static offline conversion rates relative to 1 USD
-  const rates: Record<string, number> = {
-    USD: 1.0,
-    EUR: 0.92,
-    GBP: 0.79,
-    JPY: 156.40,
-    CAD: 1.37,
-    AUD: 1.51,
-    INR: 83.50
-  };
-
-  const calculate = () => {
-    const usdEquivalent = amount / rates[fromCurrency];
-    const targetValue = usdEquivalent * rates[toCurrency];
-    setConverted(Math.round(targetValue * 100) / 100);
-  };
+  const [ratesInfo, setRatesInfo] = useState<CurrencyRatesResult>({
+    rates: STATIC_RATES,
+    lastUpdated: '',
+    source: RATE_SOURCE_FALLBACK,
+    isStale: false,
+  });
 
   useEffect(() => {
-    calculate();
-  }, [amount, fromCurrency, toCurrency]);
+    let isMounted = true;
+    fetchExchangeRates().then((result) => {
+      if (isMounted) {
+        setRatesInfo(result);
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // Compute converted amount directly during render (zero lag, no cascading renders, SSR-safe)
+  const converted = convertCurrency(amount, fromCurrency, toCurrency, ratesInfo.rates);
+
+  const currentRate = ratesInfo.rates[fromCurrency] && ratesInfo.rates[toCurrency]
+    ? (ratesInfo.rates[toCurrency] / ratesInfo.rates[fromCurrency]).toFixed(4)
+    : '0.0000';
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -903,7 +914,7 @@ export function CurrencyConverter() {
               value={fromCurrency} onChange={(e) => setFromCurrency(e.target.value)}
               className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
             >
-              {Object.keys(rates).map(cur => <option key={cur} value={cur}>{cur}</option>)}
+              {SUPPORTED_CURRENCIES.map(cur => <option key={cur} value={cur}>{cur}</option>)}
             </select>
           </div>
           <div>
@@ -912,7 +923,7 @@ export function CurrencyConverter() {
               value={toCurrency} onChange={(e) => setToCurrency(e.target.value)}
               className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
             >
-              {Object.keys(rates).map(cur => <option key={cur} value={cur}>{cur}</option>)}
+              {SUPPORTED_CURRENCIES.map(cur => <option key={cur} value={cur}>{cur}</option>)}
             </select>
           </div>
         </div>
@@ -924,8 +935,19 @@ export function CurrencyConverter() {
           <div className="text-3xl font-extrabold text-white mt-1">
             {converted.toLocaleString(undefined, { minimumFractionDigits: 2 })} {toCurrency}
           </div>
-          <div className="text-[10px] text-white/70 mt-2">
-            Rate reference: 1 {fromCurrency} = {(rates[toCurrency] / rates[fromCurrency]).toFixed(4)} {toCurrency}
+          <div className="text-xs text-white/80 mt-2 font-medium">
+            Rate reference: 1 {fromCurrency} = {currentRate} {toCurrency}
+          </div>
+          <div className="text-[10px] text-white/60 mt-2 space-y-0.5">
+            <div>
+              Source: {ratesInfo.source}
+              {ratesInfo.lastUpdated ? ` • Updated: ${ratesInfo.lastUpdated}` : ''}
+            </div>
+            {ratesInfo.isStale && (
+              <div className="text-amber-200/90 text-[10px]">
+                Notice: Using cached/offline reference rates.
+              </div>
+            )}
           </div>
         </div>
       </div>

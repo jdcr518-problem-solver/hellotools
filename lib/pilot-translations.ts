@@ -2742,8 +2742,8 @@ export const PILOT_TRANSLATIONS: Record<string, Partial<Record<Locale, Localized
       formula: "Resultado = Importe * Tasa de Cambio",
       seoExample: "100 USD equivalen a aproximadamente 92 EUR según los tipos de cambio de mercado.",
       faqs: [
-        { q: "¿Qué fuente de datos de tipos de cambio utiliza este conversor de divisas?", a: "Utiliza tipos de cambio de mercado interbancario procedentes de fuentes financieras oficiales en tiempo real, reflejando el punto medio exacto de compra y venta internacional." },
-        { q: "¿Con qué periodicidad se actualizan las cotizaciones monetarias?", a: "Las tasas de cambio se actualizan de forma continua durante los días hábiles del mercado financiero de divisas (Forex)." },
+        { q: "¿Qué fuente de datos de tipos de cambio utiliza este conversor de divisas?", a: "Utiliza tipos de cambio de referencia obtenidos diariamente de fuentes financieras públicas (open.er-api.com), almacenados en caché en su navegador para consultas rápidas." },
+        { q: "¿Con qué periodicidad se actualizan las cotizaciones monetarias?", a: "Las cotizaciones se actualizan una vez al día según los tipos de referencia del mercado interbancario." },
         { q: "¿Se puede utilizar para viajes, facturación comercial o contabilidad?", a: "Sí, como referencia económica precisa. Para transacciones bancarias reales debe contemplarse el margen comercial aplicado por cada entidad." },
         { q: "¿Incluye este conversor comisiones bancarias o margen de diferencial?", a: "Muestra el tipo de cambio medio interbancario puro sin comisiones. Los bancos y casas de cambio aplican típicamente un margen adicional del 1% al 3%." },
         { q: "¿Qué precisión tienen los cálculos de conversión monetaria?", a: "Aplica aritmética matemática de alta precisión con hasta 4 decimales de tasa y redondeo reglamentario a 2 decimales en la divisa de destino." }
@@ -2760,8 +2760,8 @@ export const PILOT_TRANSLATIONS: Record<string, Partial<Record<Locale, Localized
       formula: "Ergebnis = Betrag * Wechselkurs",
       seoExample: "100 USD entsprechen ca. 92 EUR zum aktuellen Richtkurs.",
       faqs: [
-        { q: "Welche Datenquellen nutzt dieser Währungsrechner?", a: "Er greift auf offizielle Interbanken-Mittelkurse in Echtzeit zurück, die das reale Marktgleichgewicht zwischen Kauf- und Verkaufspreisen im Devisenhandel widerspiegeln." },
-        { q: "Wie oft werden die Währungskurse aktualisiert?", a: "Die Wechselkurse für alle Haupt- und Nebenwährungen werden an Bankarbeitstagen laufend aktualisiert." },
+        { q: "Welche Datenquellen nutzt dieser Währungsrechner?", a: "Er nutzt täglich aktualisierte Referenzwechselkurse aus öffentlich zugänglichen Finanzdatenquellen (open.er-api.com), die lokal im Browser zwischengespeichert werden." },
+        { q: "Wie oft werden die Währungskurse aktualisiert?", a: "Die Wechselkurse werden einmal täglich auf Basis offizieller Devisenreferenzkurse aktualisiert." },
         { q: "Eignet sich der Rechner für Reiseplanung und geschäftliche Kalkulationen?", a: "Ja, als verlässliche Orientierungsgrundlage für Reisebudgets, Auslandsüberweisungen und Rechnungsprüfungen." },
         { q: "Sind Wechselgebühren oder Spreads der Banken eingerechnet?", a: "Nein, es handelt sich um den reinen Devisenmittelkurs. Bei tatsächlichen Geldwechseln erheben Banken in der Regel einen Aufschlag von 1 % bis 3 %." },
         { q: "Wie genau ist die Betragskonvertierung?", a: "Die Beträge werden anhand des tagesaktuellen Devisenkurses präzise mit zwei Nachkommastellen berechnet." }
@@ -2778,8 +2778,8 @@ export const PILOT_TRANSLATIONS: Record<string, Partial<Record<Locale, Localized
       formula: "Montant Converti = Montant * Taux de Change",
       seoExample: "100 USD équivalent à environ 92 EUR.",
       faqs: [
-        { q: "Quelle est la source des taux de change de ce convertisseur ?", a: "Il s'appuie sur les cours moyens du marché interbancaire en direct, représentant la moyenne exacte entre l'offre et la demande sur le marché des devises." },
-        { q: "À quelle fréquence les cours des devises sont-ils actualisés ?", a: "Les taux sont actualisés en continu au cours des séances de négociation des devises sur les places financières mondiales." },
+        { q: "Quelle est la source des taux de change de ce convertisseur ?", a: "Il s'appuie sur des taux de change de référence obtenus quotidiennement auprès de sources financières ouvertes (open.er-api.com) et mis en cache localement." },
+        { q: "À quelle fréquence les cours des devises sont-ils actualisés ?", a: "Les taux de référence sont actualisés une fois par jour ouvrable." },
         { q: "Peut-on l'utiliser pour les voyages ou la facturation internationale ?", a: "Oui, comme référence officielle pour évaluer les coûts de conversion, établir des devis et gérer des budgets de déplacement." },
         { q: "Le convertisseur intègre-t-il les commissions de change bancaires ?", a: "Non, il présente le cours interbancaire brut. Les banques et bureaux de change appliquent généralement une marge de change comprise entre 1 % et 3 %." },
         { q: "Quelle est la précision du calcul des conversions de devises ?", a: "Le calcul applique le taux de change avec 4 décimales de précision et arrondit le montant converti aux centimes conventionnels." }
@@ -2796,8 +2796,8 @@ export const PILOT_TRANSLATIONS: Record<string, Partial<Record<Locale, Localized
       formula: "Valor Convertido = Quantia * Taxa de Câmbio",
       seoExample: "100 USD equivalem a aproximadamente R$ 500 no câmbio atual.",
       faqs: [
-        { q: "Qual a fonte das cotações utilizadas no conversor de moedas?", a: "Utiliza as cotações médias do mercado interbancário internacional em tempo real, que representam a taxa neutra entre compra e venda." },
-        { q: "Com que frequência as taxas cambiais são atualizadas?", a: "As cotações das principais moedas mundiais são atualizadas periodicamente nos dias de funcionamento do mercado financeiro global." },
+        { q: "Qual a fonte das cotações utilizadas no conversor de moedas?", a: "Utiliza as cotações de referência obtidas diariamente de fontes públicas de dados financeiros (open.er-api.com), armazenadas em cache no navegador." },
+        { q: "Com que frequência as taxas cambiais são atualizadas?", a: "As cotações das principais moedas mundiais são atualizadas uma vez ao dia com base nas taxas do mercado interbancário." },
         { q: "A ferramenta pode ser utilizada para orçamentos de viagens e negócios?", a: "Sim, como excelente balizador de preços para compras no exterior, planejamento de viagens internacionais e transações corporativas." },
         { q: "As taxas de spread bancário e IOF estão inclusas na conta?", a: "Não. A conversão reflete o câmbio comercial puro. Operações reais em cartões ou bancos incidem margem cambial (spread) e tributos como o IOF." },
         { q: "A precisão do valor convertido atende aos padrões financeiros?", a: "Sim, as operações utilizam precisão estrita de quatro casas decimais na cotação com arredondamento comercial no valor convertido." }
@@ -2814,8 +2814,8 @@ export const PILOT_TRANSLATIONS: Record<string, Partial<Record<Locale, Localized
       formula: "換算金額 = 元の金額 * 為替レート",
       seoExample: "100米ドルは現在のレートで約15,000円に換算されます。",
       faqs: [
-        { q: "為替レートのデータソースは何を使用していますか？", a: "国際外国為替市場（インターバンク市場）のリアルタイム公定仲値（ミッドレート）を参照しています。" },
-        { q: "為替レートはどのくらいの頻度で更新されますか？", a: "平日の為替市場取引時間中に定期的に自動更新され、最新の市場相場を反映しています。" },
+        { q: "為替レートのデータソースは何を使用していますか？", a: "公開金融データソース（open.er-api.com）から取得した毎日の基準為替レートを参照し、ブラウザにキャッシュして表示します。" },
+        { q: "為替レートはどのくらいの頻度で更新されますか？", a: "外国為替市場の公定基準値に基づき、1日1回更新されます。" },
         { q: "海外旅行の予算管理や海外通販の決済目安に使えますか？", a: "はい。旅行時の換金目安や海外ネット通販の概算支払額の把握に最適です。" },
         { q: "クレジットカードの手数料や両替手数料は含まれますか？", a: "いいえ。手数料を含まない為替市場の純粋な基準レートを表示しています。実際の両替やカード決済では1.5〜3.0%前後の為替手数料が上乗せされます。" },
         { q: "為替換算の計算精度について教えてください。", a: "主要通貨ペアに対して適切な有効桁数を保持し、通貨の最小単位に合わせた正確な四捨五入計算を行っています。" }

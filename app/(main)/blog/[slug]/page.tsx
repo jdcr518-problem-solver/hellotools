@@ -39,6 +39,36 @@ interface PostLinkingConfig {
 }
 
 const POST_LINKING: Record<string, PostLinkingConfig> = {
+  'how-much-house-can-i-afford': {
+    categorySlug: 'finance',
+    categoryName: 'Finance',
+    disclaimer: 'finance',
+    cta: {
+      toolSlug: 'mortgage-calculator',
+      toolName: 'Mortgage Calculator',
+      description:
+        'Calculate your estimated monthly payment, loan amortization, property taxes, and total interest.',
+      badge: 'Interactive Mortgage Tool',
+    },
+    relatedToolSlugs: [
+      'mortgage-calculator',
+      'salary-calculator',
+      'amortization-calculator',
+      'emi-calculator',
+    ],
+    relatedArticles: [
+      {
+        slug: 'apr-vs-interest-rate-difference-explained',
+        title: 'APR vs. Stated Interest Rate: Why the Difference Matters on Your Loan',
+        readingTime: '4 min read',
+      },
+      {
+        slug: 'how-to-calculate-loan-amortization-schedule',
+        title: 'How to Calculate a Loan Amortization Schedule Step-by-Step',
+        readingTime: '5 min read',
+      },
+    ],
+  },
   'how-to-calculate-loan-amortization-schedule': {
     categorySlug: 'finance',
     categoryName: 'Finance',
