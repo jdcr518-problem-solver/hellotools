@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import InflationPriceRiseView from '@/components/scenarios/InflationPriceRiseView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/inflation-calculator/scenarios/how-much-will-prices-rise-over-time';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Much Will Prices Rise Over Time? Projecting Future Costs — HelloTools',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Calculate how current living expenses and product prices increase over multi-year horizons using compound annual inflation modeling.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Much Will Prices Rise Over Time? Projecting Future Costs',

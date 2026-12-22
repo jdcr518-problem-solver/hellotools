@@ -113,17 +113,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of ciScenarioPaths) {
-        ciScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
-
     // 9. Savings Goal Calculator scenario pages (English + Localized)
     const savingsGoalScenarioPaths = [
       '/tools/savings-goal-calculator/scenarios',
@@ -138,17 +127,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     }));
-
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of savingsGoalScenarioPaths) {
-        savingsGoalScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
 
     // 10. Retirement Savings Calculator scenario pages (English + Localized)
     const retirementScenarioPaths = [
@@ -165,17 +143,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of retirementScenarioPaths) {
-        retirementScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
-
     // 11. Mortgage Calculator scenario pages (English + Localized)
     const mortgageScenarioPaths = [
       '/tools/mortgage-calculator/scenarios',
@@ -190,17 +157,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     }));
-
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of mortgageScenarioPaths) {
-        mortgageScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
 
     // 12. Auto Loan Calculator scenario pages (English + Localized)
     const autoLoanScenarioPaths = [
@@ -217,17 +173,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of autoLoanScenarioPaths) {
-        autoLoanScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
-
     // 13. Amortization Calculator scenario pages (English + Localized)
     const amortizationScenarioPaths = [
       '/tools/amortization-calculator/scenarios',
@@ -242,17 +187,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     }));
-
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of amortizationScenarioPaths) {
-        amortizationScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
 
     // 14. Student Loan Calculator scenario pages (English + Localized)
     const studentLoanScenarioPaths = [
@@ -269,17 +203,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of studentLoanScenarioPaths) {
-        studentLoanScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
-
     // 15. APR Calculator scenario pages (English + Localized)
     const aprScenarioPaths = [
       '/tools/apr-calculator/scenarios',
@@ -294,17 +217,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     }));
-
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of aprScenarioPaths) {
-        aprScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
 
     // 16. Salary Calculator scenario pages (English + Localized)
     const salaryScenarioPaths = [
@@ -321,17 +233,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of salaryScenarioPaths) {
-        salaryScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
-
     // 17. Tax Calculator scenario pages (English + Localized)
     const taxScenarioPaths = [
       '/tools/tax-calculator/scenarios',
@@ -346,17 +247,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     }));
-
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of taxScenarioPaths) {
-        taxScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
 
     // 18. Inflation Calculator scenario pages (English + Localized)
     const inflationScenarioPaths = [
@@ -373,17 +263,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of inflationScenarioPaths) {
-        inflationScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
-
     // 19. 401(k) Calculator scenario pages (English + Localized)
     const fourOhOneKScenarioPaths = [
       '/tools/401k-calculator/scenarios',
@@ -398,17 +277,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     }));
-
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of fourOhOneKScenarioPaths) {
-        fourOhOneKScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
 
     // 20. Freelancer Quarterly Tax Calculator scenario pages (English + Localized)
     const freelancerTaxScenarioPaths = [
@@ -425,17 +293,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of freelancerTaxScenarioPaths) {
-        freelancerTaxScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
-
     // 21. Net Worth Calculator scenario pages (English + Localized)
     const netWorthScenarioPaths = [
       '/tools/net-worth-calculator/scenarios',
@@ -451,17 +308,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of netWorthScenarioPaths) {
-        netWorthScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
-
     // 22. EV Charging vs Gas Cost Calculator scenario pages (English + Localized)
     const evCostScenarioPaths = [
       '/tools/ev-cost-calculator/scenarios',
@@ -476,17 +322,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     }));
-
-    for (const locale of NON_DEFAULT_LOCALES) {
-      for (const path of evCostScenarioPaths) {
-        evCostScenarioPages.push({
-          url: `${baseUrl}/${locale}${path}`,
-          lastModified: new Date(),
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        });
-      }
-    }
 
     return [
       {

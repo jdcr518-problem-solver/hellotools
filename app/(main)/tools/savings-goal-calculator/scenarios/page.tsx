@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import SavingsGoalScenariosHubView from '@/components/scenarios/SavingsGoalScenariosHubView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/savings-goal-calculator/scenarios';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'Savings Goal Calculator Scenarios and Examples',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Explore worked savings goal scenarios: how much to save each month, how long it takes to reach your goal, and how inflation affects your target balance. Every scenario includes a step-by-step numerical breakdown.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'Savings Goal Calculator Scenarios and Examples',

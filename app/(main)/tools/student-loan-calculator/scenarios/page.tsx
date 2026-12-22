@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import StudentLoanScenariosHubView from '@/components/scenarios/StudentLoanScenariosHubView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/student-loan-calculator/scenarios';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'Student Loan Calculator Scenarios and Examples',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Explore worked student loan scenarios: estimating affordable debt by starting salary, comparing 5- to 25-year repayment terms, and evaluating interest rate sensitivity.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'Student Loan Calculator Scenarios and Examples',

@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import EvCost10kMilesView from '@/components/scenarios/EvCost10kMilesView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/ev-cost-calculator/scenarios/ev-vs-gas-cost-for-10000-miles-per-year';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'EV vs Gas Cost for 10,000 Miles Per Year – Charging Savings Analysis',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Compare annual EV charging costs versus gasoline expenses for 10,000 miles per year. Includes verified step-by-step calculations and multi-mileage comparison tiers.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'EV vs Gas Cost for 10,000 Miles Per Year – Charging Savings Analysis',

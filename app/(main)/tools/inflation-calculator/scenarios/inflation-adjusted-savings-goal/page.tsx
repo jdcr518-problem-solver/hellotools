@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import InflationSavingsGoalView from '@/components/scenarios/InflationSavingsGoalView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/inflation-calculator/scenarios/inflation-adjusted-savings-goal';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'Inflation-Adjusted Savings Goal: Protecting Future Buying Power — HelloTools',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Learn why long-term savings goals must be adjusted upward for inflation to maintain purchasing power, with verified calculations and shortfall comparisons.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'Inflation-Adjusted Savings Goal: Protecting Future Buying Power',

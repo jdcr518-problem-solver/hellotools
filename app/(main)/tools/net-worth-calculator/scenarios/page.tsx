@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import NetWorthScenariosHubView from '@/components/scenarios/NetWorthScenariosHubView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/net-worth-calculator/scenarios';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'Net Worth Calculator Scenarios and Practical Examples — HelloTools',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Explore practical net worth scenarios to analyze how asset accumulation, mortgage liabilities, student debt, and cash savings determine your personal balance sheet.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'Net Worth Calculator Scenarios and Practical Examples',

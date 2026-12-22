@@ -297,7 +297,7 @@ export default function RetirementInflationView({ locale = DEFAULT_LOCALE }: Ret
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
-            href={`${prefix}/tools/inflation-calculator`}
+            href={`/tools/inflation-calculator`}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-[#f97316] dark:hover:text-[#f97316] px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors"
           >
             Inflation Calculator

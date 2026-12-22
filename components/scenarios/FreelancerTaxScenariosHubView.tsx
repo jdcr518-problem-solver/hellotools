@@ -106,7 +106,7 @@ export default function FreelancerTaxScenariosHubView({
           {financeLabel}
         </Link>
         <ChevronRight className="h-3 w-3" aria-hidden="true" />
-        <Link href={`${prefix}/tools/freelancer-tax-calculator`} className="hover:text-gray-950 dark:hover:text-white">
+        <Link href={`/tools/freelancer-tax-calculator`} className="hover:text-gray-950 dark:hover:text-white">
           {toolName}
         </Link>
         <ChevronRight className="h-3 w-3" aria-hidden="true" />
@@ -215,7 +215,7 @@ export default function FreelancerTaxScenariosHubView({
           </p>
         </div>
         <Link
-          href={`${prefix}/tools/freelancer-tax-calculator`}
+          href={`/tools/freelancer-tax-calculator`}
           className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#f97316] text-white text-xs sm:text-sm font-bold hover:bg-[#ea580c] transition-colors"
         >
           {cta.button}
@@ -233,7 +233,7 @@ export default function FreelancerTaxScenariosHubView({
         </h2>
         <div className="flex flex-wrap gap-3">
           <Link
-            href={`${prefix}/tools/tax-calculator`}
+            href={`/tools/tax-calculator`}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:text-[#f97316] dark:hover:text-[#f97316] px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors"
           >
             Income Tax Calculator

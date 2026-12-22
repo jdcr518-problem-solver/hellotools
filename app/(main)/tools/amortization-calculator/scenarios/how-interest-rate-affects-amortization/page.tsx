@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import AmortizationInterestRateImpactView from '@/components/scenarios/AmortizationInterestRateImpactView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/amortization-calculator/scenarios/how-interest-rate-affects-amortization';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Interest Rate Affects Total Loan Cost and Payment Amortization',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Compare how interest rates from 4.0% to 8.5% impact monthly installments, total interest paid, and early principal reduction on a $100,000 loan.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Interest Rate Affects Total Loan Cost and Payment Amortization',

@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import NetWorthSavingsInvestmentsView from '@/components/scenarios/NetWorthSavingsInvestmentsView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/net-worth-calculator/scenarios/how-savings-and-investments-affect-net-worth';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Savings and Investments Affect Net Worth Over Time — HelloTools',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Examine how systematic cash savings, retirement contributions, and investment portfolios expand your personal balance sheet across multi-year milestones.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Savings and Investments Affect Net Worth Over Time',

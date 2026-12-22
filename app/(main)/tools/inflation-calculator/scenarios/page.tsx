@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import InflationScenariosHubView from '@/components/scenarios/InflationScenariosHubView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/inflation-calculator/scenarios';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'Inflation Calculator Scenarios and Practical Examples — HelloTools',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Explore practical inflation scenarios to understand purchasing power erosion, project multi-year price increases, and calculate inflation-adjusted savings goals.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'Inflation Calculator Scenarios and Practical Examples',

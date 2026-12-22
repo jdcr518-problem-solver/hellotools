@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import AprFeesImpactView from '@/components/scenarios/AprFeesImpactView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/apr-calculator/scenarios/how-fees-affect-loan-apr';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Fees Affect the APR of a Loan — HelloTools',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Discover how upfront financing charges, origination points, and loan duration determine your effective APR and total out-of-pocket borrowing costs.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Fees Affect the APR of a Loan',

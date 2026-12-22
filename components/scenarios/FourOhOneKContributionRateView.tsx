@@ -98,7 +98,7 @@ export default function FourOhOneKContributionRateView({
           {financeLabel}
         </Link>
         <ChevronRight className="h-3 w-3" aria-hidden="true" />
-        <Link href={`${prefix}/tools/401k-calculator`} className="hover:text-slate-950 dark:hover:text-white">
+        <Link href={`/tools/401k-calculator`} className="hover:text-slate-950 dark:hover:text-white">
           {toolName}
         </Link>
         <ChevronRight className="h-3 w-3" aria-hidden="true" />
@@ -345,7 +345,7 @@ export default function FourOhOneKContributionRateView({
           </h2>
           <div className="flex flex-wrap gap-3">
             <Link
-              href={`${prefix}/tools/401k-calculator`}
+              href={`/tools/401k-calculator`}
               className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#1a3c5e] dark:bg-blue-600 hover:bg-[#112942] dark:hover:bg-blue-700 px-4 py-2.5 rounded-lg transition-colors"
             >
               Open 401(k) Calculator
@@ -366,7 +366,7 @@ export default function FourOhOneKContributionRateView({
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
             <Link
-              href={`${prefix}/tools/tax-calculator`}
+              href={`/tools/tax-calculator`}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-[#f97316] dark:hover:text-[#f97316] px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors"
             >
               Tax Calculator

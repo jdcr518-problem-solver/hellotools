@@ -7,7 +7,6 @@ import {
   getLocaleConfig,
   DEFAULT_LOCALE,
   NON_DEFAULT_LOCALES,
-  getScenarioHreflangMap,
   Locale,
 } from '@/lib/i18n';
 import { STUDENT_LOAN_SCENARIOS_SECTION_I18N } from '@/data/student-loan-scenarios-data';
@@ -30,14 +29,12 @@ export async function generateMetadata(props: LocaleScenarioPageProps): Promise<
   ).cards.rateImpact;
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hellotools.net';
   const path = '/tools/student-loan-calculator/scenarios/how-interest-rate-changes-student-loan-cost';
-  const hreflangLanguages = getScenarioHreflangMap(path);
 
   return {
     title: `${cardData.title} — ${config.nativeName}`,
     description: cardData.description,
     alternates: {
       canonical: `${baseUrl}/${locale}${path}`,
-      languages: hreflangLanguages,
     },
     openGraph: {
       title: `${cardData.title} — ${config.nativeName}`,
@@ -56,7 +53,7 @@ export async function generateMetadata(props: LocaleScenarioPageProps): Promise<
       ],
     },
     robots: {
-      index: config.indexable,
+      index: false,
       follow: true,
     },
   };

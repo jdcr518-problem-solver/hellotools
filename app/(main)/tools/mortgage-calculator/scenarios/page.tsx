@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import MortgageScenariosHubView from '@/components/scenarios/MortgageScenariosHubView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/mortgage-calculator/scenarios';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'Mortgage Calculator Scenarios and Examples',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Explore worked mortgage scenarios: estimating home affordability, comparing 15-year vs. 30-year loan terms, and analyzing how larger down payments remove PMI and reduce interest.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'Mortgage Calculator Scenarios and Examples',

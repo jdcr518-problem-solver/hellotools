@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import CiGrowthOverTimeView from '@/components/scenarios/CiGrowthOverTimeView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/compound-interest-calculator/scenarios/ci-growth-over-time';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Much Will a Lump-Sum Investment Grow Over Time?',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'See how $10,000 at 7% annual interest compounded monthly grows over 5, 10, 15, and 20 years. Includes a step-by-step worked example, comparison table, and a plain-language explanation of compound interest growth.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Much Will a Lump-Sum Investment Grow Over Time?',

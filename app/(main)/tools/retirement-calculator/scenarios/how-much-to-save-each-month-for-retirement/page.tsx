@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import RetirementTimeHorizonView from '@/components/scenarios/RetirementTimeHorizonView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/retirement-calculator/scenarios/how-much-to-save-each-month-for-retirement';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Much Should I Save Each Month for Retirement? Age & Horizon Guide',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Compare projected retirement balances when saving $300 a month starting at ages 25, 30, 35, 40, and 45. See how starting earlier multiplies your compound growth.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Much Should I Save Each Month for Retirement?',

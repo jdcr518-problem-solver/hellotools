@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import AutoLoanScenariosHubView from '@/components/scenarios/AutoLoanScenariosHubView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/auto-loan-calculator/scenarios';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'Auto Loan Calculator Scenarios and Examples',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Explore worked auto loan scenarios: estimating vehicle affordability, comparing down payment vs loan term length, and analyzing trade-in value and sales tax savings.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'Auto Loan Calculator Scenarios and Examples',

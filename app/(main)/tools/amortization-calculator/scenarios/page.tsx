@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import AmortizationScenariosHubView from '@/components/scenarios/AmortizationScenariosHubView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/amortization-calculator/scenarios';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'Amortization Calculator Scenarios and Examples',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Explore worked amortization scenarios: track how payment allocation shifts from interest to principal over time, see how interest rates dictate borrowing costs, and compare 15-year vs 30-year terms.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'Amortization Calculator Scenarios and Examples',

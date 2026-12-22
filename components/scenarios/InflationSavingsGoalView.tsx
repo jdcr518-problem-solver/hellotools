@@ -76,7 +76,7 @@ export default function InflationSavingsGoalView({
           {financeLabel}
         </Link>
         <ChevronRight className="h-3 w-3" aria-hidden="true" />
-        <Link href={`${prefix}/tools/inflation-calculator`} className="hover:text-slate-950 dark:hover:text-white">
+        <Link href={`/tools/inflation-calculator`} className="hover:text-slate-950 dark:hover:text-white">
           {toolName}
         </Link>
         <ChevronRight className="h-3 w-3" aria-hidden="true" />
@@ -335,7 +335,7 @@ export default function InflationSavingsGoalView({
           </h2>
           <div className="flex flex-wrap gap-3">
             <Link
-              href={`${prefix}/tools/inflation-calculator`}
+              href={`/tools/inflation-calculator`}
               className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#1a3c5e] dark:bg-blue-600 hover:bg-[#112942] dark:hover:bg-blue-700 px-4 py-2.5 rounded-lg transition-colors"
             >
               Open Inflation Calculator

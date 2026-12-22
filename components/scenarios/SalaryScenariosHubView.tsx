@@ -198,7 +198,7 @@ export default function SalaryScenariosHubView({
         </h3>
         <div className="flex flex-wrap gap-2.5">
           <Link
-            href={`${prefix}/tools/tax-calculator`}
+            href={`/tools/tax-calculator`}
             className="text-xs font-medium text-gray-700 dark:text-gray-300 hover:text-[#f97316] dark:hover:text-[#f97316] bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700/60 px-3 py-1.5 rounded-lg transition-colors"
           >
             Tax Calculator

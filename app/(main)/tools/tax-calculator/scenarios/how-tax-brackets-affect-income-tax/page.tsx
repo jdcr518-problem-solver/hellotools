@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import TaxBracketsImpactView from '@/components/scenarios/TaxBracketsImpactView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/tax-calculator/scenarios/how-tax-brackets-affect-income-tax';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Tax Brackets Affect Your Income Tax: Progressive Rates Explained — HelloTools',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Learn how progressive marginal tax brackets work in practice and discover why entering a higher tax bracket never reduces your total take-home pay.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Tax Brackets Affect Your Income Tax: Progressive Rates Explained',

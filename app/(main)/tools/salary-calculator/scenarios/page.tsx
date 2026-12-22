@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import SalaryScenariosHubView from '@/components/scenarios/SalaryScenariosHubView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/salary-calculator/scenarios';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'Salary Calculator Scenarios and Examples',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Explore realistic wage and salary scenarios to see how hourly, monthly, and annual wages convert, understand gross versus take-home pay, and establish targeted savings plans.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'Salary Calculator Scenarios and Examples',

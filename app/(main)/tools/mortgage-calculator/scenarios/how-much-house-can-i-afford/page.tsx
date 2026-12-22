@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import MortgageAffordabilityView from '@/components/scenarios/MortgageAffordabilityView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/mortgage-calculator/scenarios/how-much-house-can-i-afford';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Much House Can I Afford? – Mortgage Affordability Scenarios',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Find out how much house you can afford across price tiers from $250k to $500k. Includes worked step-by-step calculations for principal, interest, taxes, and insurance.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Much House Can I Afford? – Mortgage Affordability Scenarios',

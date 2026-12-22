@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import FourOhOneKScenariosHubView from '@/components/scenarios/FourOhOneKScenariosHubView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/401k-calculator/scenarios';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: '401(k) Calculator Scenarios and Practical Examples — HelloTools',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Explore practical 401(k) retirement scenarios to analyze how employer matching formulas, contribution rates, compounding horizons, and annual returns affect your ending balance.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: '401(k) Calculator Scenarios and Practical Examples',

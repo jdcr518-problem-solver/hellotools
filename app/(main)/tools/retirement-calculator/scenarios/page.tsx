@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import RetirementScenariosHubView from '@/components/scenarios/RetirementScenariosHubView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/retirement-calculator/scenarios';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'Retirement Savings Calculator Scenarios and Examples',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Explore worked retirement savings scenarios: how much you need to save, how starting age and monthly contributions affect your nest egg, and how inflation changes your future target.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'Retirement Savings Calculator Scenarios and Examples',

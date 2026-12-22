@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import FourOhOneKContributionRateView from '@/components/scenarios/FourOhOneKContributionRateView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/401k-calculator/scenarios/how-contribution-rate-changes-projected-balance';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Contribution Rate Changes Your Projected 401(k) Balance — HelloTools',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Compare elective deferral rates from 3% to 15% of salary to evaluate how small percentage increases in regular retirement savings multiply your ending balance.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Contribution Rate Changes Your Projected 401(k) Balance',

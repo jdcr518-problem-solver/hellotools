@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import AprScenariosHubView from '@/components/scenarios/AprScenariosHubView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/apr-calculator/scenarios';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'APR Calculator Scenarios and Examples',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Explore realistic borrowing scenarios to see how interest rate, upfront fees, loan amount, and loan term affect your estimated annual percentage rate (APR) and total repayment cost.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'APR Calculator Scenarios and Examples',

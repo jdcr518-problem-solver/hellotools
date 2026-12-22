@@ -7,7 +7,6 @@ import {
   getLocaleConfig,
   DEFAULT_LOCALE,
   NON_DEFAULT_LOCALES,
-  getScenarioHreflangMap,
   Locale,
 } from '@/lib/i18n';
 import { SALARY_SCENARIOS_SECTION_I18N } from '@/data/salary-scenarios-data';
@@ -29,14 +28,12 @@ export async function generateMetadata(props: LocaleScenarioPageProps): Promise<
     SALARY_SCENARIOS_SECTION_I18N[locale as Locale] || SALARY_SCENARIOS_SECTION_I18N.en;
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hellotools.net';
   const path = '/tools/salary-calculator/scenarios';
-  const hreflangLanguages = getScenarioHreflangMap(path);
 
   return {
     title: `${data.heading} — ${config.nativeName}`,
     description: data.intro,
     alternates: {
       canonical: `${baseUrl}/${locale}${path}`,
-      languages: hreflangLanguages,
     },
     openGraph: {
       title: `${data.heading} — ${config.nativeName}`,
@@ -55,7 +52,7 @@ export async function generateMetadata(props: LocaleScenarioPageProps): Promise<
       ],
     },
     robots: {
-      index: config.indexable,
+      index: false,
       follow: true,
     },
   };

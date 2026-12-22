@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import CompoundInterestScenariosHubView from '@/components/scenarios/CompoundInterestScenariosHubView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/compound-interest-calculator/scenarios';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'Compound Interest Calculator Scenarios and Examples',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Explore worked compound interest scenarios: how a lump sum grows over time, how compounding frequency affects your balance, and how inflation reduces purchasing power. Every example includes a step-by-step numerical breakdown.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'Compound Interest Calculator Scenarios and Examples',

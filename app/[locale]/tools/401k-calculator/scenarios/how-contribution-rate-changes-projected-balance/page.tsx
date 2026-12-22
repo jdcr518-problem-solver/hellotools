@@ -7,7 +7,6 @@ import {
   getLocaleConfig,
   DEFAULT_LOCALE,
   NON_DEFAULT_LOCALES,
-  getScenarioHreflangMap,
   Locale,
 } from '@/lib/i18n';
 import { FOUR_OH_ONE_K_SCENARIOS_SECTION_I18N } from '@/data/401k-scenarios-data';
@@ -31,14 +30,12 @@ export async function generateMetadata(props: LocaleScenarioPageProps): Promise<
   ).cards.contributionRate;
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hellotools.net';
   const path = '/tools/401k-calculator/scenarios/how-contribution-rate-changes-projected-balance';
-  const hreflangLanguages = getScenarioHreflangMap(path);
 
   return {
     title: `${cardData.title} — ${config.nativeName}`,
     description: cardData.description,
     alternates: {
       canonical: `${baseUrl}/${locale}${path}`,
-      languages: hreflangLanguages,
     },
     openGraph: {
       title: `${cardData.title} — ${config.nativeName}`,
@@ -57,7 +54,7 @@ export async function generateMetadata(props: LocaleScenarioPageProps): Promise<
       ],
     },
     robots: {
-      index: config.indexable,
+      index: false,
       follow: true,
     },
   };

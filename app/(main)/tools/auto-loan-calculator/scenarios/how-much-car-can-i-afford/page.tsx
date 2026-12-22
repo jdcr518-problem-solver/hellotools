@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import AutoLoanAffordabilityView from '@/components/scenarios/AutoLoanAffordabilityView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/auto-loan-calculator/scenarios/how-much-car-can-i-afford';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Much Car Can I Afford? – Auto Loan Affordability Scenarios',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Find out how much car you can afford across price tiers from $25,000 to $55,000. Includes worked step-by-step calculations for monthly payments, sales tax, fees, and interest.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Much Car Can I Afford? – Auto Loan Affordability Scenarios',

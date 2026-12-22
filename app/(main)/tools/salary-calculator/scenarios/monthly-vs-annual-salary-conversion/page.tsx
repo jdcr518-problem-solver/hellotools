@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import SalaryMonthlyVsAnnualView from '@/components/scenarios/SalaryMonthlyVsAnnualView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/salary-calculator/scenarios/monthly-vs-annual-salary-conversion';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'Monthly vs Annual Salary Conversion: How to Convert Pay Accurately — HelloTools',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Convert monthly salary to annual, bi-weekly, weekly, and hourly pay accurately. Avoid the 4-week month mistake with verified payroll conversion formulas.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'Monthly vs Annual Salary Conversion: How to Convert Pay Accurately',

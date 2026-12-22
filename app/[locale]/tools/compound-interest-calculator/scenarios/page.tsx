@@ -7,7 +7,6 @@ import {
   getLocaleConfig,
   DEFAULT_LOCALE,
   NON_DEFAULT_LOCALES,
-  getScenarioHreflangMap,
   Locale,
 } from '@/lib/i18n';
 import { CI_SCENARIOS_SECTION_I18N } from '@/data/compound-interest-scenarios-data';
@@ -27,14 +26,12 @@ export async function generateMetadata(props: LocaleScenarioPageProps): Promise<
   const config = getLocaleConfig(locale as Locale);
   const tData = CI_SCENARIOS_SECTION_I18N[locale as Locale] || CI_SCENARIOS_SECTION_I18N.en;
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hellotools.net';
-  const hreflangLanguages = getScenarioHreflangMap('/tools/compound-interest-calculator/scenarios');
 
   return {
     title: `${tData.heading} — ${config.nativeName}`,
     description: tData.intro,
     alternates: {
       canonical: `${baseUrl}/${locale}/tools/compound-interest-calculator/scenarios`,
-      languages: hreflangLanguages,
     },
     openGraph: {
       title: `${tData.heading} — ${config.nativeName}`,
@@ -53,7 +50,7 @@ export async function generateMetadata(props: LocaleScenarioPageProps): Promise<
       ],
     },
     robots: {
-      index: config.indexable,
+      index: false,
       follow: true,
     },
   };

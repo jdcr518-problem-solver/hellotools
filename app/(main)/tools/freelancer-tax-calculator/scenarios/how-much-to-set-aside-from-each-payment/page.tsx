@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import FreelancerTaxSetAsideReserveView from '@/components/scenarios/FreelancerTaxSetAsideReserveView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/freelancer-tax-calculator/scenarios/how-much-to-set-aside-from-each-payment';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Much Should I Set Aside From Each Freelance Payment? — HelloTools',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Learn how to establish a consistent percentage reserve from every freelance invoice to reliably cover self-employment tax, federal income tax, and quarterly estimated payments.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Much Should I Set Aside From Each Freelance Payment?',

@@ -7,7 +7,6 @@ import {
   getLocaleConfig,
   DEFAULT_LOCALE,
   NON_DEFAULT_LOCALES,
-  getScenarioHreflangMap,
   Locale,
 } from '@/lib/i18n';
 import { MORTGAGE_SCENARIOS_SECTION_I18N } from '@/data/mortgage-scenarios-data';
@@ -28,14 +27,12 @@ export async function generateMetadata(props: LocaleScenarioPageProps): Promise<
   const cardData = (MORTGAGE_SCENARIOS_SECTION_I18N[locale as Locale] || MORTGAGE_SCENARIOS_SECTION_I18N.en).cards.affordability;
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hellotools.net';
   const path = '/tools/mortgage-calculator/scenarios/how-much-house-can-i-afford';
-  const hreflangLanguages = getScenarioHreflangMap(path);
 
   return {
     title: `${cardData.title} — ${config.nativeName}`,
     description: cardData.description,
     alternates: {
       canonical: `${baseUrl}/${locale}${path}`,
-      languages: hreflangLanguages,
     },
     openGraph: {
       title: `${cardData.title} — ${config.nativeName}`,
@@ -54,7 +51,7 @@ export async function generateMetadata(props: LocaleScenarioPageProps): Promise<
       ],
     },
     robots: {
-      index: config.indexable,
+      index: false,
       follow: true,
     },
   };

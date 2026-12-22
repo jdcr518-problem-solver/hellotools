@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import SavingsGoalMonthlyDepositView from '@/components/scenarios/SavingsGoalMonthlyDepositView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/savings-goal-calculator/scenarios/how-much-to-save-each-month';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Much Should I Save Each Month to Reach My Goal?',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Find the required monthly savings deposit to grow $1,000 into $10,000 across 1 to 5 years at 5% APY compounded monthly. Includes verified step-by-step calculations and a timeline comparison table.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Much Should I Save Each Month to Reach My Goal?',

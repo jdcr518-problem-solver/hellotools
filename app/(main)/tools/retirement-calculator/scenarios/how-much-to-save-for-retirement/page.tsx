@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import RetirementNestEggView from '@/components/scenarios/RetirementNestEggView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/retirement-calculator/scenarios/how-much-to-save-for-retirement';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Much Do I Need to Save for Retirement? Scenarios & Calculations',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Calculate the projected retirement nest egg across different monthly savings contributions from $100 to $750 with a starting balance of $5,000 at a 7% return over 35 years.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Much Do I Need to Save for Retirement?',

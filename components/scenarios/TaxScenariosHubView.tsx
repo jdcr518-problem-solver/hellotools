@@ -105,7 +105,7 @@ export default function TaxScenariosHubView({
           {financeLabel}
         </Link>
         <ChevronRight className="h-3 w-3" aria-hidden="true" />
-        <Link href={`${prefix}/tools/tax-calculator`} className="hover:text-gray-950 dark:hover:text-white">
+        <Link href={`/tools/tax-calculator`} className="hover:text-gray-950 dark:hover:text-white">
           {toolName}
         </Link>
         <ChevronRight className="h-3 w-3" aria-hidden="true" />
@@ -214,7 +214,7 @@ export default function TaxScenariosHubView({
           </p>
         </div>
         <Link
-          href={`${prefix}/tools/tax-calculator`}
+          href={`/tools/tax-calculator`}
           className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#f97316] text-white text-xs sm:text-sm font-bold hover:bg-[#ea580c] transition-colors"
         >
           {cta.button}

@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import FourOhOneKEmployerMatchView from '@/components/scenarios/FourOhOneKEmployerMatchView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/401k-calculator/scenarios/how-employer-match-affects-401k-growth';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Employer Match Affects Your 401(k) Growth — HelloTools',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Discover how company matching contributions provide an immediate boost to your savings and compound into hundreds of thousands of dollars in extra retirement wealth.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Employer Match Affects Your 401(k) Growth',

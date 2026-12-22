@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import MortgageDownPaymentView from '@/components/scenarios/MortgageDownPaymentView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/mortgage-calculator/scenarios/how-down-payment-affects-mortgage';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Does a Larger Down Payment Change Your Mortgage? – Down Payment Analysis',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Compare 5%, 10%, 15%, and 20% down payments on a $300k home. See how 20% eliminates PMI fees, lowers monthly payments, and saves over $37,000 in interest.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Does a Larger Down Payment Change Your Mortgage? – Down Payment Analysis',

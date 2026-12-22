@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import AmortizationPaymentsOverTimeView from '@/components/scenarios/AmortizationPaymentsOverTimeView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/amortization-calculator/scenarios/how-loan-payments-change-over-time';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Loan Payments Change Over Time: Principal vs. Interest Breakdown',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Learn how loan payments shift from interest-heavy to principal-heavy over time. View worked 30-year amortization milestones and identify the crossover point.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Loan Payments Change Over Time: Principal vs. Interest Breakdown',

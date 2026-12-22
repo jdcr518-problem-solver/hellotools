@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import AutoLoanDownPaymentVsTermView from '@/components/scenarios/AutoLoanDownPaymentVsTermView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/auto-loan-calculator/scenarios/larger-down-payment-vs-longer-loan-term';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'Larger Down Payment vs Longer Loan Term – Auto Loan Scenarios',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Compare monthly car payments and lifetime interest costs between larger down payments and longer repayment terms (36, 48, 60, and 72 months).',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'Larger Down Payment vs Longer Loan Term – Auto Loan Scenarios',

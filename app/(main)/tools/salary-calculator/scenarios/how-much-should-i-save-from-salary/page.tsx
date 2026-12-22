@@ -1,10 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import SalarySavingsRateView from '@/components/scenarios/SalarySavingsRateView';
-import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/salary-calculator/scenarios/how-much-should-i-save-from-salary';
-const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
   title: 'How Much Should I Save From My Salary? Benchmarks and Calculations — HelloTools',
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
     'Calculate how much to save from your paycheck using 10%, 15%, and 20% guidelines. See monthly and annual savings targets based on your salary level.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
-    languages: hreflangLanguages,
   },
   openGraph: {
     title: 'How Much Should I Save From My Salary? Benchmarks and Calculations',
