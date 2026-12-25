@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import EvCostScenariosHubView from '@/components/scenarios/EvCostScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/ev-cost-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function EvCostScenariosHubPage() {
-  return <EvCostScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"ev-cost-calculator"}
+        toolName={"EV Charging vs Gas Cost Calculator"}
+        scenarioPath={"/tools/ev-cost-calculator/scenarios"}
+      />
+      <EvCostScenariosHubView locale="en" />
+    </>
+  );
 }

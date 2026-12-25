@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import AprScenariosHubView from '@/components/scenarios/AprScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/apr-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function AprScenariosHubPage() {
-  return <AprScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"apr-calculator"}
+        toolName={"APR Calculator"}
+        scenarioPath={"/tools/apr-calculator/scenarios"}
+      />
+      <AprScenariosHubView locale="en" />
+    </>
+  );
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import TaxScenariosHubView from '@/components/scenarios/TaxScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/tax-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function TaxScenariosHubPage() {
-  return <TaxScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"tax-calculator"}
+        toolName={"Tax Calculator"}
+        scenarioPath={"/tools/tax-calculator/scenarios"}
+      />
+      <TaxScenariosHubView locale="en" />
+    </>
+  );
 }

@@ -197,7 +197,7 @@ export default async function ToolPage(props: ToolPageProps) {
         '@type': 'ListItem',
         'position': 2,
         'name': categoryName,
-        'item': `${baseUrl}/#${tool.category}`,
+        'item': `${baseUrl}/category/${tool.category}`,
       },
       {
         '@type': 'ListItem',
@@ -262,7 +262,7 @@ export default async function ToolPage(props: ToolPageProps) {
           <span>Home</span>
         </Link>
         <ChevronRight className="h-3 w-3" />
-        <Link href={`/#${tool.category}`} className="hover:text-gray-950 dark:hover:text-white">
+        <Link href={`/category/${tool.category}`} className="hover:text-gray-950 dark:hover:text-white">
           {categoryName}
         </Link>
         <ChevronRight className="h-3 w-3" />

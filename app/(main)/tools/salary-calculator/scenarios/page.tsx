@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import SalaryScenariosHubView from '@/components/scenarios/SalaryScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/salary-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function SalaryScenariosHubPage() {
-  return <SalaryScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"salary-calculator"}
+        toolName={"Salary Calculator"}
+        scenarioPath={"/tools/salary-calculator/scenarios"}
+      />
+      <SalaryScenariosHubView locale="en" />
+    </>
+  );
 }

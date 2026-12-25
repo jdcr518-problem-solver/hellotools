@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import EmiExtraPaymentView from '@/components/scenarios/EmiExtraPaymentView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/emi-calculator/scenarios/emi-extra-payment-savings';
@@ -34,5 +35,37 @@ export const metadata: Metadata = {
 };
 
 export default function EmiExtraPaymentPage() {
-  return <EmiExtraPaymentView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"emi-calculator"}
+        toolName={"EMI / Loan Calculator"}
+        scenarioPath={"/tools/emi-calculator/scenarios/emi-extra-payment-savings"}
+        pageName={"How Much Interest Can I Save by Paying Extra Each Month?"}
+        faqs={[
+          {
+            "q": "Does 100% of the extra amount go toward reducing principal?",
+            "a": "Yes, because the scheduled monthly EMI already covers the required interest for that period. Any additional amount directly lowers the principal."
+          },
+          {
+            "q": "Can I make lump-sum prepayments instead of monthly additions?",
+            "a": "Yes. An occasional lump-sum payment has a very similar compounding benefit, particularly when made early in the loan tenure."
+          },
+          {
+            "q": "Do banks charge prepayment fees?",
+            "a": "Many consumer and auto loans permit partial prepayment with zero penalty, but terms vary. Review your agreement carefully."
+          },
+          {
+            "q": "Does an extra payment lower my next scheduled EMI?",
+            "a": "Usually lenders keep the monthly payment the same and shorten the remaining term. Some allow tenure retention with a recast EMI."
+          },
+          {
+            "q": "Does the live EMI Calculator show prepayment savings?",
+            "a": "The main EMI Calculator displays standard schedules; this scenario page models the voluntary prepayment advantage."
+          }
+        ]}
+      />
+      <EmiExtraPaymentView locale="en" />
+    </>
+  );
 }

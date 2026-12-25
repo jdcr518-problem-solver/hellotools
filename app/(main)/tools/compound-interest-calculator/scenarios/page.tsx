@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import CompoundInterestScenariosHubView from '@/components/scenarios/CompoundInterestScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/compound-interest-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function CompoundInterestScenariosHubPage() {
-  return <CompoundInterestScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"compound-interest-calculator"}
+        toolName={"Compound Interest Calculator"}
+        scenarioPath={"/tools/compound-interest-calculator/scenarios"}
+      />
+      <CompoundInterestScenariosHubView locale="en" />
+    </>
+  );
 }

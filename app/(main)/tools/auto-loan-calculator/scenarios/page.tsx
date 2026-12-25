@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import AutoLoanScenariosHubView from '@/components/scenarios/AutoLoanScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/auto-loan-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function AutoLoanScenariosHubPage() {
-  return <AutoLoanScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"auto-loan-calculator"}
+        toolName={"Auto Loan Calculator"}
+        scenarioPath={"/tools/auto-loan-calculator/scenarios"}
+      />
+      <AutoLoanScenariosHubView locale="en" />
+    </>
+  );
 }

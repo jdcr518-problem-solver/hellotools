@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import NetWorthScenariosHubView from '@/components/scenarios/NetWorthScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/net-worth-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function NetWorthScenariosHubPage() {
-  return <NetWorthScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"net-worth-calculator"}
+        toolName={"Net Worth Calculator"}
+        scenarioPath={"/tools/net-worth-calculator/scenarios"}
+      />
+      <NetWorthScenariosHubView locale="en" />
+    </>
+  );
 }

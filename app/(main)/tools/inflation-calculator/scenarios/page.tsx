@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import InflationScenariosHubView from '@/components/scenarios/InflationScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/inflation-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function InflationScenariosHubPage() {
-  return <InflationScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"inflation-calculator"}
+        toolName={"Inflation Calculator"}
+        scenarioPath={"/tools/inflation-calculator/scenarios"}
+      />
+      <InflationScenariosHubView locale="en" />
+    </>
+  );
 }

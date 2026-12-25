@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import SavingsGoalScenariosHubView from '@/components/scenarios/SavingsGoalScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/savings-goal-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function SavingsGoalScenariosHubPage() {
-  return <SavingsGoalScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"savings-goal-calculator"}
+        toolName={"Savings Goal Calculator"}
+        scenarioPath={"/tools/savings-goal-calculator/scenarios"}
+      />
+      <SavingsGoalScenariosHubView locale="en" />
+    </>
+  );
 }

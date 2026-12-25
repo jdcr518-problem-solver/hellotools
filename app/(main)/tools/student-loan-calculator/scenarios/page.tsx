@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import StudentLoanScenariosHubView from '@/components/scenarios/StudentLoanScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/student-loan-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function StudentLoanScenariosHubPage() {
-  return <StudentLoanScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"student-loan-calculator"}
+        toolName={"Student Loan Calculator"}
+        scenarioPath={"/tools/student-loan-calculator/scenarios"}
+      />
+      <StudentLoanScenariosHubView locale="en" />
+    </>
+  );
 }

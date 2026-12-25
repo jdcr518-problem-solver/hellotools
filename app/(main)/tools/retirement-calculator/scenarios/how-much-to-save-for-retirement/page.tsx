@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import RetirementNestEggView from '@/components/scenarios/RetirementNestEggView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/retirement-calculator/scenarios/how-much-to-save-for-retirement';
 
@@ -31,5 +32,37 @@ export const metadata: Metadata = {
 };
 
 export default function HowMuchToSaveForRetirementPage() {
-  return <RetirementNestEggView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"retirement-calculator"}
+        toolName={"Retirement Savings Calculator"}
+        scenarioPath={"/tools/retirement-calculator/scenarios/how-much-to-save-for-retirement"}
+        pageName={"How Much Do I Need to Save for Retirement? Scenarios & Calculations"}
+        faqs={[
+          {
+            "q": "What does \"nominal nest egg\" mean?",
+            "a": "A nominal value is the actual dollar amount shown at face value, without adjusting for inflation. The calculator projects the number of dollars you will have at retirement age—not the equivalent purchasing power in today's money. Inflation will reduce how much those dollars can actually buy."
+          },
+          {
+            "q": "Does the calculator include Social Security or pension income?",
+            "a": "No. The Retirement Savings Calculator focuses exclusively on personal savings growth from your current balance and monthly contributions. Social Security benefits, pension income, employer matches, or other income sources are not factored in."
+          },
+          {
+            "q": "Is 7% a realistic annual return rate?",
+            "a": "A 7% nominal annual return is a commonly cited long-term average for diversified equity portfolios, based on historical US stock market performance. However, actual returns are not guaranteed, vary significantly year to year, and depend on the asset mix chosen. You can adjust the return rate in the calculator to test different scenarios."
+          },
+          {
+            "q": "Why does compound growth make up such a large share of the final balance?",
+            "a": "Over a 35-year horizon, each dollar deposited early has decades to multiply. Because interest earns interest on itself every month, the growth accelerates significantly over long periods. This is why starting earlier—even with the same monthly amount—produces dramatically larger results."
+          },
+          {
+            "q": "Does a higher contribution always beat a higher return rate?",
+            "a": "Not necessarily. At shorter time horizons, a higher contribution amount has a proportionally larger effect. Over very long horizons (30+ years), return rate differences have an exponential impact. Both levers matter, and you can compare their effects directly in the main Retirement Savings Calculator."
+          }
+        ]}
+      />
+      <RetirementNestEggView locale="en" />
+    </>
+  );
 }

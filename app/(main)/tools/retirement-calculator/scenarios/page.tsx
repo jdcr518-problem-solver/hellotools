@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import RetirementScenariosHubView from '@/components/scenarios/RetirementScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/retirement-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function RetirementScenariosHubPage() {
-  return <RetirementScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"retirement-calculator"}
+        toolName={"Retirement Savings Calculator"}
+        scenarioPath={"/tools/retirement-calculator/scenarios"}
+      />
+      <RetirementScenariosHubView locale="en" />
+    </>
+  );
 }

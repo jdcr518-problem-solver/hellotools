@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import EmiTenureComparisonView from '@/components/scenarios/EmiTenureComparisonView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/emi-calculator/scenarios/emi-3-year-vs-5-year';
@@ -34,5 +35,33 @@ export const metadata: Metadata = {
 };
 
 export default function Emi3YearVs5YearPage() {
-  return <EmiTenureComparisonView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"emi-calculator"}
+        toolName={"EMI / Loan Calculator"}
+        scenarioPath={"/tools/emi-calculator/scenarios/emi-3-year-vs-5-year"}
+        pageName={"3-Year vs 5-Year Loan: Monthly EMI and Total Interest Compared"}
+        faqs={[
+          {
+            "q": "Why does the 5-year loan cost more in total even though the monthly payment is lower?",
+            "a": "With a longer tenure, the outstanding principal stays unpaid for more months, accumulating interest over a longer timeframe."
+          },
+          {
+            "q": "Is a shorter loan always better?",
+            "a": "Not necessarily. If the higher monthly EMI strains your budget and prevents savings or emergency funds, a 5-year loan may be safer."
+          },
+          {
+            "q": "How does the interest rate affect this comparison?",
+            "a": "Higher rates widen the cost difference dramatically. At 12–15%, the extra interest on a 5-year term is much steeper."
+          },
+          {
+            "q": "Can I choose 5 years and prepay earlier?",
+            "a": "Yes, if your lender allows prepayments without penalties, you can keep the flexibility of a low mandatory EMI while prepaying when possible."
+          }
+        ]}
+      />
+      <EmiTenureComparisonView locale="en" />
+    </>
+  );
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import FreelancerTaxScenariosHubView from '@/components/scenarios/FreelancerTaxScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/freelancer-tax-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function FreelancerTaxScenariosHubPage() {
-  return <FreelancerTaxScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"freelancer-tax-calculator"}
+        toolName={"Freelancer Quarterly Tax Calculator"}
+        scenarioPath={"/tools/freelancer-tax-calculator/scenarios"}
+      />
+      <FreelancerTaxScenariosHubView locale="en" />
+    </>
+  );
 }

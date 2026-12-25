@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import NetWorthDebtImpactView from '@/components/scenarios/NetWorthDebtImpactView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/net-worth-calculator/scenarios/how-debt-affects-net-worth';
 
@@ -31,5 +32,29 @@ export const metadata: Metadata = {
 };
 
 export default function HowDebtAffectsNetWorthPage() {
-  return <NetWorthDebtImpactView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"net-worth-calculator"}
+        toolName={"Net Worth Calculator"}
+        scenarioPath={"/tools/net-worth-calculator/scenarios/how-debt-affects-net-worth"}
+        pageName={"How Debt Affects Your Net Worth — Liabilities Analysis — HelloTools"}
+        faqs={[
+          {
+            "q": "Does paying off debt using cash change your net worth immediately?",
+            "a": "Mathematically, paying down debt with existing cash does not change net worth on that day: cash assets decrease by the same amount liabilities decrease ($1,000 less cash − $1,000 less debt = $0 change in net worth). However, it improves your debt-to-asset ratio and eliminates future ongoing interest expenses."
+          },
+          {
+            "q": "How does taking out a mortgage affect initial net worth?",
+            "a": "When purchasing a home, your liquid cash down payment converts into home equity. The new mortgage liability is balanced by the home's fair market value added to the asset side, meaning net worth typically experiences only a minor change related to transaction fees and closing costs."
+          },
+          {
+            "q": "What is the best way to reverse a negative net worth?",
+            "a": "Reversing a negative net worth requires either increasing total assets (saving money from income, building retirement balances) or paying down existing liabilities, especially high-interest credit card debt that compounds aggressively."
+          }
+        ]}
+      />
+      <NetWorthDebtImpactView locale="en" />
+    </>
+  );
 }

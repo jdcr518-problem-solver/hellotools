@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import FourOhOneKScenariosHubView from '@/components/scenarios/FourOhOneKScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/401k-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function FourOhOneKScenariosHubPage() {
-  return <FourOhOneKScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"401k-calculator"}
+        toolName={"401(k) Calculator"}
+        scenarioPath={"/tools/401k-calculator/scenarios"}
+      />
+      <FourOhOneKScenariosHubView locale="en" />
+    </>
+  );
 }

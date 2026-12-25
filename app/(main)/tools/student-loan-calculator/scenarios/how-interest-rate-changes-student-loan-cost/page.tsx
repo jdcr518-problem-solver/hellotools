@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import StudentLoanRateComparisonView from '@/components/scenarios/StudentLoanRateComparisonView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/student-loan-calculator/scenarios/how-interest-rate-changes-student-loan-cost';
 
@@ -31,5 +32,33 @@ export const metadata: Metadata = {
 };
 
 export default function HowInterestRateChangesStudentLoanCostPage() {
-  return <StudentLoanRateComparisonView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"student-loan-calculator"}
+        toolName={"Student Loan Calculator"}
+        scenarioPath={"/tools/student-loan-calculator/scenarios/how-interest-rate-changes-student-loan-cost"}
+        pageName={"How Interest Rate Changes Your Student Loan Cost"}
+        faqs={[
+          {
+            "q": "How are federal student loan interest rates determined?",
+            "a": "Federal student loan interest rates are set each year by the U.S. Congress based on the high yield of the 10-year Treasury note plus a statutory markup. Once disbursed, federal direct loans have a fixed interest rate that never changes for the life of that loan."
+          },
+          {
+            "q": "What is the difference between subsidized and unsubsidized student loans?",
+            "a": "For federal Direct Subsidized loans, the government pays the interest while you are enrolled in school at least half-time and during grace periods. For Unsubsidized loans, interest accrues immediately from the date of disbursement and is capitalized if unpaid."
+          },
+          {
+            "q": "Can refinancing lower my student loan interest rate?",
+            "a": "Yes, if you have good credit (typically 670+) and sufficient income, private lenders may offer lower rates than your current loans. However, refinancing federal loans with a private lender permanently forfeits federal protections like income-driven repayment and forgiveness programs."
+          },
+          {
+            "q": "Does making extra principal payments reduce my effective interest rate?",
+            "a": "While it does not change your contract APR, extra payments directly pay down your principal balance early. Since interest is calculated on remaining balance, paying down principal reduces total interest accrued, achieving the same financial benefit as a lower interest rate."
+          }
+        ]}
+      />
+      <StudentLoanRateComparisonView locale="en" />
+    </>
+  );
 }

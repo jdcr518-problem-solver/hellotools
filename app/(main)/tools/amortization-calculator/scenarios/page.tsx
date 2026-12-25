@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import AmortizationScenariosHubView from '@/components/scenarios/AmortizationScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/amortization-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function AmortizationScenariosHubPage() {
-  return <AmortizationScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"amortization-calculator"}
+        toolName={"Amortization Calculator"}
+        scenarioPath={"/tools/amortization-calculator/scenarios"}
+      />
+      <AmortizationScenariosHubView locale="en" />
+    </>
+  );
 }

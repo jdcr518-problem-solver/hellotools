@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import MortgageScenariosHubView from '@/components/scenarios/MortgageScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/mortgage-calculator/scenarios';
 
@@ -31,5 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function MortgageScenariosHubPage() {
-  return <MortgageScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"mortgage-calculator"}
+        toolName={"Mortgage Calculator"}
+        scenarioPath={"/tools/mortgage-calculator/scenarios"}
+      />
+      <MortgageScenariosHubView locale="en" />
+    </>
+  );
 }

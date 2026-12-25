@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import EmiScenariosHubView from '@/components/scenarios/EmiScenariosHubView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 import { getScenarioHreflangMap } from '@/lib/i18n';
 
 const PATH = '/tools/emi-calculator/scenarios';
@@ -34,5 +35,14 @@ export const metadata: Metadata = {
 };
 
 export default function EmiScenariosHubPage() {
-  return <EmiScenariosHubView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"emi-calculator"}
+        toolName={"EMI / Loan Calculator"}
+        scenarioPath={"/tools/emi-calculator/scenarios"}
+      />
+      <EmiScenariosHubView locale="en" />
+    </>
+  );
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import SavingsGoalMonthlyDepositView from '@/components/scenarios/SavingsGoalMonthlyDepositView';
+import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 
 const PATH = '/tools/savings-goal-calculator/scenarios/how-much-to-save-each-month';
 
@@ -31,5 +32,33 @@ export const metadata: Metadata = {
 };
 
 export default function HowMuchToSaveEachMonthPage() {
-  return <SavingsGoalMonthlyDepositView locale="en" />;
+  return (
+    <>
+      <ScenarioJsonLd
+        toolSlug={"savings-goal-calculator"}
+        toolName={"Savings Goal Calculator"}
+        scenarioPath={"/tools/savings-goal-calculator/scenarios/how-much-to-save-each-month"}
+        pageName={"How Much Should I Save Each Month to Reach My Goal?"}
+        faqs={[
+          {
+            "q": "How does the calculator determine the required monthly contribution?",
+            "a": "The calculator runs a high-precision binary search simulation over the exact monthly compounding equation to find the smallest monthly deposit that achieves or surpasses your target goal within your chosen deadline."
+          },
+          {
+            "q": "Are contributions assumed at the beginning or end of each month?",
+            "a": "In this simulation model, monthly deposits are added during each monthly compounding cycle, allowing current balance plus interest to accumulate consecutively."
+          },
+          {
+            "q": "What if I cannot afford the required monthly deposit?",
+            "a": "If the monthly deposit exceeds your budget, you have three options: extend your deadline, lower your target goal amount, or deposit an initial lump sum upfront to boost early compounding."
+          },
+          {
+            "q": "Does this calculation factor in taxes or account fees?",
+            "a": "No. The simulation calculates pure pre-tax interest growth. If your savings are held in a taxable account, taxes on earned interest will slightly reduce your net growth rate."
+          }
+        ]}
+      />
+      <SavingsGoalMonthlyDepositView locale="en" />
+    </>
+  );
 }

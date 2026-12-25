@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     }));
 
-    // 2. Localized pilot tool pages (10 pilot tools × 5 locales = 50 URLs)
+    // 2. Localized pilot tool pages (64 pilot tools × 5 locales = 320 URLs)
     const localizedToolPages: MetadataRoute.Sitemap = [];
     for (const locale of NON_DEFAULT_LOCALES) {
       for (const slug of PILOT_TOOLS) {
