@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Percent, DollarSign, Calendar, Clock, RefreshCw } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 import {
   convertCurrency,
   fetchExchangeRates,
@@ -15,6 +16,7 @@ import {
 // 1. EMI / LOAN CALCULATOR
 // ==========================================
 export function EMICalculator() {
+  const { tr, currency, fmtCurrency } = useToolUi();
   const [amount, setAmount] = useState(100000);
   const [rate, setRate] = useState(6.5);
   const [tenure, setTenure] = useState(5);
@@ -64,7 +66,7 @@ export function EMICalculator() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-5">
           <div>
-            <label className="block text-sm font-semibold mb-2">Loan Amount ($)</label>
+            <label className="block text-sm font-semibold mb-2">{tr('Loan Amount')} ({currency})</label>
             <input 
               type="range" min="1000" max="1000000" step="5000" value={amount}
               onChange={(e) => setAmount(Number(e.target.value))}
@@ -77,7 +79,7 @@ export function EMICalculator() {
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold mb-2">Interest Rate (% p.a.)</label>
+            <label className="block text-sm font-semibold mb-2">{tr('Interest Rate (% p.a.)')}</label>
             <input 
               type="range" min="1" max="25" step="0.1" value={rate}
               onChange={(e) => setRate(Number(e.target.value))}
@@ -91,19 +93,19 @@ export function EMICalculator() {
           </div>
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="text-sm font-semibold">Tenure</label>
+              <label className="text-sm font-semibold">{tr('Tenure')}</label>
               <div className="flex gap-2">
                 <button 
                   onClick={() => setIsYears(true)}
                   className={`px-2 py-0.5 text-xs font-bold rounded ${isYears ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}
                 >
-                  Years
+                  {tr('Years')}
                 </button>
                 <button 
                   onClick={() => setIsYears(false)}
                   className={`px-2 py-0.5 text-xs font-bold rounded ${!isYears ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}
                 >
-                  Months
+                  {tr('Months')}
                 </button>
               </div>
             </div>
@@ -123,8 +125,8 @@ export function EMICalculator() {
         <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-between gap-4 relative overflow-hidden min-h-[340px]">
           
           <div className="text-center">
-            <span className="text-xs uppercase tracking-widest opacity-80">Monthly EMI</span>
-            <div className="text-3xl font-extrabold mt-1">${emi.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+            <span className="text-xs uppercase tracking-widest opacity-80">{tr('Monthly EMI')}</span>
+            <div className="text-3xl font-extrabold mt-1">{fmtCurrency(emi)}</div>
           </div>
 
           {/* SVG Donut Chart Breakdown */}
@@ -155,7 +157,7 @@ export function EMICalculator() {
               </svg>
               {/* Text inside the donut */}
               <div className="absolute inset-0 flex flex-col items-center justify-center text-[10px] font-bold">
-                <span className="text-gray-300">Interest</span>
+                <span className="text-gray-300">{tr('Interest')}</span>
                 <span className="text-[#f97316] text-xs">{interestPercentage.toFixed(1)}%</span>
               </div>
             </div>
@@ -164,11 +166,11 @@ export function EMICalculator() {
             <div className="text-left space-y-1.5 text-xs font-semibold">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 bg-[#10b981] rounded-full shrink-0"></span>
-                <span className="opacity-90">Principal: {principalPercentage.toFixed(1)}%</span>
+                <span className="opacity-90">{tr('Principal')}: {principalPercentage.toFixed(1)}%</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 bg-[#f97316] rounded-full shrink-0"></span>
-                <span className="opacity-90">Interest: {interestPercentage.toFixed(1)}%</span>
+                <span className="opacity-90">{tr('Interest')}: {interestPercentage.toFixed(1)}%</span>
               </div>
             </div>
           </div>
@@ -177,12 +179,12 @@ export function EMICalculator() {
           
           <div className="grid grid-cols-2 gap-4 text-center">
             <div>
-              <span className="text-[10px] uppercase opacity-75">Total Interest</span>
-              <div className="text-lg font-bold mt-0.5">${totalInterest.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+              <span className="text-[10px] uppercase opacity-75">{tr('Total Interest')}</span>
+              <div className="text-lg font-bold mt-0.5">{fmtCurrency(totalInterest)}</div>
             </div>
             <div>
-              <span className="text-[10px] uppercase opacity-75">Total Payment</span>
-              <div className="text-lg font-bold mt-0.5">${totalPayment.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+              <span className="text-[10px] uppercase opacity-75">{tr('Total Payment')}</span>
+              <div className="text-lg font-bold mt-0.5">{fmtCurrency(totalPayment)}</div>
             </div>
           </div>
         </div>
@@ -195,6 +197,7 @@ export function EMICalculator() {
 // 2. COMPOUND INTEREST CALCULATOR
 // ==========================================
 export function CompoundInterestCalculator() {
+  const { tr, currency, fmtCurrency } = useToolUi();
   const [principal, setPrincipal] = useState(10000);
   const [rate, setRate] = useState(5.0);
   const [years, setYears] = useState(10);
@@ -224,50 +227,50 @@ export function CompoundInterestCalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Initial Principal ($)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Initial Principal')} ({currency})</label>
           <input 
             type="number" value={principal} onChange={(e) => setPrincipal(Number(e.target.value))}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm focus:ring-1 focus:ring-[#1a3c5e]"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Interest Rate (% p.a.)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Interest Rate (% p.a.)')}</label>
           <input 
             type="number" step="0.1" value={rate} onChange={(e) => setRate(Number(e.target.value))}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Duration (Years)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Duration (Years)')}</label>
           <input 
             type="number" value={years} onChange={(e) => setYears(Number(e.target.value))}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Compounding Frequency</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Compounding Frequency')}</label>
           <select 
             value={frequency} onChange={(e) => setFrequency(Number(e.target.value))}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm focus:outline-none"
           >
-            <option value={365}>Daily</option>
-            <option value={12}>Monthly</option>
-            <option value={4}>Quarterly</option>
-            <option value={2}>Semi-Annually</option>
-            <option value={1}>Annually</option>
+            <option value={365}>{tr('Daily')}</option>
+            <option value={12}>{tr('Monthly')}</option>
+            <option value={4}>{tr('Quarterly')}</option>
+            <option value={2}>{tr('Semi-Annually')}</option>
+            <option value={1}>{tr('Annually')}</option>
           </select>
         </div>
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-4">
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">End Balance</span>
-          <div className="text-3xl font-extrabold text-white mt-1">${total.toLocaleString(undefined, { minimumFractionDigits: 2 })}</div>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('End Balance')}</span>
+          <div className="text-3xl font-extrabold text-white mt-1">{fmtCurrency(total)}</div>
         </div>
         <div className="h-px bg-white/10 my-1"></div>
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Interest Gained</span>
-          <div className="text-xl font-bold text-[#f97316] mt-1">${interest.toLocaleString(undefined, { minimumFractionDigits: 2 })}</div>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Interest Gained')}</span>
+          <div className="text-xl font-bold text-[#f97316] mt-1">{fmtCurrency(interest)}</div>
         </div>
       </div>
     </div>
@@ -278,6 +281,7 @@ export function CompoundInterestCalculator() {
 // 3. SIMPLE INTEREST CALCULATOR
 // ==========================================
 export function SimpleInterestCalculator() {
+  const { tr, currency, fmtCurrency } = useToolUi();
   const [principal, setPrincipal] = useState(10000);
   const [rate, setRate] = useState(5.0);
   const [years, setYears] = useState(10);
@@ -305,21 +309,21 @@ export function SimpleInterestCalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Principal ($)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Principal')} ({currency})</label>
           <input 
             type="number" value={principal} onChange={(e) => setPrincipal(Number(e.target.value))}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Annual Rate (%)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Annual Rate (%)')}</label>
           <input 
             type="number" step="0.1" value={rate} onChange={(e) => setRate(Number(e.target.value))}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Tenure (Years)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Tenure (Years)')}</label>
           <input 
             type="number" value={years} onChange={(e) => setYears(Number(e.target.value))}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -329,13 +333,13 @@ export function SimpleInterestCalculator() {
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-4">
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Interest Earned</span>
-          <div className="text-2xl font-bold text-[#f97316] mt-1">${interest.toLocaleString(undefined, { minimumFractionDigits: 2 })}</div>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Interest Earned')}</span>
+          <div className="text-2xl font-bold text-[#f97316] mt-1">{fmtCurrency(interest)}</div>
         </div>
         <div className="h-px bg-white/10 my-1"></div>
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Final Total</span>
-          <div className="text-3xl font-extrabold text-white mt-1">${total.toLocaleString(undefined, { minimumFractionDigits: 2 })}</div>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Final Total')}</span>
+          <div className="text-3xl font-extrabold text-white mt-1">{fmtCurrency(total)}</div>
         </div>
       </div>
     </div>
@@ -346,6 +350,7 @@ export function SimpleInterestCalculator() {
 // 4. MORTGAGE CALCULATOR
 // ==========================================
 export function MortgageCalculator() {
+  const { tr, currency, fmtCurrency } = useToolUi();
   const [homeValue, setHomeValue] = useState(300000);
   const [downPayment, setDownPayment] = useState(60000);
   const [rate, setRate] = useState(4.5);
@@ -389,14 +394,14 @@ export function MortgageCalculator() {
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Home Value ($)</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Home Value')} ({currency})</label>
             <input 
               type="number" value={homeValue} onChange={(e) => setHomeValue(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Down Payment ($)</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Down Payment')} ({currency})</label>
             <input 
               type="number" value={downPayment} onChange={(e) => setDownPayment(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -405,14 +410,14 @@ export function MortgageCalculator() {
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Rate (%)</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Rate (%)')}</label>
             <input 
               type="number" step="0.1" value={rate} onChange={(e) => setRate(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Years</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Years')}</label>
             <input 
               type="number" value={years} onChange={(e) => setYears(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -421,21 +426,21 @@ export function MortgageCalculator() {
         </div>
         <div className="grid grid-cols-3 gap-2">
           <div>
-            <label className="block text-[9px] font-bold uppercase tracking-wider mb-2">Property Tax (%)</label>
+            <label className="block text-[9px] font-bold uppercase tracking-wider mb-2">{tr('Property Tax (%)')}</label>
             <input 
               type="number" step="0.1" value={tax} onChange={(e) => setTax(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-xs"
             />
           </div>
           <div>
-            <label className="block text-[9px] font-bold uppercase tracking-wider mb-2">Home Ins ($/yr)</label>
+            <label className="block text-[9px] font-bold uppercase tracking-wider mb-2">{tr('Home Ins (yr)')}</label>
             <input 
               type="number" value={insurance} onChange={(e) => setInsurance(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-xs"
             />
           </div>
           <div>
-            <label className="block text-[9px] font-bold uppercase tracking-wider mb-2">PMI Rate (%)</label>
+            <label className="block text-[9px] font-bold uppercase tracking-wider mb-2">{tr('PMI Rate (%)')}</label>
             <input 
               type="number" step="0.1" value={pmi} onChange={(e) => setPmi(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-xs"
@@ -445,10 +450,10 @@ export function MortgageCalculator() {
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center items-center">
-        <span className="text-xs uppercase tracking-widest opacity-85">Monthly Payment</span>
-        <div className="text-3xl font-extrabold mt-2">${monthlyPayment.toLocaleString(undefined, { minimumFractionDigits: 2 })}</div>
+        <span className="text-xs uppercase tracking-widest opacity-85">{tr('Monthly Payment')}</span>
+        <div className="text-3xl font-extrabold mt-2">{fmtCurrency(monthlyPayment)}</div>
         <p className="text-[10px] text-white/70 text-center mt-3 max-w-[200px]">
-          Includes Principal &amp; Interest, Tax, Insurance and PMI (if down payment &lt; 20%)
+          {tr('Includes Principal & Interest, Tax, Insurance and PMI (if down payment < 20%)')}
         </p>
       </div>
     </div>
@@ -459,6 +464,7 @@ export function MortgageCalculator() {
 // 5. SALARY CALCULATOR
 // ==========================================
 export function SalaryCalculator() {
+  const { tr, currency, fmtCurrency } = useToolUi();
   const [payAmount, setPayAmount] = useState(50000);
   const [period, setPeriod] = useState('year'); // 'hour', 'week', 'month', 'year'
   const [hoursPerWeek, setHoursPerWeek] = useState(40);
@@ -496,26 +502,26 @@ export function SalaryCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Wage Amount ($)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Wage Amount')} ({currency})</label>
           <input 
             type="number" value={payAmount} onChange={(e) => setPayAmount(Number(e.target.value))}
             className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Pay Period</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Pay Period')}</label>
           <select 
             value={period} onChange={(e) => setPeriod(e.target.value)}
             className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
           >
-            <option value="year">Yearly</option>
-            <option value="month">Monthly</option>
-            <option value="week">Weekly</option>
-            <option value="hour">Hourly</option>
+            <option value="year">{tr('Yearly')}</option>
+            <option value="month">{tr('Monthly')}</option>
+            <option value="week">{tr('Weekly')}</option>
+            <option value="hour">{tr('Hourly')}</option>
           </select>
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Hours Per Week</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Hours Per Week')}</label>
           <input 
             type="number" value={hoursPerWeek} onChange={(e) => setHoursPerWeek(Number(e.target.value))}
             className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -527,16 +533,16 @@ export function SalaryCalculator() {
         <table className="w-full border-collapse">
           <thead>
             <tr className="bg-gray-50 dark:bg-gray-800/50 text-gray-500 font-semibold border-b border-gray-200 dark:border-gray-800">
-              <th className="p-3 text-left">Period</th>
-              <th className="p-3 text-right">Income (Gross)</th>
+              <th className="p-3 text-left">{tr('Period')}</th>
+              <th className="p-3 text-right">{tr('Income (Gross)')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-150 dark:divide-gray-850">
             {Object.entries(breakdown).map(([key, val]) => (
               <tr key={key} className="hover:bg-gray-50/50 dark:hover:bg-gray-800/10">
-                <td className="p-3 font-semibold capitalize text-gray-700 dark:text-gray-300">{key}</td>
+                <td className="p-3 font-semibold capitalize text-gray-700 dark:text-gray-300">{tr(key)}</td>
                 <td className="p-3 text-right font-mono font-bold text-gray-950 dark:text-gray-50">
-                  ${val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  {fmtCurrency(val)}
                 </td>
               </tr>
             ))}
@@ -641,6 +647,7 @@ export function TaxCalculator() {
 // 7. DISCOUNT / SALE PRICE CALCULATOR
 // ==========================================
 export function DiscountCalculator() {
+  const { tr, currency, fmtCurrency } = useToolUi();
   const [price, setPrice] = useState(100);
   const [discount, setDiscount] = useState(20);
   const [tax, setTax] = useState(8.25);
@@ -665,7 +672,7 @@ export function DiscountCalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Original Price ($)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Original Price')} ({currency})</label>
           <input 
             type="number" value={price} onChange={(e) => setPrice(Number(e.target.value))}
             className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -673,14 +680,14 @@ export function DiscountCalculator() {
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Discount (%)</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Discount (%)')}</label>
             <input 
               type="number" value={discount} onChange={(e) => setDiscount(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Sales Tax (%)</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Sales Tax (%)')}</label>
             <input 
               type="number" step="0.01" value={tax} onChange={(e) => setTax(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -691,13 +698,13 @@ export function DiscountCalculator() {
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-4">
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">You Save</span>
-          <div className="text-2xl font-bold text-[#f97316] mt-1">${savings.toLocaleString(undefined, { minimumFractionDigits: 2 })}</div>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('You Save')}</span>
+          <div className="text-2xl font-bold text-[#f97316] mt-1">{fmtCurrency(savings)}</div>
         </div>
         <div className="h-px bg-white/10 my-1"></div>
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Final Price (with tax)</span>
-          <div className="text-3xl font-extrabold text-white mt-1">${finalPrice.toLocaleString(undefined, { minimumFractionDigits: 2 })}</div>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Final Price (with tax)')}</span>
+          <div className="text-3xl font-extrabold text-white mt-1">{fmtCurrency(finalPrice)}</div>
         </div>
       </div>
     </div>
@@ -708,6 +715,7 @@ export function DiscountCalculator() {
 // 8. TIP CALCULATOR
 // ==========================================
 export function TipCalculator() {
+  const { tr, currency, fmtCurrency } = useToolUi();
   const [bill, setBill] = useState(80);
   const [tipPercent, setTipPercent] = useState(18);
   const [guests, setGuests] = useState(2);
@@ -734,7 +742,7 @@ export function TipCalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Total Bill ($)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Total Bill')} ({currency})</label>
           <input 
             type="number" value={bill} onChange={(e) => setBill(Number(e.target.value))}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -742,14 +750,14 @@ export function TipCalculator() {
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Tip (%)</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Tip (%)')}</label>
             <input 
               type="number" value={tipPercent} onChange={(e) => setTipPercent(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Guests</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Guests')}</label>
             <input 
               type="number" min="1" value={guests} onChange={(e) => setGuests(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -760,15 +768,15 @@ export function TipCalculator() {
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-3.5">
         <div className="grid grid-cols-2 gap-2 text-sm text-white/80">
-          <div>Tip Amount:</div>
-          <div className="text-right font-bold text-white">${tipTotal.toFixed(2)}</div>
-          <div>Total Bill:</div>
-          <div className="text-right font-bold text-white">${billTotal.toFixed(2)}</div>
+          <div>{tr('Tip Amount:')}</div>
+          <div className="text-right font-bold text-white">{fmtCurrency(tipTotal)}</div>
+          <div>{tr('Total Bill:')}</div>
+          <div className="text-right font-bold text-white">{fmtCurrency(billTotal)}</div>
         </div>
         <div className="h-px bg-white/10 my-1"></div>
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Share Per Person</span>
-          <div className="text-3xl font-extrabold text-white mt-1">${sharePerPerson.toLocaleString(undefined, { minimumFractionDigits: 2 })}</div>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Share Per Person')}</span>
+          <div className="text-3xl font-extrabold text-white mt-1">{fmtCurrency(sharePerPerson)}</div>
         </div>
       </div>
     </div>
@@ -779,6 +787,7 @@ export function TipCalculator() {
 // 9. RETIREMENT SAVINGS CALCULATOR
 // ==========================================
 export function RetirementSavingsCalculator() {
+  const { tr, currency, fmtCurrency, isEn } = useToolUi();
   const [currentAge, setCurrentAge] = useState(25);
   const [retirementAge, setRetirementAge] = useState(65);
   const [currentSavings, setCurrentSavings] = useState(5000);
@@ -814,14 +823,14 @@ export function RetirementSavingsCalculator() {
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Current Age</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Current Age')}</label>
             <input 
               type="number" value={currentAge} onChange={(e) => setCurrentAge(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Retirement Age</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Retirement Age')}</label>
             <input 
               type="number" value={retirementAge} onChange={(e) => setRetirementAge(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -830,14 +839,14 @@ export function RetirementSavingsCalculator() {
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Current Nest Egg ($)</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Current Nest Egg')} ({currency})</label>
             <input 
               type="number" value={currentSavings} onChange={(e) => setCurrentSavings(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Monthly Deposit ($)</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Monthly Deposit')} ({currency})</label>
             <input 
               type="number" value={monthlyContribution} onChange={(e) => setMonthlyContribution(Number(e.target.value))}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -845,7 +854,7 @@ export function RetirementSavingsCalculator() {
           </div>
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Return Rate (%)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Return Rate (%)')}</label>
           <input 
             type="number" step="0.1" value={rate} onChange={(e) => setRate(Number(e.target.value))}
             className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -854,10 +863,12 @@ export function RetirementSavingsCalculator() {
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center items-center">
-        <span className="text-xs uppercase tracking-widest opacity-85">Retirement Nest Egg</span>
-        <div className="text-3xl font-extrabold mt-2">${nestEgg.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</div>
+        <span className="text-xs uppercase tracking-widest opacity-85">{tr('Retirement Nest Egg')}</span>
+        <div className="text-3xl font-extrabold mt-2">{fmtCurrency(nestEgg, 0)}</div>
         <p className="text-[10px] text-white/70 text-center mt-3 max-w-[200px]">
-          Estimated cumulative balance after {retirementAge - currentAge} years compounding at {rate}% annual return.
+          {isEn
+            ? `Estimated cumulative balance after ${retirementAge - currentAge} years compounding at ${rate}% annual return.`
+            : `${retirementAge - currentAge} ${tr('Years')} · ${rate}%`}
         </p>
       </div>
     </div>
@@ -868,6 +879,7 @@ export function RetirementSavingsCalculator() {
 // 10. CURRENCY CONVERTER
 // ==========================================
 export function CurrencyConverter() {
+  const { tr, fmtNumber } = useToolUi();
   const [amount, setAmount] = useState(100);
   const [fromCurrency, setFromCurrency] = useState('USD');
   const [toCurrency, setToCurrency] = useState('EUR');
@@ -901,7 +913,7 @@ export function CurrencyConverter() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Amount</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Amount')}</label>
           <input 
             type="number" value={amount} onChange={(e) => setAmount(Number(e.target.value))}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -909,7 +921,7 @@ export function CurrencyConverter() {
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">From</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('From')}</label>
             <select 
               value={fromCurrency} onChange={(e) => setFromCurrency(e.target.value)}
               className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -918,7 +930,7 @@ export function CurrencyConverter() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">To</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('To')}</label>
             <select 
               value={toCurrency} onChange={(e) => setToCurrency(e.target.value)}
               className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -931,21 +943,21 @@ export function CurrencyConverter() {
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-4 text-center">
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Converted Value</span>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Converted Value')}</span>
           <div className="text-3xl font-extrabold text-white mt-1">
-            {converted.toLocaleString(undefined, { minimumFractionDigits: 2 })} {toCurrency}
+            {fmtNumber(converted, { minimumFractionDigits: 2 })} {toCurrency}
           </div>
           <div className="text-xs text-white/80 mt-2 font-medium">
-            Rate reference: 1 {fromCurrency} = {currentRate} {toCurrency}
+            {tr('Rate reference:')} 1 {fromCurrency} = {currentRate} {toCurrency}
           </div>
           <div className="text-[10px] text-white/60 mt-2 space-y-0.5">
             <div>
-              Source: {ratesInfo.source}
-              {ratesInfo.lastUpdated ? ` • Updated: ${ratesInfo.lastUpdated}` : ''}
+              {tr('Source:')} {ratesInfo.source}
+              {ratesInfo.lastUpdated ? ` • ${tr('Updated:')} ${ratesInfo.lastUpdated}` : ''}
             </div>
             {ratesInfo.isStale && (
               <div className="text-amber-200/90 text-[10px]">
-                Notice: Using cached/offline reference rates.
+                {tr('Notice: Using cached/offline reference rates.')}
               </div>
             )}
           </div>

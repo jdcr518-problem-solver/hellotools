@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { DollarSign, Percent, Calendar, FileText, ChevronDown, ChevronUp } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // PURE CALCULATION TYPES & FUNCTIONS (outside component for independent testing)
@@ -199,8 +200,9 @@ export default function AmortizationCalculator() {
   const totalPages  = Math.ceil(displayRows.length / ROWS_PER_PAGE);
 
   // ── Helpers ───────────────────────────────────────────────────────────────
-  const fmt  = (n: number) => '$' + (Number.isFinite(n) ? n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—');
-  const fmtN = (n: number) =>       Number.isFinite(n) ? n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—';
+  const { tr, currency, fmtCurrency, fmtNumber } = useToolUi();
+  const fmt  = (n: number) => Number.isFinite(n) ? fmtCurrency(n) : '—';
+  const fmtN = (n: number) => Number.isFinite(n) ? fmtNumber(n, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—';
 
   const inputClass = 'w-full pl-9 pr-4 py-2 border border-gray-200 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900 text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#1a3c5e]';
   const labelClass = 'text-xs font-semibold text-slate-700 dark:text-slate-200';
@@ -213,11 +215,11 @@ export default function AmortizationCalculator() {
 
         {/* Left: Inputs */}
         <div className="lg:col-span-5 bg-gray-50 dark:bg-gray-800/40 p-5 rounded-2xl border border-gray-200/50 dark:border-gray-800/80 space-y-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Loan Parameters</h3>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">{tr('Loan Parameters')}</h3>
 
           {/* Loan Amount */}
           <div className="space-y-1">
-            <label htmlFor="amort-loan-amount" className={labelClass}>Loan Amount ($)</label>
+            <label htmlFor="amort-loan-amount" className={labelClass}>{tr('Loan Amount')} ({currency})</label>
             <div className="relative">
               <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input id="amort-loan-amount" type="number" min="0.01" max="10000000" step="100"
@@ -228,7 +230,7 @@ export default function AmortizationCalculator() {
 
           {/* Interest Rate */}
           <div className="space-y-1">
-            <label htmlFor="amort-rate" className={labelClass}>Annual Interest Rate (%)</label>
+            <label htmlFor="amort-rate" className={labelClass}>{tr('Annual Interest Rate (%)')}</label>
             <div className="relative">
               <Percent className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input id="amort-rate" type="number" min="0" max="30" step="0.01"
@@ -240,13 +242,13 @@ export default function AmortizationCalculator() {
           {/* Loan Term */}
           <div className="space-y-1">
             <div className="flex justify-between items-center">
-              <label htmlFor="amort-term" className={labelClass}>Loan Term</label>
+              <label htmlFor="amort-term" className={labelClass}>{tr('Loan Term')}</label>
               <div className="flex bg-gray-200 dark:bg-gray-800 rounded-lg p-0.5 overflow-hidden">
                 {(['months', 'years'] as const).map(u => (
                   <button key={u} type="button" onClick={() => setTermUnit(u)}
                     className={`px-2 py-1 text-[10px] font-bold rounded-md transition-all ${termUnit === u ? 'bg-white dark:bg-gray-900 text-blue-600' : 'text-slate-500'}`}
                     aria-pressed={termUnit === u}>
-                    {u.charAt(0).toUpperCase() + u.slice(1)}
+                    {tr(u === 'months' ? 'Months' : 'Years')}
                   </button>
                 ))}
               </div>
@@ -258,7 +260,7 @@ export default function AmortizationCalculator() {
 
           {/* Start Date (optional) */}
           <div className="space-y-1">
-            <label htmlFor="amort-start-date" className={labelClass}>Loan Start Date <span className="font-normal opacity-60">(optional)</span></label>
+            <label htmlFor="amort-start-date" className={labelClass}>{tr('Loan Start Date')} <span className="font-normal opacity-60">{tr('(optional)')}</span></label>
             <div className="relative">
               <Calendar className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input id="amort-start-date" type="date"
@@ -279,7 +281,7 @@ export default function AmortizationCalculator() {
         {/* Right: Output Card */}
         <div className="lg:col-span-7 flex flex-col gap-4">
           <div className="bg-[#1a3c5e] text-white rounded-2xl p-6 flex flex-col items-center justify-center text-center space-y-3 shadow-md min-h-[160px]">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-200">Monthly Payment</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-200">{tr('Monthly Payment')}</span>
 
             {/* aria-live on the concise result summary only */}
             <div aria-live="polite" aria-label={result ? `Monthly payment: ${fmt(result.regularPayment)}` : 'Enter valid inputs to calculate'}>
@@ -294,7 +296,7 @@ export default function AmortizationCalculator() {
 
             {result?.finalPaymentDiffers && (
               <p className="text-xs text-blue-200/80">
-                Final payment: {fmt(result.finalPaymentAmount)} (adjusted to close balance to $0.00)
+                {tr('Final payment')}: {fmt(result.finalPaymentAmount)}
               </p>
             )}
           </div>
@@ -303,9 +305,9 @@ export default function AmortizationCalculator() {
           {result && (
             <div className="grid grid-cols-3 gap-3">
               {[
-                { label: 'Total Principal', value: fmt(loanAmount) },
-                { label: 'Total Interest', value: fmt(result.totalInterest) },
-                { label: 'Total Cost', value: fmt(result.totalCost) },
+                { label: tr('Total Principal'), value: fmt(loanAmount) },
+                { label: tr('Total Interest'), value: fmt(result.totalInterest) },
+                { label: tr('Total Cost'), value: fmt(result.totalCost) },
               ].map(({ label, value }) => (
                 <div key={label} className="bg-gray-50/30 dark:bg-gray-900/10 border border-gray-200/50 dark:border-gray-850 p-4 rounded-xl space-y-1 text-center">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">{label}</span>
@@ -327,19 +329,19 @@ export default function AmortizationCalculator() {
                 <button key={v} role="tab" aria-selected={scheduleView === v}
                   onClick={() => { setScheduleView(v); setPage(0); setShowAll(false); }}
                   className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all ${scheduleView === v ? 'bg-white dark:bg-gray-900 text-[#1a3c5e] dark:text-blue-400 shadow-sm' : 'text-slate-500'}`}>
-                  {v.charAt(0).toUpperCase() + v.slice(1)}
+                  {tr(v === 'monthly' ? 'Monthly' : 'Annual')}
                 </button>
               ))}
             </div>
 
             <div className="flex items-center gap-2">
               {!showAll && displayRows.length > ROWS_PER_PAGE && (
-                <span className="text-xs text-slate-400">Page {page + 1} of {totalPages}</span>
+                <span className="text-xs text-slate-400">{page + 1} / {totalPages}</span>
               )}
               <button onClick={() => { setShowAll(p => !p); setPage(0); }}
                 className="flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 dark:text-blue-400 transition-colors">
                 <FileText className="h-3.5 w-3.5" />
-                {showAll ? 'Paginate' : 'Show All'}
+                {showAll ? tr('Paginate') : tr('Show All')}
               </button>
             </div>
           </div>
@@ -352,19 +354,19 @@ export default function AmortizationCalculator() {
                   {scheduleView === 'monthly' ? (
                     <>
                       <th scope="col" className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-slate-500">#</th>
-                      <th scope="col" className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-slate-500">{startDate ? 'Date' : 'Month'}</th>
-                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">Payment</th>
-                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">Principal</th>
-                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">Interest</th>
-                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">Balance</th>
+                      <th scope="col" className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-slate-500">{startDate ? tr('Date') : tr('Month')}</th>
+                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">{tr('Payment')}</th>
+                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">{tr('Principal')}</th>
+                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">{tr('Interest')}</th>
+                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">{tr('Balance')}</th>
                     </>
                   ) : (
                     <>
-                      <th scope="col" className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-slate-500">Year</th>
-                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">Total Payments</th>
-                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">Principal</th>
-                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">Interest</th>
-                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">Ending Balance</th>
+                      <th scope="col" className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-slate-500">{tr('Year')}</th>
+                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">{tr('Total Payments')}</th>
+                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">{tr('Principal')}</th>
+                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">{tr('Interest')}</th>
+                      <th scope="col" className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500">{tr('Ending Balance')}</th>
                     </>
                   )}
                 </tr>
@@ -400,11 +402,11 @@ export default function AmortizationCalculator() {
             <div className="flex justify-center gap-2">
               <button onClick={() => setPage(p => Math.max(0, p - 1))} disabled={page === 0}
                 className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg border border-gray-200 dark:border-gray-800 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-                <ChevronUp className="h-3 w-3 rotate-[-90deg]" /> Prev
+                <ChevronUp className="h-3 w-3 rotate-[-90deg]" /> {tr('Prev')}
               </button>
               <button onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))} disabled={page === totalPages - 1}
                 className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg border border-gray-200 dark:border-gray-800 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-                Next <ChevronDown className="h-3 w-3 rotate-[-90deg]" />
+                {tr('Next')} <ChevronDown className="h-3 w-3 rotate-[-90deg]" />
               </button>
             </div>
           )}

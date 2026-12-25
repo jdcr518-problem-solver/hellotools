@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import { AlertCircle, HelpCircle, Clipboard, Check } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 export default function StandardDeviationCalculator() {
+  const { tr } = useToolUi();
   const [inputVal, setInputVal] = useState('2, 4, 4, 4, 5, 5, 7, 9');
 
   // Outputs
@@ -93,7 +95,7 @@ export default function StandardDeviationCalculator() {
 
         <div className="space-y-1">
           <label htmlFor="numbers-dataset" className="text-xs font-semibold text-slate-500">
-            Data values (separated by commas, spaces, or newlines)
+            {tr('Numbers (comma or space separated)')}
           </label>
           <textarea
             id="numbers-dataset"
@@ -117,20 +119,20 @@ export default function StandardDeviationCalculator() {
       <div className="lg:col-span-7 bg-[#1a3c5e] text-white dark:bg-blue-950/20 border border-transparent dark:border-blue-900/30 rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-6">
         
         <div className="space-y-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-blue-200 dark:text-blue-400">Statistical metrics</h3>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-blue-200 dark:text-blue-400">{tr('Statistical metrics')}</h3>
           
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-blue-900/20 dark:bg-blue-950/40 p-4 rounded-xl border border-blue-800/25 dark:border-blue-900/10">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">Sample Std Dev (s)</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">{tr('Sample Std Dev (s)')}</span>
               <span className="text-2xl font-black font-mono text-white">
-                {samSd !== null ? samSd.toFixed(4) : 'None'}
+                {samSd !== null ? samSd.toFixed(4) : '—'}
               </span>
             </div>
 
             <div className="bg-blue-900/20 dark:bg-blue-950/40 p-4 rounded-xl border border-blue-800/25 dark:border-blue-900/10">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">Population Std Dev (σ)</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">{tr('Population Std Dev (σ)')}</span>
               <span className="text-2xl font-black font-mono text-white">
-                {popSd !== null ? popSd.toFixed(4) : 'None'}
+                {popSd !== null ? popSd.toFixed(4) : '—'}
               </span>
             </div>
           </div>
@@ -138,35 +140,35 @@ export default function StandardDeviationCalculator() {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
             
             <div className="bg-blue-900/10 dark:bg-blue-950/25 p-3 rounded-lg border border-blue-800/15 dark:border-blue-900/5">
-              <span className="text-[9px] font-bold text-blue-300 block uppercase">Mean (μ)</span>
-              <span className="font-mono font-bold">{mean !== null ? mean.toFixed(4) : 'None'}</span>
+              <span className="text-[9px] font-bold text-blue-300 block uppercase">{tr('Mean (Average)')}</span>
+              <span className="font-mono font-bold">{mean !== null ? mean.toFixed(4) : '—'}</span>
             </div>
 
             <div className="bg-blue-900/10 dark:bg-blue-950/25 p-3 rounded-lg border border-blue-800/15 dark:border-blue-900/5">
-              <span className="text-[9px] font-bold text-blue-300 block uppercase">Median</span>
-              <span className="font-mono font-bold">{median !== null ? median.toFixed(2) : 'None'}</span>
+              <span className="text-[9px] font-bold text-blue-300 block uppercase">{tr('Median')}</span>
+              <span className="font-mono font-bold">{median !== null ? median.toFixed(2) : '—'}</span>
             </div>
 
             <div className="bg-blue-900/10 dark:bg-blue-950/25 p-3 rounded-lg border border-blue-800/15 dark:border-blue-900/5">
-              <span className="text-[9px] font-bold text-blue-300 block uppercase">Count (N)</span>
-              <span className="font-mono font-bold">{count !== null ? count : 'None'}</span>
+              <span className="text-[9px] font-bold text-blue-300 block uppercase">{tr('Count')} (N)</span>
+              <span className="font-mono font-bold">{count !== null ? count : '—'}</span>
             </div>
 
             <div className="bg-blue-900/10 dark:bg-blue-950/25 p-3 rounded-lg border border-blue-800/15 dark:border-blue-900/5">
-              <span className="text-[9px] font-bold text-blue-300 block uppercase">Range</span>
-              <span className="font-mono font-bold">{rangeVal !== null ? rangeVal.toFixed(2) : 'None'}</span>
+              <span className="text-[9px] font-bold text-blue-300 block uppercase">{tr('Range')}</span>
+              <span className="font-mono font-bold">{rangeVal !== null ? rangeVal.toFixed(2) : '—'}</span>
             </div>
 
             <div className="bg-blue-900/10 dark:bg-blue-950/25 p-3 rounded-lg border border-blue-800/15 dark:border-blue-900/5">
               <span className="text-[9px] font-bold text-blue-300 block uppercase">Min / Max</span>
               <span className="font-mono font-bold">
-                {minVal !== null && maxVal !== null ? `${minVal} / ${maxVal}` : 'None'}
+                {minVal !== null && maxVal !== null ? `${minVal} / ${maxVal}` : '—'}
               </span>
             </div>
 
             <div className="bg-blue-900/10 dark:bg-blue-950/25 p-3 rounded-lg border border-blue-800/15 dark:border-blue-900/5">
-              <span className="text-[9px] font-bold text-blue-300 block uppercase">Sample Variance</span>
-              <span className="font-mono font-bold">{samVariance !== null ? samVariance.toFixed(4) : 'None'}</span>
+              <span className="text-[9px] font-bold text-blue-300 block uppercase">{tr('Sample Variance')}</span>
+              <span className="font-mono font-bold">{samVariance !== null ? samVariance.toFixed(4) : '—'}</span>
             </div>
 
           </div>

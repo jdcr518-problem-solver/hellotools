@@ -23,6 +23,7 @@ import {
   isPilotTool,
   Locale,
 } from '@/lib/i18n';
+import { getUiText } from '@/lib/tool-ui-i18n';
 
 interface LanguageSwitcherProps {
   className?: string;
@@ -92,7 +93,7 @@ export default function LanguageSwitcher({ className }: LanguageSwitcherProps) {
       {/* Trigger button */}
       <button
         onClick={() => setOpen((v) => !v)}
-        aria-label="Select language"
+        aria-label={getUiText(currentLocale, 'Select language')}
         aria-expanded={open}
         aria-haspopup="listbox"
         className="flex items-center gap-1.5 h-9 px-3 text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/50"
@@ -107,7 +108,7 @@ export default function LanguageSwitcher({ className }: LanguageSwitcherProps) {
       {open && (
         <div
           role="listbox"
-          aria-label="Language options"
+          aria-label={getUiText(currentLocale, 'Language options')}
           className="absolute right-0 top-full mt-1.5 w-56 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-2xl z-50 overflow-hidden"
         >
           {/* Header */}

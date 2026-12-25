@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Clipboard, Check, RefreshCw } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 const WORDS_CORPUS = [
   "lorem", "ipsum", "dolor", "sit", "amet", "consectetur", "adipiscing", "elit", "sed", "do", "eiusmod",
@@ -21,6 +22,7 @@ const WORDS_CORPUS = [
 ];
 
 export default function LoremIpsumGenerator() {
+  const { tr } = useToolUi();
   const [genType, setGenType] = useState<'paragraphs' | 'sentences' | 'words'>('paragraphs');
   const [count, setCount] = useState('5');
   const [startWithLorem, setStartWithLorem] = useState(true);
@@ -109,11 +111,11 @@ export default function LoremIpsumGenerator() {
       
       {/* Input Options Column (White Card) */}
       <div className="lg:col-span-5 bg-white dark:bg-gray-900 rounded-2xl p-6 border border-gray-150 dark:border-gray-800/80 shadow-sm space-y-5">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Generator Options</h3>
+        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">{tr('Generator Options')}</h3>
 
         {/* Generator Type Selector */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-500">Generate type</label>
+          <label className="text-xs font-semibold text-slate-500">{tr('Generate type')}</label>
           <div className="flex bg-gray-100 dark:bg-gray-850 rounded-lg p-0.5 overflow-hidden">
             <button
               onClick={() => { setGenType('paragraphs'); setCount('5'); }}
@@ -121,7 +123,7 @@ export default function LoremIpsumGenerator() {
                 genType === 'paragraphs' ? 'bg-white dark:bg-gray-900 text-blue-600 shadow-sm' : 'text-slate-550'
               }`}
             >
-              Paragraphs
+              {tr('Paragraphs')}
             </button>
             <button
               onClick={() => { setGenType('sentences'); setCount('10'); }}
@@ -129,7 +131,7 @@ export default function LoremIpsumGenerator() {
                 genType === 'sentences' ? 'bg-white dark:bg-gray-900 text-blue-600 shadow-sm' : 'text-slate-550'
               }`}
             >
-              Sentences
+              {tr('Sentences')}
             </button>
             <button
               onClick={() => { setGenType('words'); setCount('100'); }}
@@ -137,7 +139,7 @@ export default function LoremIpsumGenerator() {
                 genType === 'words' ? 'bg-white dark:bg-gray-900 text-blue-600 shadow-sm' : 'text-slate-550'
               }`}
             >
-              Words
+              {tr('Words')}
             </button>
           </div>
         </div>
@@ -145,7 +147,7 @@ export default function LoremIpsumGenerator() {
         {/* Quantity Count Slider */}
         <div className="space-y-2">
           <div className="flex justify-between text-xs font-semibold text-slate-500">
-            <span>Count</span>
+            <span>{tr('Count')}</span>
             <span className="font-bold text-slate-700 dark:text-slate-200">{count}</span>
           </div>
           <input
@@ -175,7 +177,7 @@ export default function LoremIpsumGenerator() {
           className="w-full py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-250 dark:border-gray-850 hover:bg-gray-100 text-xs font-bold rounded-lg shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
         >
           <RefreshCw className="h-4 w-4 text-slate-400" />
-          <span>Regenerate Text</span>
+          <span>{tr('Regenerate Text')}</span>
         </button>
 
       </div>
@@ -186,14 +188,14 @@ export default function LoremIpsumGenerator() {
         <div className="space-y-3 flex-1 flex flex-col">
           <div className="flex justify-between items-center">
             <span className="text-[10px] font-bold uppercase tracking-wider text-blue-200 dark:text-blue-400">
-              Generated Lorem Ipsum
+              {tr('Generated Lorem Ipsum')}
             </span>
             <button
               onClick={handleCopy}
               className="flex items-center gap-1.5 py-1 px-3 bg-blue-650 hover:bg-blue-700 text-white rounded-lg font-bold text-xs shadow-sm transition cursor-pointer"
             >
               {isCopied ? <Check className="h-3.5 w-3.5" /> : <Clipboard className="h-3.5 w-3.5" />}
-              <span>{isCopied ? 'Copied' : 'Copy'}</span>
+              <span>{isCopied ? tr('Copied!') : tr('Copy')}</span>
             </button>
           </div>
 

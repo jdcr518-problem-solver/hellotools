@@ -2,11 +2,13 @@
 
 import React, { useState, useEffect } from 'react';
 import { Type, Sparkles, Trash2, ListOrdered, CheckCircle2 } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 // ==========================================
 // 21. WORD COUNTER
 // ==========================================
 export function WordCounter() {
+  const { tr } = useToolUi();
   const [text, setText] = useState('Type or paste your text here to analyze content stats.');
   const [stats, setStats] = useState({ words: 0, charsWithSpace: 0, charsNoSpace: 0, sentences: 0, paragraphs: 0, readingTime: 0 });
 
@@ -36,7 +38,7 @@ export function WordCounter() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
       <div className="md:col-span-2 space-y-4">
-        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500">Input Text</label>
+        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500">{tr('Input Text')}</label>
         <textarea 
           rows={8} value={text} onChange={(e) => setText(e.target.value)}
           className="w-full p-3 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 text-sm focus:outline-none focus:ring-1 focus:ring-[#1a3c5e]"
@@ -44,22 +46,22 @@ export function WordCounter() {
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-5 rounded-xl flex flex-col justify-center gap-3">
-        <h4 className="font-bold text-white/90 uppercase text-xs mb-1">Text Metrics</h4>
+        <h4 className="font-bold text-white/90 uppercase text-xs mb-1">{tr('Text Metrics')}</h4>
         <div className="grid grid-cols-2 gap-2 text-xs text-white/90">
-          <div>Words:</div>
+          <div>{tr('Words')}:</div>
           <div className="text-right font-mono font-bold text-white">{stats.words}</div>
-          <div>Chars (with spaces):</div>
+          <div>{tr('Characters')}:</div>
           <div className="text-right font-mono font-bold text-white">{stats.charsWithSpace}</div>
-          <div>Chars (no spaces):</div>
+          <div>{tr('No Spaces')}:</div>
           <div className="text-right font-mono font-bold text-white">{stats.charsNoSpace}</div>
-          <div>Sentences:</div>
+          <div>{tr('Sentences')}:</div>
           <div className="text-right font-mono font-bold text-white">{stats.sentences}</div>
-          <div>Paragraphs:</div>
+          <div>{tr('Paragraphs')}:</div>
           <div className="text-right font-mono font-bold text-white">{stats.paragraphs}</div>
         </div>
         <div className="h-px bg-white/10 my-1"></div>
         <div className="text-xs text-center">
-          Est. Reading Time: <span className="font-bold text-[#f97316]">{stats.readingTime} min</span>
+          {tr('Reading Time')}: <span className="font-bold text-[#f97316]">{stats.readingTime} min</span>
         </div>
       </div>
     </div>
@@ -70,6 +72,7 @@ export function WordCounter() {
 // 22. CHARACTER COUNTER
 // ==========================================
 export function CharacterCounter() {
+  const { tr } = useToolUi();
   const [text, setText] = useState('Quick letter limit count.');
   const [chars, setChars] = useState(0);
   const [noSpaces, setNoSpaces] = useState(0);
@@ -84,7 +87,7 @@ export function CharacterCounter() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
       <div className="md:col-span-2 space-y-4">
-        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500">Input Text</label>
+        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500">{tr('Input Text')}</label>
         <textarea 
           rows={6} value={text} onChange={(e) => setText(e.target.value)}
           className="w-full p-3 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 text-sm focus:outline-none"
@@ -95,15 +98,15 @@ export function CharacterCounter() {
         <div className="grid grid-cols-3 gap-2">
           <div className="bg-white/10 border border-white/5 rounded-lg p-2 shadow-sm">
             <span className="text-2xl font-extrabold text-white block">{chars}</span>
-            <span className="text-[10px] text-white/70 block uppercase">Chars</span>
+            <span className="text-[10px] text-white/70 block uppercase">{tr('Characters')}</span>
           </div>
           <div className="bg-white/10 border border-white/5 rounded-lg p-2 shadow-sm">
             <span className="text-2xl font-extrabold text-white block">{noSpaces}</span>
-            <span className="text-[10px] text-white/70 block uppercase">No Space</span>
+            <span className="text-[10px] text-white/70 block uppercase">{tr('No Spaces')}</span>
           </div>
           <div className="bg-white/10 border border-white/5 rounded-lg p-2 shadow-sm">
             <span className="text-2xl font-extrabold text-white block">{lines}</span>
-            <span className="text-[10px] text-white/70 block uppercase">Lines</span>
+            <span className="text-[10px] text-white/70 block uppercase">{tr('Lines')}</span>
           </div>
         </div>
       </div>
@@ -115,6 +118,7 @@ export function CharacterCounter() {
 // 23. CASE CONVERTER
 // ==========================================
 export function CaseConverter() {
+  const { tr } = useToolUi();
   const [text, setText] = useState('sample case conversion text.');
 
   const toUpper = () => setText(prev => prev.toUpperCase());
@@ -139,17 +143,17 @@ export function CaseConverter() {
   return (
     <div className="space-y-5">
       <div>
-        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Input Text</label>
+        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">{tr('Input Text')}</label>
         <textarea 
           rows={6} value={text} onChange={(e) => setText(e.target.value)}
           className="w-full p-3 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 text-sm focus:outline-none"
         />
       </div>
       <div className="flex flex-wrap gap-2.5">
-        <button onClick={toUpper} className="btn btn-outline" style={{ height: '36px', fontSize: '0.8125rem' }}>UPPERCASE</button>
-        <button onClick={toLower} className="btn btn-outline" style={{ height: '36px', fontSize: '0.8125rem' }}>lowercase</button>
-        <button onClick={toTitle} className="btn btn-outline" style={{ height: '36px', fontSize: '0.8125rem' }}>Title Case</button>
-        <button onClick={toSentence} className="btn btn-outline" style={{ height: '36px', fontSize: '0.8125rem' }}>Sentence case</button>
+        <button onClick={toUpper} className="btn btn-outline" style={{ height: '36px', fontSize: '0.8125rem' }}>{tr('UPPERCASE')}</button>
+        <button onClick={toLower} className="btn btn-outline" style={{ height: '36px', fontSize: '0.8125rem' }}>{tr('lowercase')}</button>
+        <button onClick={toTitle} className="btn btn-outline" style={{ height: '36px', fontSize: '0.8125rem' }}>{tr('Title Case')}</button>
+        <button onClick={toSentence} className="btn btn-outline" style={{ height: '36px', fontSize: '0.8125rem' }}>{tr('Sentence case')}</button>
       </div>
     </div>
   );
@@ -159,6 +163,7 @@ export function CaseConverter() {
 // 24. TEXT REVERSER
 // ==========================================
 export function TextReverser() {
+  const { tr } = useToolUi();
   const [text, setText] = useState('Reverse this string');
   const [mode, setMode] = useState('letters'); // 'letters', 'words', 'lines'
   const [result, setResult] = useState('');
@@ -181,14 +186,14 @@ export function TextReverser() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Input Text</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">{tr('Input Text')}</label>
           <textarea 
             rows={5} value={text} onChange={(e) => setText(e.target.value)}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900 text-sm focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Reverse Mode</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">{tr('Reverse Mode')}</label>
           <div className="flex gap-2">
             {['letters', 'words', 'lines'].map(m => (
               <button 
@@ -203,7 +208,7 @@ export function TextReverser() {
       </div>
 
       <div className="space-y-2">
-        <label className="block text-xs font-bold uppercase tracking-wider text-gray-400">Reversed Output</label>
+        <label className="block text-xs font-bold uppercase tracking-wider text-gray-400">{tr('Reversed Output')}</label>
         <textarea 
           rows={7} readOnly value={result}
           className="w-full p-3 border border-gray-200 dark:border-gray-800 rounded-xl bg-gray-50 dark:bg-gray-950 font-mono text-sm text-gray-800 dark:text-gray-200 focus:outline-none"
@@ -217,6 +222,7 @@ export function TextReverser() {
 // 25. REMOVE DUPLICATE LINES
 // ==========================================
 export function RemoveDuplicateLines() {
+  const { tr } = useToolUi();
   const [input, setInput] = useState('Apple\nOrange\nApple\nBanana\nOrange');
   const [output, setOutput] = useState('');
   const [removedCount, setRemovedCount] = useState(0);
@@ -235,7 +241,7 @@ export function RemoveDuplicateLines() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-2">
-        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500">Original List (one per line)</label>
+        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500">{tr('Original List (one per line)')}</label>
         <textarea 
           rows={8} value={input} onChange={(e) => setInput(e.target.value)}
           className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900 font-mono text-sm focus:outline-none"
@@ -243,9 +249,11 @@ export function RemoveDuplicateLines() {
       </div>
       <div className="space-y-2">
         <div className="flex justify-between items-center">
-          <label className="block text-xs font-bold uppercase tracking-wider text-gray-400">Deduplicated List</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-gray-400">{tr('Deduplicated List')}</label>
           <span className="text-[10px] text-green-600 bg-green-50 dark:bg-green-950/20 px-2 py-0.5 rounded font-bold">
-            Removed {removedCount} duplicate(s)
+            {tr('Input Text') === 'Input Text'
+              ? `Removed ${removedCount} duplicate(s)`
+              : `${removedCount} ${tr('duplicate(s) removed')}`}
           </span>
         </div>
         <textarea 
@@ -261,6 +269,7 @@ export function RemoveDuplicateLines() {
 // 26. TEXT SORTER
 // ==========================================
 export function TextSorter() {
+  const { tr } = useToolUi();
   const [input, setInput] = useState('Orange\nApple\nGrape\nBanana');
   const [sortOrder, setSortOrder] = useState('asc'); // 'asc', 'desc'
   const [sortBy, setSortBy] = useState('alpha'); // 'alpha', 'length'
@@ -291,7 +300,7 @@ export function TextSorter() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Input List</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">{tr('Input List')}</label>
           <textarea 
             rows={6} value={input} onChange={(e) => setInput(e.target.value)}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900 font-mono text-sm focus:outline-none"
@@ -299,24 +308,24 @@ export function TextSorter() {
         </div>
         <div className="flex flex-wrap gap-4 text-xs font-bold">
           <div>
-            <label className="block text-[10px] text-gray-400 uppercase mb-1">Direction</label>
+            <label className="block text-[10px] text-gray-400 uppercase mb-1">{tr('Direction')}</label>
             <div className="flex gap-2">
               <button onClick={() => setSortOrder('asc')} className={`px-2 py-1 rounded ${sortOrder === 'asc' ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>A-Z</button>
               <button onClick={() => setSortOrder('desc')} className={`px-2 py-1 rounded ${sortOrder === 'desc' ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>Z-A</button>
             </div>
           </div>
           <div>
-            <label className="block text-[10px] text-gray-400 uppercase mb-1">Method</label>
+            <label className="block text-[10px] text-gray-400 uppercase mb-1">{tr('Method')}</label>
             <div className="flex gap-2">
-              <button onClick={() => setSortBy('alpha')} className={`px-2 py-1 rounded ${sortBy === 'alpha' ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>Alphabetical</button>
-              <button onClick={() => setSortBy('length')} className={`px-2 py-1 rounded ${sortBy === 'length' ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>Line Length</button>
+              <button onClick={() => setSortBy('alpha')} className={`px-2 py-1 rounded ${sortBy === 'alpha' ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>{tr('Alphabetical')}</button>
+              <button onClick={() => setSortBy('length')} className={`px-2 py-1 rounded ${sortBy === 'length' ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>{tr('Line Length')}</button>
             </div>
           </div>
         </div>
       </div>
 
       <div className="space-y-2">
-        <label className="block text-xs font-bold uppercase tracking-wider text-gray-400">Sorted Output</label>
+        <label className="block text-xs font-bold uppercase tracking-wider text-gray-400">{tr('Sorted Output')}</label>
         <textarea 
           rows={9} readOnly value={output}
           className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded-lg bg-gray-50 dark:bg-gray-950 font-mono text-sm text-gray-800 dark:text-gray-200 focus:outline-none"
@@ -330,6 +339,7 @@ export function TextSorter() {
 // 27. WHITESPACE REMOVER
 // ==========================================
 export function WhitespaceRemover() {
+  const { tr } = useToolUi();
   const [text, setText] = useState('  Clean    spaces   and\nempty   lines. \n\n ');
   const [result, setResult] = useState('');
 
@@ -355,22 +365,22 @@ export function WhitespaceRemover() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Input Text</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">{tr('Input Text')}</label>
           <textarea 
             rows={6} value={text} onChange={(e) => setText(e.target.value)}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900 text-sm focus:outline-none"
           />
         </div>
         <div className="flex flex-wrap gap-2">
-          <button onClick={() => clean('trim')} className="btn btn-outline" style={{ height: '32px', padding: '0 12px', fontSize: '0.75rem' }}>Trim Edges</button>
-          <button onClick={() => clean('double')} className="btn btn-outline" style={{ height: '32px', padding: '0 12px', fontSize: '0.75rem' }}>Fix Double Spaces</button>
-          <button onClick={() => clean('lines')} className="btn btn-outline" style={{ height: '32px', padding: '0 12px', fontSize: '0.75rem' }}>Remove Empty Lines</button>
-          <button onClick={() => clean('all')} className="btn btn-outline" style={{ height: '32px', padding: '0 12px', fontSize: '0.75rem' }}>Strip All Spaces</button>
+          <button onClick={() => clean('trim')} className="btn btn-outline" style={{ height: '32px', padding: '0 12px', fontSize: '0.75rem' }}>{tr('Trim Edges')}</button>
+          <button onClick={() => clean('double')} className="btn btn-outline" style={{ height: '32px', padding: '0 12px', fontSize: '0.75rem' }}>{tr('Fix Double Spaces')}</button>
+          <button onClick={() => clean('lines')} className="btn btn-outline" style={{ height: '32px', padding: '0 12px', fontSize: '0.75rem' }}>{tr('Remove Empty Lines')}</button>
+          <button onClick={() => clean('all')} className="btn btn-outline" style={{ height: '32px', padding: '0 12px', fontSize: '0.75rem' }}>{tr('Strip All Spaces')}</button>
         </div>
       </div>
 
       <div className="space-y-2">
-        <label className="block text-xs font-bold uppercase tracking-wider text-gray-400">Cleaned Text</label>
+        <label className="block text-xs font-bold uppercase tracking-wider text-gray-400">{tr('Cleaned Text')}</label>
         <textarea 
           rows={9} readOnly value={result}
           className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded-lg bg-gray-50 dark:bg-gray-950 text-sm text-gray-800 dark:text-gray-200 focus:outline-none"
@@ -384,6 +394,7 @@ export function WhitespaceRemover() {
 // 28. WORD FREQUENCY COUNTER
 // ==========================================
 export function WordFrequencyCounter() {
+  const { tr } = useToolUi();
   const [text, setText] = useState('Word count, word frequency, frequency checks.');
   const [freqList, setFreqList] = useState<Array<{ word: string; count: number; density: number }>>([]);
 
@@ -432,9 +443,9 @@ export function WordFrequencyCounter() {
         <table className="w-full border-collapse text-xs">
           <thead>
             <tr className="bg-gray-50 dark:bg-gray-800/50 text-gray-500 border-b border-gray-200 dark:border-gray-800 font-semibold">
-              <th className="p-2.5 text-left">Word</th>
-              <th className="p-2.5 text-center">Count</th>
-              <th className="p-2.5 text-right">Density</th>
+              <th className="p-2.5 text-left">{tr('Word')}</th>
+              <th className="p-2.5 text-center">{tr('Count')}</th>
+              <th className="p-2.5 text-right">{tr('Density')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-150 dark:divide-gray-850">
@@ -461,6 +472,7 @@ export function WordFrequencyCounter() {
 // 29. PALINDROME CHECKER
 // ==========================================
 export function PalindromeChecker() {
+  const { tr } = useToolUi();
   const [input, setInput] = useState('A man, a plan, a canal, Panama!');
   const [isPalindrome, setIsPalindrome] = useState(false);
 
@@ -483,7 +495,7 @@ export function PalindromeChecker() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Input Text</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">{tr('Input Text')}</label>
           <input 
             type="text" value={input} onChange={(e) => setInput(e.target.value)}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm focus:outline-none"
@@ -492,9 +504,9 @@ export function PalindromeChecker() {
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center items-center gap-2">
-        <span className="text-xs font-bold text-white/80 uppercase">Verification Result</span>
+        <span className="text-xs font-bold text-white/80 uppercase">{tr('Verification Result')}</span>
         <div className={`text-xl font-extrabold px-6 py-2 rounded-full border ${isPalindrome ? 'text-green-300 bg-green-950/30 border-green-500/20' : 'text-red-400 bg-red-950/30 border-red-500/20'}`}>
-          {isPalindrome ? '✅ Valid Palindrome' : '❌ Not a Palindrome'}
+          {isPalindrome ? `✅ ${tr('It is a Palindrome!')}` : `❌ ${tr('Not a Palindrome')}`}
         </div>
       </div>
     </div>

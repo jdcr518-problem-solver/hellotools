@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import { DollarSign, AlertCircle, Sparkles, TrendingUp, TrendingDown, Clipboard, Check } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 export default function NetWorthCalculator() {
+  const { tr, currency, fmtCurrency } = useToolUi();
   // Assets inputs
   const [cash, setCash] = useState('25000');
   const [investments, setInvestments] = useState('50000');
@@ -75,13 +77,13 @@ export default function NetWorthCalculator() {
           {/* ASSETS SECTION */}
           <div className="space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-green-600 dark:text-green-450 border-b border-green-100 dark:border-green-950/20 pb-2">
-              Assets (What you own)
+              {tr('Assets (What you own)')}
             </h3>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Cash & Bank */}
               <div className="space-y-1">
-                <label htmlFor="cash-bank" className="text-xs font-semibold text-slate-500">Cash & Bank Accounts ($)</label>
+                <label htmlFor="cash-bank" className="text-xs font-semibold text-slate-500">{tr('Cash & Bank Accounts')} ({currency})</label>
                 <div className="relative">
                   <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                   <input
@@ -96,7 +98,7 @@ export default function NetWorthCalculator() {
 
               {/* Investments */}
               <div className="space-y-1">
-                <label htmlFor="investments" className="text-xs font-semibold text-slate-500">Investment Portfolio ($)</label>
+                <label htmlFor="investments" className="text-xs font-semibold text-slate-500">{tr('Investment Portfolio')} ({currency})</label>
                 <div className="relative">
                   <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                   <input
@@ -111,7 +113,7 @@ export default function NetWorthCalculator() {
 
               {/* Real Estate */}
               <div className="space-y-1">
-                <label htmlFor="real-estate" className="text-xs font-semibold text-slate-500">Real Estate Property ($)</label>
+                <label htmlFor="real-estate" className="text-xs font-semibold text-slate-500">{tr('Real Estate Property')} ({currency})</label>
                 <div className="relative">
                   <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                   <input
@@ -126,7 +128,7 @@ export default function NetWorthCalculator() {
 
               {/* Vehicles */}
               <div className="space-y-1">
-                <label htmlFor="vehicles" className="text-xs font-semibold text-slate-500">Vehicle Resale Value ($)</label>
+                <label htmlFor="vehicles" className="text-xs font-semibold text-slate-500">{tr('Vehicle Resale Value')} ({currency})</label>
                 <div className="relative">
                   <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                   <input
@@ -141,7 +143,7 @@ export default function NetWorthCalculator() {
 
               {/* Retirement */}
               <div className="space-y-1">
-                <label htmlFor="retirement" className="text-xs font-semibold text-slate-500">Retirement Funds (401k/IRA) ($)</label>
+                <label htmlFor="retirement" className="text-xs font-semibold text-slate-500">{tr('Retirement Funds (401k/IRA)')} ({currency})</label>
                 <div className="relative">
                   <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                   <input
@@ -156,7 +158,7 @@ export default function NetWorthCalculator() {
 
               {/* Other Assets */}
               <div className="space-y-1">
-                <label htmlFor="other-assets" className="text-xs font-semibold text-slate-500">Other / Valuables ($)</label>
+                <label htmlFor="other-assets" className="text-xs font-semibold text-slate-500">{tr('Other / Valuables')} ({currency})</label>
                 <div className="relative">
                   <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                   <input
@@ -175,13 +177,13 @@ export default function NetWorthCalculator() {
           {/* LIABILITIES SECTION */}
           <div className="space-y-4 pt-4 border-t border-gray-150 dark:border-gray-800">
             <h3 className="text-xs font-bold uppercase tracking-wider text-red-650 dark:text-red-400 border-b border-red-55 dark:border-red-950/20 pb-2">
-              Liabilities (What you owe)
+              {tr('Liabilities (What you owe)')}
             </h3>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Mortgage */}
               <div className="space-y-1">
-                <label htmlFor="mortgage" className="text-xs font-semibold text-slate-500">Mortgage Balance ($)</label>
+                <label htmlFor="mortgage" className="text-xs font-semibold text-slate-500">{tr('Mortgage Balance')} ({currency})</label>
                 <div className="relative">
                   <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                   <input
@@ -196,7 +198,7 @@ export default function NetWorthCalculator() {
 
               {/* Student Loans */}
               <div className="space-y-1">
-                <label htmlFor="student-loans" className="text-xs font-semibold text-slate-500">Student Loan Debt ($)</label>
+                <label htmlFor="student-loans" className="text-xs font-semibold text-slate-500">{tr('Student Loan Debt')} ({currency})</label>
                 <div className="relative">
                   <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                   <input
@@ -211,7 +213,7 @@ export default function NetWorthCalculator() {
 
               {/* Credit Cards */}
               <div className="space-y-1">
-                <label htmlFor="credit-cards" className="text-xs font-semibold text-slate-500">Credit Card Balances ($)</label>
+                <label htmlFor="credit-cards" className="text-xs font-semibold text-slate-500">{tr('Credit Card Balances')} ({currency})</label>
                 <div className="relative">
                   <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                   <input
@@ -226,7 +228,7 @@ export default function NetWorthCalculator() {
 
               {/* Car Loans */}
               <div className="space-y-1">
-                <label htmlFor="car-loans" className="text-xs font-semibold text-slate-500">Car Loan Debt ($)</label>
+                <label htmlFor="car-loans" className="text-xs font-semibold text-slate-500">{tr('Car Loan Debt')} ({currency})</label>
                 <div className="relative">
                   <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                   <input
@@ -241,7 +243,7 @@ export default function NetWorthCalculator() {
 
               {/* Other Debts */}
               <div className="space-y-1">
-                <label htmlFor="other-debts" className="text-xs font-semibold text-slate-500">Other Debts / Bills ($)</label>
+                <label htmlFor="other-debts" className="text-xs font-semibold text-slate-500">{tr('Other Debts / Bills')} ({currency})</label>
                 <div className="relative">
                   <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                   <input
@@ -266,37 +268,37 @@ export default function NetWorthCalculator() {
           <div className="bg-[#1a3c5e] text-white dark:bg-blue-950/20 border border-transparent dark:border-blue-900/30 rounded-2xl p-6 space-y-4 shadow-md flex-1 flex flex-col justify-between">
             <div className="space-y-3">
               <span className="text-xs font-bold uppercase tracking-widest text-blue-200 dark:text-blue-400">
-                Net Worth Summary
+                {tr('Net Worth Summary')}
               </span>
 
               <div className="space-y-1">
-                <span className="text-[10px] font-bold text-blue-300 dark:text-blue-400 uppercase tracking-wider block">Calculated Net Worth</span>
+                <span className="text-[10px] font-bold text-blue-300 dark:text-blue-400 uppercase tracking-wider block">{tr('Calculated Net Worth')}</span>
                 <div
                   className={`text-4xl font-black font-mono transition-all ${
                     isPositive ? 'text-green-400' : 'text-red-400'
                   }`}
                 >
-                  {isPositive ? '' : '-'}${Math.abs(netWorth).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  {fmtCurrency(netWorth)}
                 </div>
               </div>
             </div>
 
             <div className="space-y-4 pt-4 border-t border-blue-900/40 dark:border-blue-900/20">
               <div className="flex justify-between text-xs font-bold">
-                <span>Total Assets:</span>
-                <span className="font-mono text-green-400">${totalAssets.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+                <span>{tr('Total Assets:')}</span>
+                <span className="font-mono text-green-400">{fmtCurrency(totalAssets)}</span>
               </div>
               <div className="flex justify-between text-xs font-bold">
-                <span>Total Liabilities:</span>
-                <span className="font-mono text-red-400">${totalLiabilities.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+                <span>{tr('Total Liabilities:')}</span>
+                <span className="font-mono text-red-400">{fmtCurrency(totalLiabilities)}</span>
               </div>
             </div>
 
             {/* Assets vs Debt Ratio Progress Bar */}
             <div className="space-y-2 pt-4">
               <div className="flex justify-between text-[10px] font-bold text-blue-200">
-                <span>Debt Ratio</span>
-                <span className="font-mono">{assetsToDebtRatio.toFixed(1)}% of Assets</span>
+                <span>{tr('Debt Ratio')}</span>
+                <span className="font-mono">{assetsToDebtRatio.toFixed(1)}%</span>
               </div>
               <div className="w-full bg-blue-950/50 rounded-full h-2.5 overflow-hidden flex border border-blue-800/10">
                 <div

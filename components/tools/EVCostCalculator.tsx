@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import { Zap, Fuel, DollarSign, TrendingDown, Award, Calculator } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 export default function EVCostCalculator() {
+  const { tr, currency, fmtCurrency, fmtNumber } = useToolUi();
   const [annualMiles, setAnnualMiles] = useState<string>('12000');
   
   // EV Inputs
@@ -103,12 +105,12 @@ export default function EVCostCalculator() {
           {/* EV Section */}
           <div className="p-4 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/50 dark:border-emerald-900/30 space-y-3">
             <h4 className="font-bold text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
-              <Zap className="h-4 w-4" /> Electric Vehicle (EV) Metrics
+              <Zap className="h-4 w-4" /> {tr('Electric Vehicle (EV) Metrics')}
             </h4>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
-                  EV Efficiency (kWh/100 mi)
+                  {tr('EV Efficiency (kWh/100 mi)')}
                 </label>
                 <input
                   type="number"
@@ -120,7 +122,7 @@ export default function EVCostCalculator() {
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
-                  Electricity Rate ($/kWh)
+                  {tr('Electricity Rate')} ({currency}/kWh)
                 </label>
                 <input
                   type="number"
@@ -137,12 +139,12 @@ export default function EVCostCalculator() {
           {/* Gas Section */}
           <div className="p-4 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/50 dark:border-amber-900/30 space-y-3">
             <h4 className="font-bold text-xs uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
-              <Fuel className="h-4 w-4" /> Gasoline Car Metrics
+              <Fuel className="h-4 w-4" /> {tr('Gasoline Car Metrics')}
             </h4>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
-                  Fuel Economy (MPG)
+                  {tr('Fuel Economy (MPG)')}
                 </label>
                 <input
                   type="number"
@@ -154,7 +156,7 @@ export default function EVCostCalculator() {
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
-                  Gasoline Price ($/gallon)
+                  {tr('Gasoline Price')} ({currency}/gal)
                 </label>
                 <input
                   type="number"
@@ -174,10 +176,10 @@ export default function EVCostCalculator() {
           <div className="bg-gradient-to-br from-[#1a3c5e] to-[#0f2844] text-white p-6 rounded-2xl shadow-md space-y-4">
             <div>
               <span className="text-xs font-bold text-white/80 uppercase tracking-wider">
-                Estimated Net Fuel Savings with EV
+                {tr('Estimated Net Fuel Savings with EV')}
               </span>
               <div className="text-4xl font-extrabold text-emerald-400 mt-1">
-                ${annualSavings > 0 ? annualSavings.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00'} / year
+                {annualSavings > 0 ? fmtCurrency(annualSavings) : fmtCurrency(0)} <span className="text-2xl font-semibold">{tr('/ year')}</span>
               </div>
               <p className="text-xs text-white/70 mt-1">
                 You save <span className="font-bold text-emerald-300">{savingsPercent.toFixed(1)}%</span> on fuel costs per year driving EV.
@@ -186,15 +188,15 @@ export default function EVCostCalculator() {
 
             <div className="grid grid-cols-2 gap-3 pt-3 border-t border-white/10 text-xs">
               <div>
-                <span className="text-white/70 block">5-Year Net Savings:</span>
+                <span className="text-white/70 block">{tr('5-Year Net Savings:')}</span>
                 <span className="font-mono font-bold text-base text-emerald-300">
-                  ${fiveYearSavings.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                  {fmtCurrency(fiveYearSavings, 0)}
                 </span>
               </div>
               <div>
-                <span className="text-white/70 block">10-Year Net Savings:</span>
+                <span className="text-white/70 block">{tr('10-Year Net Savings:')}</span>
                 <span className="font-mono font-bold text-base text-emerald-300">
-                  ${tenYearSavings.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                  {fmtCurrency(tenYearSavings, 0)}
                 </span>
               </div>
             </div>
@@ -204,25 +206,25 @@ export default function EVCostCalculator() {
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-emerald-500/10 border border-emerald-500/30 p-4 rounded-2xl text-xs space-y-1">
               <span className="font-bold text-emerald-700 dark:text-emerald-400 block text-xs uppercase tracking-wider">
-                ⚡ EV Annual Cost
+                ⚡ {tr('EV Annual Cost')}
               </span>
               <div className="font-mono font-extrabold text-2xl text-emerald-600 dark:text-emerald-300">
-                ${evAnnualCost.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                {fmtCurrency(evAnnualCost, 0)}
               </div>
               <span className="text-slate-500 text-[11px] block font-mono">
-                ${evCostPerMile.toFixed(3)} per mile
+                {currency}{fmtNumber(evCostPerMile, { minimumFractionDigits: 3, maximumFractionDigits: 3 })} {tr('per mile')}
               </span>
             </div>
 
             <div className="bg-amber-500/10 border border-amber-500/30 p-4 rounded-2xl text-xs space-y-1">
               <span className="font-bold text-amber-700 dark:text-amber-400 block text-xs uppercase tracking-wider">
-                ⛽ Gas Annual Cost
+                ⛽ {tr('Gas Annual Cost')}
               </span>
               <div className="font-mono font-extrabold text-2xl text-amber-600 dark:text-amber-300">
-                ${gasAnnualCost.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                {fmtCurrency(gasAnnualCost, 0)}
               </div>
               <span className="text-slate-500 text-[11px] block font-mono">
-                ${gasCostPerMile.toFixed(3)} per mile
+                {currency}{fmtNumber(gasCostPerMile, { minimumFractionDigits: 3, maximumFractionDigits: 3 })} {tr('per mile')}
               </span>
             </div>
           </div>

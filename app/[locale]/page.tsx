@@ -108,7 +108,7 @@ export default async function LocalePage({ params }: LocalePageProps) {
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-gray-900 dark:text-white max-w-4xl mx-auto leading-tight">
-            Calculadoras Online Gratuitas y Rápidas{' '}
+            {t(translations, 'categories.allCategories')}{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1a3c5e] to-blue-500 dark:from-blue-400 dark:to-indigo-400">
               ({config.nativeName})
             </span>
@@ -154,42 +154,57 @@ export default async function LocalePage({ params }: LocalePageProps) {
               <span>{t(translations, 'categories.popularTools')} ({config.nativeName})</span>
             </h2>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-              Colección inicial de 10 herramientas optimizadas y totalmente funcionales.
+              {translations.footer.tagline}
             </p>
           </div>
           <span className="text-xs font-semibold px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
-            10 Tools Available
+            {pilotToolsList.length} {t(translations, 'nav.allTools')}
           </span>
         </div>
 
-        {/* Tools Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {pilotToolsList.map((tool) => (
-            <Link
-              key={tool.slug}
-              href={tool.href}
-              className="group relative flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 hover:border-blue-500 dark:hover:border-blue-400 hover:shadow-xl transition-all duration-300"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-100/50 dark:border-blue-900/30">
-                    {tool.categoryName}
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  {tool.name}
+        {/* Category Sections with Anchors (#finance, #health, #math, #text, #utility) */}
+        <div className="space-y-12">
+          {(['finance', 'health', 'math', 'text', 'utility'] as const).map((catKey) => {
+            const catTools = pilotToolsList.filter((tool) => tool.categoryKey === catKey);
+            if (catTools.length === 0) return null;
+            const catLabel = t(translations, `categories.${catKey}`);
+            return (
+              <section key={catKey} id={catKey} className="scroll-mt-20">
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                  <span>{catLabel}</span>
+                  <span className="text-xs font-normal text-gray-500 dark:text-gray-400">({catTools.length})</span>
                 </h3>
-                <p className="text-xs leading-relaxed text-gray-500 dark:text-gray-400 mt-2 line-clamp-3">
-                  {tool.description}
-                </p>
-              </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {catTools.map((tool) => (
+                    <Link
+                      key={tool.slug}
+                      href={tool.href}
+                      className="group relative flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 hover:border-blue-500 dark:hover:border-blue-400 hover:shadow-xl transition-all duration-300"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-100/50 dark:border-blue-900/30">
+                            {tool.categoryName}
+                          </span>
+                        </div>
+                        <h4 className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                          {tool.name}
+                        </h4>
+                        <p className="text-xs leading-relaxed text-gray-500 dark:text-gray-400 mt-2 line-clamp-3">
+                          {tool.description}
+                        </p>
+                      </div>
 
-              <div className="mt-6 flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform">
-                <span>{t(translations, 'tool.calculate')}</span>
-                <ArrowRight className="h-4 w-4" />
-              </div>
-            </Link>
-          ))}
+                      <div className="mt-6 flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform">
+                        <span>{t(translations, 'tool.calculate')}</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       </main>
     </div>

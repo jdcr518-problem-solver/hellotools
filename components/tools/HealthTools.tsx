@@ -2,11 +2,13 @@
 
 import React, { useState, useEffect } from 'react';
 import { Heart, Scale, Flame, Droplet, Smile } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 // ==========================================
 // 31. BMI CALCULATOR
 // ==========================================
 export function BMICalculator() {
+  const { tr } = useToolUi();
   const [metric, setMetric] = useState(true);
   const [weight, setWeight] = useState(70); // kg or lbs
   const [height, setHeight] = useState(175); // cm or inches
@@ -43,28 +45,28 @@ export function BMICalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div className="flex gap-2 mb-2">
-          <button onClick={() => { setMetric(true); setWeight(70); setHeight(175); }} className={`px-3 py-1 rounded text-xs font-bold ${metric ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>Metric (cm/kg)</button>
-          <button onClick={() => { setMetric(false); setWeight(150); setHeight(68); }} className={`px-3 py-1 rounded text-xs font-bold ${!metric ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>Imperial (in/lb)</button>
+          <button onClick={() => { setMetric(true); setWeight(70); setHeight(175); }} className={`px-3 py-1 rounded text-xs font-bold ${metric ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>{tr('Metric (cm/kg)')}</button>
+          <button onClick={() => { setMetric(false); setWeight(150); setHeight(68); }} className={`px-3 py-1 rounded text-xs font-bold ${!metric ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>{tr('Imperial (in/lb)')}</button>
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Weight ({metric ? 'kg' : 'lbs'})</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Weight')} ({metric ? 'kg' : 'lbs'})</label>
           <input type="number" value={weight} onChange={(e) => setWeight(Number(e.target.value))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Height ({metric ? 'cm' : 'inches'})</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Height')} ({metric ? 'cm' : 'in'})</label>
           <input type="number" value={height} onChange={(e) => setHeight(Number(e.target.value))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
         </div>
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-4 text-center">
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">BMI Score</span>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('BMI Score')}</span>
           <div className="text-3xl font-extrabold text-white mt-1">{bmi}</div>
         </div>
         <div className="h-px bg-white/10 my-1"></div>
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase font-semibold">Classification</span>
-          <div className={`text-lg font-bold mt-1 ${status === 'Healthy Weight' ? 'text-green-300' : 'text-orange-300'}`}>{status}</div>
+          <span className="text-xs font-bold text-white/80 uppercase font-semibold">{tr('Classification')}</span>
+          <div className={`text-lg font-bold mt-1 ${status === 'Healthy Weight' ? 'text-green-300' : 'text-orange-300'}`}>{tr(status)}</div>
         </div>
       </div>
     </div>
@@ -75,6 +77,7 @@ export function BMICalculator() {
 // 32. CALORIE CALCULATOR (TDEE)
 // ==========================================
 export function CalorieCalculatorTDEE() {
+  const { tr, fmtNumber } = useToolUi();
   const [metric, setMetric] = useState(true);
   const [age, setAge] = useState(25);
   const [gender, setGender] = useState('male');
@@ -125,8 +128,8 @@ export function CalorieCalculatorTDEE() {
     <div className="space-y-6 text-sm">
       {/* Unit Toggle */}
       <div className="flex gap-2">
-        <button onClick={() => setMetric(true)} className={`px-3 py-1 rounded text-xs font-bold ${metric ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>Metric (kg / cm)</button>
-        <button onClick={() => setMetric(false)} className={`px-3 py-1 rounded text-xs font-bold ${!metric ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>Imperial (lbs / ft)</button>
+        <button onClick={() => setMetric(true)} className={`px-3 py-1 rounded text-xs font-bold ${metric ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>{tr('Metric (cm/kg)')}</button>
+        <button onClick={() => setMetric(false)} className={`px-3 py-1 rounded text-xs font-bold ${!metric ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>{tr('Imperial (in/lb)')}</button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -134,14 +137,14 @@ export function CalorieCalculatorTDEE() {
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider mb-2">Age (1–120)</label>
+              <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Age')} (1–120)</label>
               <input type="number" value={age} min={1} max={120} onChange={(e) => setAge(Math.min(120, Math.max(1, Number(e.target.value))))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider mb-2">Gender</label>
+              <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Gender')}</label>
               <select value={gender} onChange={(e) => setGender(e.target.value)} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm">
-                <option value="male">Male</option>
-                <option value="female">Female</option>
+                <option value="male">{tr('Male')}</option>
+                <option value="female">{tr('Female')}</option>
               </select>
             </div>
           </div>
@@ -149,39 +152,39 @@ export function CalorieCalculatorTDEE() {
           {metric ? (
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider mb-2">Weight (kg)</label>
+                <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Weight (kg)')}</label>
                 <input type="number" value={weightKg} min={1} max={500} onChange={(e) => setWeightKg(Math.min(500, Math.max(1, Number(e.target.value))))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider mb-2">Height (cm)</label>
+                <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Height (cm)')}</label>
                 <input type="number" value={heightCm} min={30} max={300} onChange={(e) => setHeightCm(Math.min(300, Math.max(30, Number(e.target.value))))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
               </div>
             </div>
           ) : (
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider mb-2">Weight (lbs)</label>
+                <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Weight (lbs)')}</label>
                 <input type="number" value={weightLbs} min={1} max={1000} onChange={(e) => setWeightLbs(Math.min(1000, Math.max(1, Number(e.target.value))))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider mb-2">Feet (1–8)</label>
+                <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Feet')} (1–8)</label>
                 <input type="number" value={heightFt} min={1} max={8} onChange={(e) => setHeightFt(Math.min(8, Math.max(1, Number(e.target.value))))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider mb-2">Inches (0–11)</label>
+                <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Inches')} (0–11)</label>
                 <input type="number" value={heightIn} min={0} max={11} onChange={(e) => setHeightIn(Math.min(11, Math.max(0, Number(e.target.value))))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
               </div>
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Activity Level</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Activity Level')}</label>
             <select value={activity} onChange={(e) => setActivity(Number(e.target.value))} className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm">
-              <option value={1.2}>Sedentary (desk job, no exercise)</option>
-              <option value={1.375}>Lightly Active (1–3 days/wk)</option>
-              <option value={1.55}>Moderately Active (3–5 days/wk)</option>
-              <option value={1.725}>Very Active (6–7 days/wk)</option>
-              <option value={1.9}>Extra Active (physical job & daily workouts)</option>
+              <option value={1.2}>{tr('Sedentary (Little or no exercise)')}</option>
+              <option value={1.375}>{tr('Lightly Active (Exercise 1-3 days/week)')}</option>
+              <option value={1.55}>{tr('Moderately Active (Exercise 3-5 days/week)')}</option>
+              <option value={1.725}>{tr('Very Active (Exercise 6-7 days/week)')}</option>
+              <option value={1.9}>{tr('Extra Active (Hard exercise/physical job)')}</option>
             </select>
           </div>
         </div>
@@ -189,13 +192,13 @@ export function CalorieCalculatorTDEE() {
         {/* Results Panel */}
         <div className="bg-[#1a3c5e] text-white p-5 rounded-xl flex flex-col gap-4">
           <div className="text-center">
-            <span className="text-xs uppercase tracking-widest opacity-80">BMR (Basal Metabolic Rate)</span>
-            <div className="text-2xl font-bold mt-1">{bmr.toLocaleString()} kcal</div>
+            <span className="text-xs uppercase tracking-widest opacity-80">{tr('Basal Metabolic Rate (BMR)')}</span>
+            <div className="text-2xl font-bold mt-1">{fmtNumber(bmr)} kcal</div>
           </div>
           <div className="h-px bg-white/10" />
           <div className="text-center">
-            <span className="text-xs uppercase tracking-widest opacity-80">TDEE (Daily Calories)</span>
-            <div className="text-3xl font-extrabold text-[#f97316] mt-1">{tdee.toLocaleString()} kcal</div>
+            <span className="text-xs uppercase tracking-widest opacity-80">{tr('Active Burn (TDEE)')}</span>
+            <div className="text-3xl font-extrabold text-[#f97316] mt-1">{fmtNumber(tdee)} kcal</div>
           </div>
 
           {/* Visual Calorie Meter */}
@@ -206,8 +209,8 @@ export function CalorieCalculatorTDEE() {
                 <div className="bg-green-400 flex items-center justify-center text-[9px] font-bold text-white" style={{ width: `${activePct}%` }}>{activePct}%</div>
               </div>
               <div className="flex justify-between text-[10px] opacity-70">
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-blue-400 inline-block" />Base Metabolic Rate: {bmr.toLocaleString()} kcal</span>
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-green-400 inline-block" />Activity Burn: {(tdee - bmr).toLocaleString()} kcal</span>
+                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-blue-400 inline-block" />{tr('Base Metabolic Rate')}: {fmtNumber(bmr)} kcal</span>
+                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-green-400 inline-block" />{tr('Activity Burn')}: {fmtNumber(tdee - bmr)} kcal</span>
               </div>
             </div>
           )}
@@ -217,7 +220,7 @@ export function CalorieCalculatorTDEE() {
       {/* Calorie Goal Cards */}
       {tdee > 0 && (
         <div>
-          <h4 className="text-xs font-bold uppercase tracking-wider mb-3 text-gray-500 dark:text-gray-400">Calorie Goal Targets</h4>
+          <h4 className="text-xs font-bold uppercase tracking-wider mb-3 text-gray-500 dark:text-gray-400">{tr('Calorie Goal Targets')}</h4>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {goalCards.map(({ label, delta, color }) => {
               const raw = tdee + delta;
@@ -227,14 +230,14 @@ export function CalorieCalculatorTDEE() {
 
               return (
                 <div key={label} className={`border rounded-xl p-3 text-center space-y-1 ${color}`}>
-                  <div className="text-[10px] font-bold uppercase opacity-80 leading-tight">{label}</div>
-                  <div className="text-xl font-extrabold">{display.toLocaleString()}</div>
-                  <div className="text-[10px] opacity-70">kcal / day</div>
+                  <div className="text-[10px] font-bold uppercase opacity-80 leading-tight">{tr(label)}</div>
+                  <div className="text-xl font-extrabold">{fmtNumber(display)}</div>
+                  <div className="text-[10px] opacity-70">kcal / {tr('Days')}</div>
                   {floored && (
-                    <div className="text-[9px] font-semibold text-yellow-300 leading-tight">⚠ Min. recommended intake</div>
+                    <div className="text-[9px] font-semibold text-yellow-300 leading-tight">{tr('Min. recommended intake')}</div>
                   )}
                   {isExtreme && (
-                    <div className="text-[9px] text-yellow-200 leading-tight mt-1">Consult a healthcare professional before following an extreme deficit.</div>
+                    <div className="text-[9px] text-yellow-200 leading-tight mt-1">{tr('Consult a healthcare professional before following an extreme deficit.')}</div>
                   )}
                 </div>
               );
@@ -251,6 +254,7 @@ export function CalorieCalculatorTDEE() {
 // 33. BODY FAT PERCENTAGE CALCULATOR
 // ==========================================
 export function BodyFatPercentageCalculator() {
+  const { tr } = useToolUi();
   const [gender, setGender] = useState('male');
   const [height, setHeight] = useState(175); // cm
   const [waist, setWaist] = useState(85); // cm
@@ -281,29 +285,29 @@ export function BodyFatPercentageCalculator() {
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Gender</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Gender')}</label>
             <select value={gender} onChange={(e) => setGender(e.target.value)} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm">
-              <option value="male">Male</option>
-              <option value="female">Female</option>
+              <option value="male">{tr('Male')}</option>
+              <option value="female">{tr('Female')}</option>
             </select>
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Height (cm)</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Height (cm)')}</label>
             <input type="number" value={height} onChange={(e) => setHeight(Number(e.target.value))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
           </div>
         </div>
         <div className="grid grid-cols-3 gap-2">
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider mb-2">Waist (cm)</label>
+            <label className="block text-[10px] font-bold uppercase tracking-wider mb-2">{tr('Waist (cm)')}</label>
             <input type="number" value={waist} onChange={(e) => setWaist(Number(e.target.value))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-xs" />
           </div>
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider mb-2">Neck (cm)</label>
+            <label className="block text-[10px] font-bold uppercase tracking-wider mb-2">{tr('Neck (cm)')}</label>
             <input type="number" value={neck} onChange={(e) => setNeck(Number(e.target.value))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-xs" />
           </div>
           {gender === 'female' && (
             <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider mb-2">Hip (cm)</label>
+              <label className="block text-[10px] font-bold uppercase tracking-wider mb-2">{tr('Hip (cm)')}</label>
               <input type="number" value={hip} onChange={(e) => setHip(Number(e.target.value))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-xs" />
             </div>
           )}
@@ -312,7 +316,7 @@ export function BodyFatPercentageCalculator() {
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-4 text-center">
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Estimated Body Fat</span>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Estimated Body Fat')}</span>
           <div className="text-3xl font-extrabold text-white mt-1">{bodyFat}%</div>
         </div>
       </div>
@@ -324,6 +328,7 @@ export function BodyFatPercentageCalculator() {
 // 34. PREGNANCY DUE DATE CALCULATOR
 // ==========================================
 export function PregnancyDueDateCalculator() {
+  const { tr, fmtDate } = useToolUi();
   const [lmp, setLmp] = useState('2026-01-01');
   const [cycleLength, setCycleLength] = useState(28);
   const [dueDate, setDueDate] = useState('');
@@ -343,8 +348,8 @@ export function PregnancyDueDateCalculator() {
     const diffMs = today.getTime() - lmpDate.getTime();
     const elapsedWeeks = Math.max(0, Math.floor(diffMs / (7 * 24 * 60 * 60 * 1000)));
 
-    setDueDate(due.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));
-    setConception(conc.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));
+    setDueDate(fmtDate(due, { year: 'numeric', month: 'long', day: 'numeric' }));
+    setConception(fmtDate(conc, { year: 'numeric', month: 'long', day: 'numeric' }));
     setWeek(elapsedWeeks);
   };
 
@@ -356,29 +361,29 @@ export function PregnancyDueDateCalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">First Day of Last Period (LMP)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('First Day of Last Period (LMP)')}</label>
           <input type="date" value={lmp} onChange={(e) => setLmp(e.target.value)} className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm focus:outline-none" />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Cycle Length (days)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Cycle Length (days)')}</label>
           <input type="number" value={cycleLength} onChange={(e) => setCycleLength(Number(e.target.value))} className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
         </div>
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-4">
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Estimated Due Date</span>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Estimated Due Date')}</span>
           <div className="text-2xl font-bold text-[#f97316] mt-1">{dueDate}</div>
         </div>
         <div className="h-px bg-white/10 my-1"></div>
         <div className="grid grid-cols-2 gap-4 text-xs">
           <div>
-            <span className="opacity-80">Conception (est):</span>
+            <span className="opacity-80">{tr('Conception (est):')}</span>
             <div className="font-bold text-white mt-0.5">{conception}</div>
           </div>
           <div>
-            <span className="opacity-80">Current Week:</span>
-            <div className="font-bold text-blue-300 mt-0.5">Week {week}</div>
+            <span className="opacity-80">{tr('Current Week:')}</span>
+            <div className="font-bold text-blue-300 mt-0.5">{week}</div>
           </div>
         </div>
       </div>
@@ -390,6 +395,7 @@ export function PregnancyDueDateCalculator() {
 // 35. OVULATION CALCULATOR
 // ==========================================
 export function OvulationCalculator() {
+  const { tr, fmtDate } = useToolUi();
   const [lmp, setLmp] = useState('2026-01-01');
   const [cycle, setCycle] = useState(28);
   const [ovulation, setOvulation] = useState('');
@@ -409,9 +415,9 @@ export function OvulationCalculator() {
     const end = new Date(ovDate.getTime() + 1 * 24 * 60 * 60 * 1000); // 1 day after
 
     const fmt = { month: 'short' as const, day: 'numeric' as const, year: 'numeric' as const };
-    setOvulation(ovDate.toLocaleDateString('en-US', fmt));
-    setWindowStart(start.toLocaleDateString('en-US', fmt));
-    setWindowEnd(end.toLocaleDateString('en-US', fmt));
+    setOvulation(fmtDate(ovDate, fmt));
+    setWindowStart(fmtDate(start, fmt));
+    setWindowEnd(fmtDate(end, fmt));
   };
 
   useEffect(() => {
@@ -422,25 +428,25 @@ export function OvulationCalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">First Day of Last Period</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('First Day of Last Period (LMP)')}</label>
           <input type="date" value={lmp} onChange={(e) => setLmp(e.target.value)} className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm focus:outline-none" />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Cycle Duration (days)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Cycle Duration (days)')}</label>
           <input type="number" value={cycle} onChange={(e) => setCycle(Number(e.target.value))} className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
         </div>
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-4 text-center">
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Ovulation Day (est)</span>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Ovulation Day (est)')}</span>
           <div className="text-2xl font-bold text-[#f97316] mt-1">{ovulation}</div>
         </div>
         <div className="h-px bg-white/10 my-1"></div>
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Most Fertile Window</span>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Most Fertile Window')}</span>
           <div className="text-sm font-semibold text-white mt-1">
-            {windowStart} to {windowEnd}
+            {windowStart} — {windowEnd}
           </div>
         </div>
       </div>
@@ -452,6 +458,7 @@ export function OvulationCalculator() {
 // 36. WATER INTAKE CALCULATOR
 // ==========================================
 export function WaterIntakeCalculator() {
+  const { tr } = useToolUi();
   const [weight, setWeight] = useState(70); // kg
   const [exercise, setExercise] = useState(30); // minutes/day
   const [targetOz, setTargetOz] = useState(0);
@@ -476,19 +483,19 @@ export function WaterIntakeCalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Weight (kg)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Weight (kg)')}</label>
           <input type="number" value={weight} onChange={(e) => setWeight(Number(e.target.value))} className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Daily Exercise (minutes)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Daily Exercise (minutes)')}</label>
           <input type="number" value={exercise} onChange={(e) => setExercise(Number(e.target.value))} className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
         </div>
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-4 text-center">
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Recommended Daily Hydration</span>
-          <div className="text-3xl font-extrabold text-white mt-1">{targetL} Liters</div>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Recommended Daily Hydration')}</span>
+          <div className="text-3xl font-extrabold text-white mt-1">{targetL} {tr('Liters')}</div>
           <span className="text-[10px] text-white/70 block mt-1">({targetOz} Fluid Ounces)</span>
         </div>
       </div>
@@ -500,6 +507,7 @@ export function WaterIntakeCalculator() {
 // 37. IDEAL WEIGHT CALCULATOR
 // ==========================================
 export function IdealWeightCalculator() {
+  const { tr } = useToolUi();
   const [gender, setGender] = useState('male');
   const [height, setHeight] = useState(175); // cm
   const [devine, setDevine] = useState(0);
@@ -532,14 +540,14 @@ export function IdealWeightCalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Gender</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Gender')}</label>
           <select value={gender} onChange={(e) => setGender(e.target.value)} className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm">
-            <option value="male">Male</option>
-            <option value="female">Female</option>
+            <option value="male">{tr('Male')}</option>
+            <option value="female">{tr('Female')}</option>
           </select>
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Height (cm)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Height (cm)')}</label>
           <input type="number" value={height} onChange={(e) => setHeight(Number(e.target.value))} className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
         </div>
       </div>
@@ -564,6 +572,7 @@ export function IdealWeightCalculator() {
 // 38. MACRONUTRIENT CALCULATOR
 // ==========================================
 export function MacronutrientCalculator() {
+  const { tr } = useToolUi();
   const [calories, setCalories] = useState(2000);
   const [dietType, setDietType] = useState('balanced');
   const [protein, setProtein] = useState(0);
@@ -602,34 +611,34 @@ export function MacronutrientCalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Daily Calorie Target (kcal)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Daily Calorie Target (kcal)')}</label>
           <input type="number" value={calories} onChange={(e) => setCalories(Number(e.target.value))} className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Diet Goal Profile</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Diet Goal Profile')}</label>
           <select value={dietType} onChange={(e) => setDietType(e.target.value)} className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm">
-            <option value="balanced">Balanced (40% carb / 30% protein / 30% fat)</option>
-            <option value="lowcarb">Low Carb (25% carb / 35% protein / 40% fat)</option>
-            <option value="keto">Keto (5% carb / 20% protein / 75% fat)</option>
-            <option value="highprotein">High Protein (35% carb / 40% protein / 25% fat)</option>
+            <option value="balanced">{tr('Balanced')} (40/30/30)</option>
+            <option value="lowcarb">{tr('Low Carb')} (25/35/40)</option>
+            <option value="keto">Keto (5/20/75)</option>
+            <option value="highprotein">{tr('High Protein')} (35/40/25)</option>
           </select>
         </div>
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-3">
-        <h4 className="font-bold text-white/90 uppercase text-xs text-center mb-1">Daily Gram Splits</h4>
+        <h4 className="font-bold text-white/90 uppercase text-xs text-center mb-1">{tr('Daily Gram Splits')}</h4>
         <div className="grid grid-cols-3 gap-2 text-center text-xs">
           <div className="bg-white/10 rounded-lg p-2 border border-white/5">
             <span className="font-mono font-bold text-white block">{protein} g</span>
-            <span className="text-[10px] text-white/70 block mt-0.5">Protein</span>
+            <span className="text-[10px] text-white/70 block mt-0.5">{tr('Protein')}</span>
           </div>
           <div className="bg-white/10 rounded-lg p-2 border border-white/5">
             <span className="font-mono font-bold text-white block">{carbs} g</span>
-            <span className="text-[10px] text-white/70 block mt-0.5">Carbs</span>
+            <span className="text-[10px] text-white/70 block mt-0.5">{tr('Carbs')}</span>
           </div>
           <div className="bg-white/10 rounded-lg p-2 border border-white/5">
             <span className="font-mono font-bold text-white block">{fat} g</span>
-            <span className="text-[10px] text-white/70 block mt-0.5">Fat</span>
+            <span className="text-[10px] text-white/70 block mt-0.5">{tr('Fat')}</span>
           </div>
         </div>
       </div>
@@ -641,6 +650,7 @@ export function MacronutrientCalculator() {
 // 39. RUNNING PACE CALCULATOR
 // ==========================================
 export function RunningPaceCalculator() {
+  const { tr } = useToolUi();
   const [distance, setDistance] = useState(5.0); // km or miles
   const [timeH, setTimeH] = useState(0);
   const [timeM, setTimeM] = useState(25);
@@ -694,12 +704,12 @@ export function RunningPaceCalculator() {
   return (
     <div className="space-y-6 text-sm">
       <div className="flex gap-2">
-        {['pace', 'time', 'distance'].map(m => (
+        {(['pace', 'time', 'distance'] as const).map(m => (
           <button 
             key={m} onClick={() => setCalcMode(m)}
             className={`px-3 py-1 rounded text-xs font-bold capitalize ${calcMode === m ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}
           >
-            Calculate {m}
+            {tr(m === 'pace' ? 'Calculate Pace' : m === 'time' ? 'Calculate Time' : 'Calculate Distance')}
           </button>
         ))}
       </div>
@@ -707,7 +717,7 @@ export function RunningPaceCalculator() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Distance */}
         <div className="border border-gray-150 dark:border-gray-800 p-4 rounded-xl">
-          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Distance (km/mi)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">{tr('Distance (km/mi)')}</label>
           <input 
             type="number" step="0.01" value={distance} onChange={(e) => setDistance(Number(e.target.value))} disabled={calcMode === 'distance'}
             className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm disabled:bg-gray-100 dark:disabled:bg-gray-900"
@@ -716,7 +726,7 @@ export function RunningPaceCalculator() {
 
         {/* Time */}
         <div className="border border-gray-150 dark:border-gray-800 p-4 rounded-xl">
-          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Duration (hr:min:sec)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">{tr('Duration (hr:min:sec)')}</label>
           <div className="grid grid-cols-3 gap-1.5 font-mono text-center">
             <input type="number" placeholder="Hr" value={timeH} onChange={(e) => setTimeH(Number(e.target.value))} disabled={calcMode === 'time'} className="p-1 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-center text-xs" />
             <input type="number" placeholder="Min" value={timeM} onChange={(e) => setTimeM(Number(e.target.value))} disabled={calcMode === 'time'} className="p-1 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-center text-xs" />
@@ -726,7 +736,7 @@ export function RunningPaceCalculator() {
 
         {/* Pace */}
         <div className="border border-gray-150 dark:border-gray-800 p-4 rounded-xl">
-          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Pace (min:sec)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">{tr('Pace (min:sec)')}</label>
           <div className="grid grid-cols-2 gap-1.5 font-mono text-center">
             <input type="number" placeholder="Min" value={paceM} onChange={(e) => setPaceM(Number(e.target.value))} disabled={calcMode === 'pace'} className="p-1 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-center text-xs" />
             <input type="number" placeholder="Sec" value={paceS} onChange={(e) => setPaceS(Number(e.target.value))} disabled={calcMode === 'pace'} className="p-1 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-center text-xs" />
@@ -735,7 +745,7 @@ export function RunningPaceCalculator() {
       </div>
 
       <button onClick={handleReset} className="btn btn-outline" style={{ height: '38px', fontSize: '0.8125rem' }}>
-        ↺ Reset
+        ↺ {tr('Reset')}
       </button>
     </div>
   );
@@ -745,6 +755,7 @@ export function RunningPaceCalculator() {
 // 40. SLEEP CYCLE CALCULATOR
 // ==========================================
 export function SleepCycleCalculator() {
+  const { tr, fmtTime } = useToolUi();
   const [bedtime, setBedtime] = useState('22:00');
   const [wakeTimes, setWakeTimes] = useState<string[]>([]);
 
@@ -763,7 +774,7 @@ export function SleepCycleCalculator() {
     const results = cycles.map(c => {
       const cycleTime = startTime + c * 90 * 60 * 1000;
       const targetDate = new Date(cycleTime);
-      return targetDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+      return fmtTime(targetDate, { hour: 'numeric', minute: '2-digit' });
     });
 
     setWakeTimes(results);
@@ -777,7 +788,7 @@ export function SleepCycleCalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Expected Bedtime</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Expected Bedtime')}</label>
           <input 
             type="time" value={bedtime} onChange={(e) => setBedtime(e.target.value)}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -786,12 +797,12 @@ export function SleepCycleCalculator() {
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-5 rounded-xl">
-        <span className="text-xs font-bold text-white/80 uppercase mb-3 block text-center">Suggested Wake Times</span>
+        <span className="text-xs font-bold text-white/80 uppercase mb-3 block text-center">{tr('Suggested Wake Times')}</span>
         <div className="grid grid-cols-2 gap-3">
           {wakeTimes.map((time, idx) => (
             <div key={idx} className="bg-white/10 border border-white/5 rounded-lg p-2.5 text-center shadow-sm">
               <span className="text-sm font-bold text-white block">{time}</span>
-              <span className="text-[9px] text-white/70 block mt-0.5">({idx + 3} Sleep Cycles)</span>
+              <span className="text-[9px] text-white/70 block mt-0.5">({idx + 3} {tr('Sleep Cycles')})</span>
             </div>
           ))}
         </div>

@@ -4,8 +4,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import { Bold, Italic, Code, Link, List, Copy, Check, Eye, Edit2 } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 export default function MarkdownEditor() {
+  const { tr } = useToolUi();
   const [markdown, setMarkdown] = useState(
     `# Markdown Previewer\n\nType some markdown on the left (or top on mobile) to see it rendered instantly on the right!\n\n## Quick Features:\n- **Bold** & *Italic* text support\n- Code blocks like \`const x = 5;\`\n- Clickable [Links](https://hellotools.net)\n\n### Code Snippet Example:\n\`\`\`javascript\nfunction greet(name) {\n  return "Hello, " + name + "!";\n}\n\`\`\``
   );
@@ -167,7 +169,7 @@ export default function MarkdownEditor() {
             className="flex items-center gap-1.5 py-1.5 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-xs shadow-sm transition cursor-pointer"
           >
             {isCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-            <span>{isCopied ? 'Copied HTML' : 'Copy HTML'}</span>
+            <span>{isCopied ? tr('Copied!') : tr('Copy')}</span>
           </button>
 
         </div>

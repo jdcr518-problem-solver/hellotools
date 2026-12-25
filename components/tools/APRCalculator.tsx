@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { DollarSign, Percent, Info, HelpCircle } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // PURE CALCULATION FUNCTIONS (Extracted for independent testing)
@@ -170,7 +171,8 @@ export default function APRCalculator() {
   const calcError = calculationResult && 'error' in calculationResult ? calculationResult.error : null;
 
   // Formatters
-  const fmt = (n: number) => '$' + (Number.isFinite(n) ? n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—');
+  const { tr, currency, fmtCurrency } = useToolUi();
+  const fmt = (n: number) => Number.isFinite(n) ? fmtCurrency(n) : '—';
   const fmtPct = (n: number) => (Number.isFinite(n) ? n.toFixed(2) + '%' : '—');
 
   const inputClass = 'w-full pl-9 pr-4 py-2 border border-gray-200 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900 text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#1a3c5e]';
@@ -184,11 +186,11 @@ export default function APRCalculator() {
 
         {/* Left Input Panel */}
         <div className="lg:col-span-5 bg-gray-50 dark:bg-gray-800/40 p-5 rounded-2xl border border-gray-200/50 dark:border-gray-800/80 space-y-4">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Loan & Fee Parameters</h2>
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">{tr('Loan & Fee Parameters')}</h2>
 
           {/* Loan Amount */}
           <div className="space-y-1">
-            <label htmlFor="apr-loan-amount" className={labelClass}>Loan Amount ($)</label>
+            <label htmlFor="apr-loan-amount" className={labelClass}>{tr('Loan Amount')} ({currency})</label>
             <div className="relative">
               <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
@@ -205,7 +207,7 @@ export default function APRCalculator() {
 
           {/* Stated Interest Rate */}
           <div className="space-y-1">
-            <label htmlFor="apr-stated-rate" className={labelClass}>Stated Interest Rate (%)</label>
+            <label htmlFor="apr-stated-rate" className={labelClass}>{tr('Stated Interest Rate (%)')}</label>
             <div className="relative">
               <Percent className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
@@ -223,7 +225,7 @@ export default function APRCalculator() {
 
           {/* Loan Term */}
           <div className="space-y-1">
-            <label htmlFor="apr-term-months" className={labelClass}>Loan Term (Months)</label>
+            <label htmlFor="apr-term-months" className={labelClass}>{tr('Loan Term (Months)')}</label>
             <input
               id="apr-term-months"
               type="number"
@@ -239,7 +241,7 @@ export default function APRCalculator() {
           {/* Fees Input */}
           <div className="space-y-1">
             <div className="flex justify-between items-center gap-2">
-              <label htmlFor="apr-fee-val" className={labelClass}>Upfront Loan Fees / Points</label>
+              <label htmlFor="apr-fee-val" className={labelClass}>{tr('Upfront Loan Fees / Points')}</label>
               <div className="flex items-center gap-1.5 bg-gray-200 dark:bg-gray-800 rounded-xl p-1" role="group" aria-label="Fee calculation mode">
                 <button
                   type="button"
@@ -252,7 +254,7 @@ export default function APRCalculator() {
                       : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  $
+                  {currency}
                 </button>
                 <button
                   type="button"
@@ -287,7 +289,7 @@ export default function APRCalculator() {
             </div>
             {feeMode === 'percent' && !isNaN(loanAmount) && loanAmount > 0 && (
               <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
-                Calculated Fee: {fmt(feesAmount)}
+                {tr('Calculated Fee')}: {fmt(feesAmount)}
               </p>
             )}
           </div>
@@ -306,9 +308,9 @@ export default function APRCalculator() {
           
           {/* Estimated APR Primary Card */}
           <div className="bg-[#1a3c5e] text-white rounded-2xl p-6 flex flex-col items-center justify-center text-center space-y-3 shadow-md min-h-[160px]">
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-400">Estimated APR</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-orange-400">{tr('Effective APR')}</span>
             
-            <div aria-live="polite" aria-label={result ? `Estimated APR: ${fmtPct(result.estimatedAPR)}` : 'Enter valid inputs to calculate APR'}>
+            <div aria-live="polite" aria-label={result ? `${tr('Effective APR')}: ${fmtPct(result.estimatedAPR)}` : 'Enter valid inputs to calculate APR'}>
               {result ? (
                 <div className="text-5xl font-black font-mono text-orange-400">
                   {fmtPct(result.estimatedAPR)}
@@ -320,7 +322,7 @@ export default function APRCalculator() {
 
             {result && (
               <div className="text-xs text-blue-200/90 font-medium">
-                Stated Rate: <span className="font-semibold text-white">{fmtPct(statedRate)}</span> | Estimated APR: <span className="font-semibold text-orange-300">{fmtPct(result.estimatedAPR)}</span>
+                {tr('Stated Rate')}: <span className="font-semibold text-white">{fmtPct(statedRate)}</span> | {tr('Effective APR')}: <span className="font-semibold text-orange-300">{fmtPct(result.estimatedAPR)}</span>
               </div>
             )}
           </div>
@@ -329,32 +331,32 @@ export default function APRCalculator() {
           {result && (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div className="bg-gray-50/30 dark:bg-gray-900/10 border border-gray-200/50 dark:border-gray-850 p-4 rounded-xl space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block">Monthly Payment</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block">{tr('Monthly Payment')}</span>
                 <span className="text-lg font-black font-mono">{fmt(result.monthlyPayment)}</span>
               </div>
 
               <div className="bg-gray-50/30 dark:bg-gray-900/10 border border-gray-200/50 dark:border-gray-850 p-4 rounded-xl space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block">Net Proceeds</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block">{tr('Net Proceeds')}</span>
                 <span className="text-lg font-black font-mono">{fmt(result.netProceeds)}</span>
               </div>
 
               <div className="bg-gray-50/30 dark:bg-gray-900/10 border border-gray-200/50 dark:border-gray-850 p-4 rounded-xl space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block">Total Scheduled Interest</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block">{tr('Total Scheduled Interest')}</span>
                 <span className="text-lg font-black font-mono text-blue-700 dark:text-blue-400">{fmt(result.totalScheduledInterest)}</span>
               </div>
 
               <div className="bg-gray-50/30 dark:bg-gray-900/10 border border-gray-200/50 dark:border-gray-850 p-4 rounded-xl space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block">Total Fees</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block">{tr('Total Fees')}</span>
                 <span className="text-lg font-black font-mono text-amber-600 dark:text-amber-400">{fmt(result.totalFees)}</span>
               </div>
 
               <div className="bg-gray-50/30 dark:bg-gray-900/10 border border-gray-200/50 dark:border-gray-850 p-4 rounded-xl space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block">Total Interest + Fees</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block">{tr('Total Interest + Fees')}</span>
                 <span className="text-lg font-black font-mono text-orange-600 dark:text-orange-400">{fmt(result.totalInterestPlusFees)}</span>
               </div>
 
               <div className="bg-gray-50/30 dark:bg-gray-900/10 border border-gray-200/50 dark:border-gray-850 p-4 rounded-xl space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block">Total Cash Paid</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block">{tr('Total Cash Paid')}</span>
                 <span className="text-lg font-black font-mono">{fmt(result.totalCashPaid)}</span>
               </div>
             </div>
@@ -372,9 +374,9 @@ export default function APRCalculator() {
         >
           <span className="flex items-center gap-1.5">
             <HelpCircle className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-            Calculation Assumptions & Important Disclosures
+            {tr('Calculation Assumptions & Important Disclosures')}
           </span>
-          <span className="text-blue-700 dark:text-blue-400 text-xs font-semibold">{showAssumptions ? 'Hide' : 'Show'}</span>
+          <span className="text-blue-700 dark:text-blue-400 text-xs font-semibold">{showAssumptions ? tr('Hide') : tr('Show')}</span>
         </button>
 
         {showAssumptions && (

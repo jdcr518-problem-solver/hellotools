@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import { HelpCircle, AlertCircle, Sparkles, Activity } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 export default function BMRCalculator() {
+  const { tr, fmtNumber } = useToolUi();
   const [unit, setUnit] = useState<'metric' | 'imperial'>('metric');
   const [formula, setFormula] = useState<'mifflin' | 'harris' | 'katch'>('mifflin');
 
@@ -108,7 +110,7 @@ export default function BMRCalculator() {
               unit === 'metric' ? 'bg-white dark:bg-gray-900 text-blue-600 shadow-sm' : 'text-slate-550'
             }`}
           >
-            Metric (kg/cm)
+            {tr('Metric (cm/kg)')}
           </button>
           <button
             onClick={() => { setUnit('imperial'); setWeight('154'); setHeight('69'); }}
@@ -116,7 +118,7 @@ export default function BMRCalculator() {
               unit === 'imperial' ? 'bg-white dark:bg-gray-900 text-blue-600 shadow-sm' : 'text-slate-550'
             }`}
           >
-            Imperial (lbs/in)
+            {tr('Imperial (in/lb)')}
           </button>
         </div>
 
@@ -154,12 +156,12 @@ export default function BMRCalculator() {
         
         {/* Input Parameters Column (White Card) */}
         <div className="lg:col-span-5 bg-white dark:bg-gray-900 rounded-2xl p-6 border border-gray-150 dark:border-gray-800/80 shadow-sm space-y-5">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Body parameters</h3>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">{tr('Body parameters')}</h3>
 
           {/* Weight */}
           <div className="space-y-1">
             <label htmlFor="weight" className="text-xs font-semibold text-slate-500">
-              Weight ({unit === 'metric' ? 'kg' : 'lbs'})
+              {tr('Weight')} ({unit === 'metric' ? 'kg' : 'lbs'})
             </label>
             <input
               id="weight"
@@ -174,7 +176,7 @@ export default function BMRCalculator() {
           {formula !== 'katch' && (
             <div className="space-y-1">
               <label htmlFor="height" className="text-xs font-semibold text-slate-500">
-                Height ({unit === 'metric' ? 'cm' : 'inches'})
+                {tr('Height')} ({unit === 'metric' ? 'cm' : 'in'})
               </label>
               <input
                 id="height"
@@ -188,7 +190,7 @@ export default function BMRCalculator() {
 
           {/* Age */}
           <div className="space-y-1">
-            <label htmlFor="age" className="text-xs font-semibold text-slate-500">Age (years)</label>
+            <label htmlFor="age" className="text-xs font-semibold text-slate-500">{tr('Age (years)')}</label>
             <input
               id="age"
               type="number"
@@ -201,7 +203,7 @@ export default function BMRCalculator() {
           {/* Gender (hide for Katch-McArdle) */}
           {formula !== 'katch' && (
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-500 block mb-1">Gender</label>
+              <label className="text-xs font-semibold text-slate-500 block mb-1">{tr('Gender')}</label>
               <div className="flex bg-gray-100 dark:bg-gray-850 rounded-lg p-0.5 overflow-hidden">
                 <button
                   onClick={() => setGender('male')}
@@ -209,7 +211,7 @@ export default function BMRCalculator() {
                     gender === 'male' ? 'bg-white dark:bg-gray-900 text-blue-600 shadow-sm' : 'text-slate-550'
                   }`}
                 >
-                  Male
+                  {tr('Male')}
                 </button>
                 <button
                   onClick={() => setGender('female')}
@@ -217,7 +219,7 @@ export default function BMRCalculator() {
                     gender === 'female' ? 'bg-white dark:bg-gray-900 text-blue-600 shadow-sm' : 'text-slate-550'
                   }`}
                 >
-                  Female
+                  {tr('Female')}
                 </button>
               </div>
             </div>
@@ -226,7 +228,7 @@ export default function BMRCalculator() {
           {/* Body Fat Percentage */}
           <div className="space-y-1">
             <label htmlFor="body-fat" className="text-xs font-semibold text-slate-500 flex justify-between">
-              <span>Body Fat (%)</span>
+              <span>{tr('Body Fat (%)')}</span>
               {formula === 'katch' && <span className="text-[10px] text-amber-500 font-bold">*Required for Katch-McArdle</span>}
             </label>
             <input
@@ -241,18 +243,18 @@ export default function BMRCalculator() {
 
           {/* Activity Multiplier */}
           <div className="space-y-1 pt-2 border-t border-gray-150 dark:border-gray-800">
-            <label htmlFor="activity-level" className="text-xs font-semibold text-slate-500">Activity Level</label>
+            <label htmlFor="activity-level" className="text-xs font-semibold text-slate-500">{tr('Activity Level')}</label>
             <select
               id="activity-level"
               value={activity}
               onChange={(e) => setActivity(e.target.value)}
               className="w-full p-2 border border-gray-250 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900 text-sm font-semibold focus:outline-none cursor-pointer"
             >
-              <option value="1.2">Sedentary (Little or no exercise)</option>
-              <option value="1.375">Lightly Active (Exercise 1-3 days/week)</option>
-              <option value="1.55">Moderately Active (Exercise 3-5 days/week)</option>
-              <option value="1.725">Very Active (Exercise 6-7 days/week)</option>
-              <option value="1.9">Extra Active (Hard exercise/physical job)</option>
+              <option value="1.2">{tr('Sedentary (Little or no exercise)')}</option>
+              <option value="1.375">{tr('Lightly Active (Exercise 1-3 days/week)')}</option>
+              <option value="1.55">{tr('Moderately Active (Exercise 3-5 days/week)')}</option>
+              <option value="1.725">{tr('Very Active (Exercise 6-7 days/week)')}</option>
+              <option value="1.9">{tr('Extra Active (Hard exercise/physical job)')}</option>
             </select>
           </div>
 
@@ -269,17 +271,17 @@ export default function BMRCalculator() {
         <div className="lg:col-span-7 bg-[#1a3c5e] text-white dark:bg-blue-950/20 border border-transparent dark:border-blue-900/30 rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-6">
           
           <div className="space-y-5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-blue-200 dark:text-blue-400">Calculated Energy Outputs</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-blue-200 dark:text-blue-400">{tr('Calculated Energy Outputs')}</h3>
             
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-blue-900/20 dark:bg-blue-950/40 p-4 rounded-xl border border-blue-800/25 dark:border-blue-900/10">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">Basal Metabolic Rate (BMR)</span>
-                <span className="text-2xl font-black font-mono text-white">{bmr.toLocaleString()} <span className="text-xs font-bold">kcal/day</span></span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">{tr('Basal Metabolic Rate (BMR)')}</span>
+                <span className="text-2xl font-black font-mono text-white">{fmtNumber(bmr)} <span className="text-xs font-bold">kcal/day</span></span>
               </div>
 
               <div className="bg-blue-900/20 dark:bg-blue-950/40 p-4 rounded-xl border border-blue-800/25 dark:border-blue-900/10">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">Active Burn (TDEE)</span>
-                <span className="text-2xl font-black font-mono text-white">{tdee.toLocaleString()} <span className="text-xs font-bold">kcal/day</span></span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">{tr('Active Burn (TDEE)')}</span>
+                <span className="text-2xl font-black font-mono text-white">{fmtNumber(tdee)} <span className="text-xs font-bold">kcal/day</span></span>
               </div>
             </div>
 
@@ -307,20 +309,20 @@ export default function BMRCalculator() {
           <div className="bg-blue-900/40 dark:bg-blue-950/60 p-4 rounded-xl border border-blue-600/30 dark:border-blue-900/20 space-y-3">
             <h4 className="text-xs font-bold text-blue-200 flex items-center gap-1.5">
               <Activity className="h-4 w-4 text-green-400" />
-              <span>Recommended Target Calorie Ranges</span>
+              <span>{tr('Recommended Target Calorie Ranges')}</span>
             </h4>
             <div className="grid grid-cols-3 gap-2 text-center text-xs font-semibold">
               <div className="p-2 bg-blue-900/20 dark:bg-blue-950/30 border border-blue-800/10 rounded-lg">
-                <span className="text-[8px] font-bold text-blue-300 block uppercase">Weight Loss</span>
-                <span className="font-mono font-bold text-green-400">{Math.max(1200, tdee - 500)}</span>
+                <span className="text-[8px] font-bold text-blue-300 block uppercase">{tr('Weight Loss')}</span>
+                <span className="font-mono font-bold text-green-400">{fmtNumber(Math.max(1200, tdee - 500))}</span>
               </div>
               <div className="p-2 bg-blue-900/20 dark:bg-blue-950/30 border border-blue-800/10 rounded-lg">
-                <span className="text-[8px] font-bold text-blue-300 block uppercase">Maintenance</span>
-                <span className="font-mono font-bold text-white">{tdee}</span>
+                <span className="text-[8px] font-bold text-blue-300 block uppercase">{tr('Maintenance')}</span>
+                <span className="font-mono font-bold text-white">{fmtNumber(tdee)}</span>
               </div>
               <div className="p-2 bg-blue-900/20 dark:bg-blue-950/30 border border-blue-800/10 rounded-lg">
-                <span className="text-[8px] font-bold text-blue-300 block uppercase">Weight Gain</span>
-                <span className="font-mono font-bold text-amber-400">{tdee + 500}</span>
+                <span className="text-[8px] font-bold text-blue-300 block uppercase">{tr('Weight Gain')}</span>
+                <span className="font-mono font-bold text-amber-400">{fmtNumber(tdee + 500)}</span>
               </div>
             </div>
           </div>

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { DollarSign, Percent, Calendar, RefreshCw, AlertCircle, Sparkles, Check, ChevronDown, ChevronUp } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 interface AmortizationRow {
   period: number;
@@ -13,6 +14,7 @@ interface AmortizationRow {
 }
 
 export default function StudentLoanCalculator() {
+  const { tr, currency, fmtCurrency } = useToolUi();
   const [loanAmount, setLoanAmount] = useState('30000');
   const [interestRate, setInterestRate] = useState('5');
   const [loanTerm, setLoanTerm] = useState('120'); // Months
@@ -183,11 +185,11 @@ export default function StudentLoanCalculator() {
         
         {/* Input Panel Card */}
         <div className="lg:col-span-5 bg-white dark:bg-gray-900 rounded-2xl p-6 border border-gray-150 dark:border-gray-800/80 shadow-sm space-y-5">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Loan Parameters</h3>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">{tr('Loan Parameters')}</h3>
 
           {/* Loan Amount */}
           <div className="space-y-1">
-            <label htmlFor="loan-amount" className="text-xs font-semibold text-slate-500">Loan Amount ($)</label>
+            <label htmlFor="loan-amount" className="text-xs font-semibold text-slate-500">{tr('Loan Amount')} ({currency})</label>
             <div className="relative">
               <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
@@ -202,7 +204,7 @@ export default function StudentLoanCalculator() {
 
           {/* Interest Rate */}
           <div className="space-y-1">
-            <label htmlFor="interest-rate" className="text-xs font-semibold text-slate-500">Interest Rate (APR %)</label>
+            <label htmlFor="interest-rate" className="text-xs font-semibold text-slate-500">{tr('Interest Rate (APR %)')}</label>
             <div className="relative">
               <Percent className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
@@ -218,7 +220,7 @@ export default function StudentLoanCalculator() {
 
           {/* Loan Term */}
           <div className="space-y-1">
-            <label htmlFor="loan-term" className="text-xs font-semibold text-slate-500">Repayment Period (Months)</label>
+            <label htmlFor="loan-term" className="text-xs font-semibold text-slate-500">{tr('Repayment Period (Months)')}</label>
             <div className="relative">
               <Calendar className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
@@ -233,9 +235,9 @@ export default function StudentLoanCalculator() {
 
           {/* Extra Monthly Payment */}
           <div className="pt-4 border-t border-gray-150 dark:border-gray-800 space-y-4">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Accelerate Repayment</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">{tr('Accelerate Repayment')}</span>
             <div className="space-y-1">
-              <label htmlFor="extra-payment" className="text-xs font-semibold text-slate-500">Extra Monthly Payment ($)</label>
+              <label htmlFor="extra-payment" className="text-xs font-semibold text-slate-500">{tr('Extra Monthly Payment')} ({currency})</label>
               <div className="relative">
                 <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
@@ -263,25 +265,25 @@ export default function StudentLoanCalculator() {
         <div className="lg:col-span-7 bg-[#1a3c5e] text-white dark:bg-blue-950/20 border border-transparent dark:border-blue-900/30 rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-6">
           
           <div className="space-y-5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-blue-200 dark:text-blue-400">Repayment Summary</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-blue-200 dark:text-blue-400">{tr('Repayment Summary')}</h3>
             
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-blue-900/20 dark:bg-blue-950/40 p-4 rounded-xl border border-blue-800/25 dark:border-blue-900/10">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">Monthly Payment</span>
-                <span className="text-2xl font-black font-mono text-white">${monthlyPayment.toFixed(2)}</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">{tr('Monthly Payment')}</span>
+                <span className="text-2xl font-black font-mono text-white">{fmtCurrency(monthlyPayment)}</span>
               </div>
 
               <div className="bg-blue-900/20 dark:bg-blue-950/40 p-4 rounded-xl border border-blue-800/25 dark:border-blue-900/10">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">Total Interest Paid</span>
-                <span className="text-2xl font-black font-mono text-white">${totalInterest.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">{tr('Total Interest Paid')}</span>
+                <span className="text-2xl font-black font-mono text-white">{fmtCurrency(totalInterest)}</span>
               </div>
             </div>
 
             {/* Visual ratio bar */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-[10px] font-bold text-blue-200">
-                <span>Principal: ${(parseFloat(loanAmount) || 0).toLocaleString()}</span>
-                <span>Interest: ${totalInterest.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
+                <span>{tr('Principal')}: {fmtCurrency(parseFloat(loanAmount) || 0, 0)}</span>
+                <span>{tr('Interest')}: {fmtCurrency(totalInterest, 0)}</span>
               </div>
               <div className="w-full bg-blue-950/50 rounded-full h-3 overflow-hidden flex border border-blue-800/20">
                 <div
@@ -301,16 +303,16 @@ export default function StudentLoanCalculator() {
             <div className="bg-blue-900/40 dark:bg-blue-950/60 p-4 rounded-xl border border-blue-600/30 dark:border-blue-900/20 space-y-3">
               <h4 className="text-xs font-bold text-blue-200 flex items-center gap-1.5">
                 <Sparkles className="h-4 w-4 text-amber-400" />
-                <span>Repayment Acceleration Results</span>
+                <span>{tr('Repayment Acceleration Results')}</span>
               </h4>
               <div className="grid grid-cols-2 gap-4 text-slate-100">
                 <div>
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-blue-300 block">Interest Saved</span>
-                  <span className="text-lg font-extrabold text-green-400 font-mono">${interestSaved.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-blue-300 block">{tr('Interest Saved')}</span>
+                  <span className="text-lg font-extrabold text-green-400 font-mono">{fmtCurrency(interestSaved)}</span>
                 </div>
                 <div>
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-blue-300 block">Time Cut Off</span>
-                  <span className="text-lg font-extrabold text-green-400 font-mono">{monthsSaved} Months</span>
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-blue-300 block">{tr('Time Cut Off')}</span>
+                  <span className="text-lg font-extrabold text-green-400 font-mono">{monthsSaved} {tr('Months')}</span>
                 </div>
               </div>
             </div>
@@ -332,7 +334,7 @@ export default function StudentLoanCalculator() {
           onClick={() => setShowSchedule(!showSchedule)}
           className="w-full p-4 flex justify-between items-center font-bold text-xs uppercase tracking-wider text-slate-500 hover:bg-gray-50 dark:hover:bg-gray-800/20 transition-all select-none cursor-pointer"
         >
-          <span>Repayment Amortization Schedule</span>
+          <span>{tr('Repayment Amortization Schedule')}</span>
           {showSchedule ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
         </button>
 
@@ -348,7 +350,7 @@ export default function StudentLoanCalculator() {
                     : 'text-slate-500'
                 }`}
               >
-                Annual View
+                {tr('Annual View')}
               </button>
               <button
                 onClick={() => setScheduleType('monthly')}
@@ -358,7 +360,7 @@ export default function StudentLoanCalculator() {
                     : 'text-slate-500'
                 }`}
               >
-                Monthly View
+                {tr('Monthly View')}
               </button>
             </div>
 
@@ -366,25 +368,25 @@ export default function StudentLoanCalculator() {
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-gray-50/50 dark:bg-gray-850/40 border-b border-gray-150 dark:border-gray-800 text-slate-550 font-bold sticky top-0 backdrop-blur-sm z-10">
-                    <th className="p-3">{scheduleType === 'annual' ? 'Year' : 'Month'}</th>
-                    <th className="p-3">Payment</th>
-                    <th className="p-3">Principal</th>
-                    {parseFloat(extraPayment) > 0 && <th className="p-3">Extra</th>}
-                    <th className="p-3">Interest</th>
-                    <th className="p-3">Remaining Balance</th>
+                    <th className="p-3">{scheduleType === 'annual' ? tr('Year') : tr('Month')}</th>
+                    <th className="p-3">{tr('Payment')}</th>
+                    <th className="p-3">{tr('Principal')}</th>
+                    {parseFloat(extraPayment) > 0 && <th className="p-3">{tr('Extra')}</th>}
+                    <th className="p-3">{tr('Interest')}</th>
+                    <th className="p-3">{tr('Remaining Balance')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 dark:divide-gray-800 font-mono font-medium text-slate-650 dark:text-slate-350">
                   {activeSchedule.map((row) => (
                     <tr key={`schedule-row-${row.period}`} className="hover:bg-slate-50/20 dark:hover:bg-gray-850/5">
                       <td className="p-3 font-semibold">{row.period}</td>
-                      <td className="p-3">${row.payment.toFixed(2)}</td>
-                      <td className="p-3">${row.principal.toFixed(2)}</td>
+                      <td className="p-3">{fmtCurrency(row.payment)}</td>
+                      <td className="p-3">{fmtCurrency(row.principal)}</td>
                       {parseFloat(extraPayment) > 0 && (
-                        <td className="p-3 text-green-600 dark:text-green-450">${row.extra.toFixed(2)}</td>
+                        <td className="p-3 text-green-600 dark:text-green-450">{fmtCurrency(row.extra)}</td>
                       )}
-                      <td className="p-3 text-amber-600 dark:text-amber-500">${row.interest.toFixed(2)}</td>
-                      <td className="p-3 font-bold text-slate-800 dark:text-slate-200">${row.balance.toFixed(2)}</td>
+                      <td className="p-3 text-amber-600 dark:text-amber-500">{fmtCurrency(row.interest)}</td>
+                      <td className="p-3 font-bold text-slate-800 dark:text-slate-200">{fmtCurrency(row.balance)}</td>
                     </tr>
                   ))}
                 </tbody>

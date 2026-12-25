@@ -3,11 +3,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Shield, Lock, Check, Key, RefreshCw, Clipboard, Download, Upload, Copy } from 'lucide-react';
 import QRCode from 'qrcode';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 // ==========================================
 // 41. PASSWORD GENERATOR
 // ==========================================
 export function PasswordGenerator() {
+  const { tr } = useToolUi();
   const [length, setLength] = useState(14);
   const [includeUpper, setIncludeUpper] = useState(true);
   const [includeLower, setIncludeLower] = useState(true);
@@ -60,7 +62,7 @@ export function PasswordGenerator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Password Length: {length}</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Password Length')}: {length}</label>
           <input 
             type="range" min="6" max="32" value={length} onChange={(e) => setLength(Number(e.target.value))}
             className="w-full h-1.5 bg-gray-200 dark:bg-gray-700 rounded appearance-none cursor-pointer accent-[#f97316]"
@@ -69,26 +71,26 @@ export function PasswordGenerator() {
         <div className="space-y-3 font-semibold text-gray-700 dark:text-gray-300">
           <div className="flex items-center gap-2">
             <input type="checkbox" id="up-chk" checked={includeUpper} onChange={(e) => setIncludeUpper(e.target.checked)} className="rounded text-[#1a3c5e]" />
-            <label htmlFor="up-chk" className="select-none">Include Uppercase Letters</label>
+            <label htmlFor="up-chk" className="select-none">{tr('Include Uppercase Letters')}</label>
           </div>
           <div className="flex items-center gap-2">
             <input type="checkbox" id="lo-chk" checked={includeLower} onChange={(e) => setIncludeLower(e.target.checked)} className="rounded text-[#1a3c5e]" />
-            <label htmlFor="lo-chk" className="select-none">Include Lowercase Letters</label>
+            <label htmlFor="lo-chk" className="select-none">{tr('Include Lowercase Letters')}</label>
           </div>
           <div className="flex items-center gap-2">
             <input type="checkbox" id="num-chk" checked={includeNums} onChange={(e) => setIncludeNums(e.target.checked)} className="rounded text-[#1a3c5e]" />
-            <label htmlFor="num-chk" className="select-none">Include Numbers</label>
+            <label htmlFor="num-chk" className="select-none">{tr('Include Numbers')}</label>
           </div>
           <div className="flex items-center gap-2">
             <input type="checkbox" id="sym-chk" checked={includeSyms} onChange={(e) => setIncludeSyms(e.target.checked)} className="rounded text-[#1a3c5e]" />
-            <label htmlFor="sym-chk" className="select-none">Include Symbols</label>
+            <label htmlFor="sym-chk" className="select-none">{tr('Include Symbols')}</label>
           </div>
         </div>
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-4">
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Generated Code</span>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Generated Code')}</span>
           <div className="flex items-center gap-2 mt-2">
             <div className="w-full font-mono text-base font-bold bg-slate-950/40 border border-white/10 rounded p-2.5 break-all text-white select-all min-h-11">
               {password || 'Select options'}
@@ -99,7 +101,7 @@ export function PasswordGenerator() {
           </div>
         </div>
         <button onClick={generate} className="btn btn-outline w-full gap-2 border-white/20 text-white hover:bg-white/10" style={{ height: '36px', fontSize: '0.8125rem' }}>
-          <RefreshCw className="h-3.5 w-3.5" /> Regenerate
+          <RefreshCw className="h-3.5 w-3.5" /> {tr('Regenerate')}
         </button>
       </div>
     </div>
@@ -110,6 +112,7 @@ export function PasswordGenerator() {
 // 42. PASSWORD STRENGTH CHECKER
 // ==========================================
 export function PasswordStrengthChecker() {
+  const { tr } = useToolUi();
   const [password, setPassword] = useState('');
   const [entropy, setEntropy] = useState(0);
   const [strength, setStrength] = useState('Weak');
@@ -145,23 +148,22 @@ export function PasswordStrengthChecker() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Input Password</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Input Password')}</label>
           <input 
             type="text" value={password} onChange={(e) => setPassword(e.target.value)}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm focus:outline-none"
-            placeholder="Type password to evaluate strength..."
           />
         </div>
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-3.5 text-center">
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Entropy</span>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Entropy')}</span>
           <div className="text-2xl font-bold text-white mt-1">{entropy} bits</div>
         </div>
         <div className="h-px bg-white/10 my-1"></div>
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Security Rating</span>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Security Rating')}</span>
           <div className={`text-xl font-extrabold mt-1 ${
             strength === 'Excellent' ? 'text-green-300' :
             strength === 'Strong' ? 'text-blue-300' :
@@ -177,6 +179,7 @@ export function PasswordStrengthChecker() {
 // 43. UNIT CONVERTER
 // ==========================================
 export function UnitConverter() {
+  const { tr, fmtNumber } = useToolUi();
   const [category, setCategory] = useState<'length' | 'weight' | 'temp' | 'speed'>('length');
   const [val, setVal] = useState(1);
   const [fromUnit, setFromUnit] = useState('m');
@@ -251,29 +254,29 @@ export function UnitConverter() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Category</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Category')}</label>
           <select value={category} onChange={(e) => setCategory(e.target.value as any)} className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm">
-            <option value="length">Length</option>
-            <option value="weight">Weight</option>
-            <option value="temp">Temperature</option>
-            <option value="speed">Speed</option>
+            <option value="length">{tr('Length')}</option>
+            <option value="weight">{tr('Weight')}</option>
+            <option value="temp">{tr('Temperature')}</option>
+            <option value="speed">{tr('Speed')}</option>
           </select>
         </div>
         <div className="grid grid-cols-3 gap-2">
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider mb-1">Value</label>
+            <label className="block text-[10px] font-bold uppercase tracking-wider mb-1">{tr('Value')}</label>
             <input type="number" value={val} onChange={(e) => setVal(Number(e.target.value))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
           </div>
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider mb-1">From</label>
+            <label className="block text-[10px] font-bold uppercase tracking-wider mb-1">{tr('From')}</label>
             <select value={fromUnit} onChange={(e) => setFromUnit(e.target.value)} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-xs">
-              {Object.entries(units[category]).map(([k, v]) => <option key={k} value={k}>{v.name}</option>)}
+              {Object.entries(units[category]).map(([k, v]) => <option key={k} value={k}>{tr(v.name)}</option>)}
             </select>
           </div>
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider mb-1">To</label>
+            <label className="block text-[10px] font-bold uppercase tracking-wider mb-1">{tr('To')}</label>
             <select value={toUnit} onChange={(e) => setToUnit(e.target.value)} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-xs">
-              {Object.entries(units[category]).map(([k, v]) => <option key={k} value={k}>{v.name}</option>)}
+              {Object.entries(units[category]).map(([k, v]) => <option key={k} value={k}>{tr(v.name)}</option>)}
             </select>
           </div>
         </div>
@@ -281,9 +284,9 @@ export function UnitConverter() {
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-4 text-center">
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Converted Value</span>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Converted Value')}</span>
           <div className="text-3xl font-extrabold text-white mt-1">
-            {result.toLocaleString()} {toUnit}
+            {fmtNumber(result)} {toUnit}
           </div>
         </div>
       </div>
@@ -295,6 +298,7 @@ export function UnitConverter() {
 // 44. COLOR PICKER & CONVERTER
 // ==========================================
 export function ColorPickerConverter() {
+  const { tr } = useToolUi();
   const [hex, setHex] = useState('#1a3c5e');
   const [rgb, setRgb] = useState('rgb(26, 60, 94)');
   const [hsl, setHsl] = useState('hsl(210, 57%, 24%)');
@@ -347,7 +351,7 @@ export function ColorPickerConverter() {
             className="h-16 w-16 border-2 border-gray-200 dark:border-gray-800 rounded-xl cursor-pointer"
           />
           <div className="flex-grow">
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">HEX Color</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('HEX Color')}</label>
             <input 
               type="text" value={hex} onChange={(e) => handleColorChange(e.target.value)}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 font-mono text-sm focus:outline-none"
@@ -375,6 +379,7 @@ export function ColorPickerConverter() {
 // 45. ASPECT RATIO CALCULATOR
 // ==========================================
 export function AspectRatioCalculator() {
+  const { tr, fmtNumber } = useToolUi();
   const [activeTab, setActiveTab] = useState<'finder' | 'missing' | 'presets'>('finder');
   
   // Tab 1 state: Ratio Finder
@@ -799,6 +804,7 @@ export function AspectRatioCalculator() {
 // 46. BINARY TO TEXT CONVERTER
 // ==========================================
 export function BinaryToTextConverter() {
+  const { tr } = useToolUi();
   const [input, setInput] = useState('01001000 01100101 01101100 01101100 01101111');
   const [output, setOutput] = useState('');
   const [isBinaryToText, setIsBinaryToText] = useState(true);
@@ -829,16 +835,16 @@ export function BinaryToTextConverter() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div className="flex gap-2">
-          <button onClick={() => { setIsBinaryToText(true); setInput('01001000 01100101 01101100 01101100 01101111'); }} className={`px-3 py-1 rounded text-xs font-bold ${isBinaryToText ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>Binary to Text</button>
-          <button onClick={() => { setIsBinaryToText(false); setInput('Hello'); }} className={`px-3 py-1 rounded text-xs font-bold ${!isBinaryToText ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>Text to Binary</button>
+          <button onClick={() => { setIsBinaryToText(true); setInput('01001000 01100101 01101100 01101100 01101111'); }} className={`px-3 py-1 rounded text-xs font-bold ${isBinaryToText ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>{tr('Binary to Text')}</button>
+          <button onClick={() => { setIsBinaryToText(false); setInput('Hello'); }} className={`px-3 py-1 rounded text-xs font-bold ${!isBinaryToText ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800'}`}>{tr('Text to Binary')}</button>
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Input</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">{tr('Input')}</label>
           <textarea rows={5} value={input} onChange={(e) => setInput(e.target.value)} className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 font-mono text-sm focus:outline-none" />
         </div>
       </div>
       <div className="space-y-2">
-        <label className="block text-xs font-bold uppercase tracking-wider text-gray-400">Result Output</label>
+        <label className="block text-xs font-bold uppercase tracking-wider text-gray-400">{tr('Result Output')}</label>
         <textarea rows={7} readOnly value={output} className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded-lg bg-gray-50 dark:bg-gray-950 font-mono text-sm text-gray-800 dark:text-gray-200 focus:outline-none" />
       </div>
     </div>
@@ -849,6 +855,7 @@ export function BinaryToTextConverter() {
 // 47. BASE64 ENCODER / DECODER
 // ==========================================
 export function Base64EncoderDecoder() {
+  const { tr } = useToolUi();
   const [input, setInput] = useState('Hello World');
   const [output, setOutput] = useState('');
   const [isEncode, setIsEncode] = useState(true);
@@ -888,17 +895,17 @@ export function Base64EncoderDecoder() {
             onClick={() => { setIsEncode(true); setInput('Hello World'); }} 
             className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all duration-200 ${isEncode ? 'bg-[#1a3c5e] text-white shadow-sm' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900'}`}
           >
-            Base64 Encode
+            {tr('Base64 Encode')}
           </button>
           <button 
             onClick={() => { setIsEncode(false); setInput('SGVsbG8gV29ybGQ='); }} 
             className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all duration-200 ${!isEncode ? 'bg-[#1a3c5e] text-white shadow-sm' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900'}`}
           >
-            Base64 Decode
+            {tr('Base64 Decode')}
           </button>
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Input Text</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">{tr('Input Text')}</label>
           <textarea 
             rows={5} 
             value={input} 
@@ -913,7 +920,7 @@ export function Base64EncoderDecoder() {
         <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
         
         <div>
-          <span className="text-[10px] uppercase tracking-widest opacity-85 font-semibold">Translated Output</span>
+          <span className="text-[10px] uppercase tracking-widest opacity-85 font-semibold">{tr('Translated Output')}</span>
           <div className="mt-2 bg-slate-950/45 border border-white/10 rounded-xl p-3.5 font-mono text-xs text-white selection:bg-blue-500/30 overflow-y-auto h-28 break-all custom-scrollbar leading-relaxed">
             {output}
           </div>
@@ -930,12 +937,12 @@ export function Base64EncoderDecoder() {
           {copied ? (
             <>
               <Check className="h-3.5 w-3.5 animate-scale-in" />
-              <span>Copied Output!</span>
+              <span>{tr('Copied Output!')}</span>
             </>
           ) : (
             <>
               <Copy className="h-3.5 w-3.5" />
-              <span>Copy Output</span>
+              <span>{tr('Copy Output')}</span>
             </>
           )}
         </button>
@@ -948,6 +955,7 @@ export function Base64EncoderDecoder() {
 // 48. WORD TO PDF (BASIC)
 // ==========================================
 export function WordToPDFConverter() {
+  const { tr } = useToolUi();
   const [text, setText] = useState('HelloTools Document Export\n\nThis is a basic text document template compiled locally in your web browser. Feel free to edit this structure and trigger the Print command (Save as PDF) using the button below.');
 
   const triggerExport = () => {
@@ -978,7 +986,7 @@ export function WordToPDFConverter() {
   return (
     <div className="space-y-5 text-sm">
       <div>
-        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Compose Rich Text Document</label>
+        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">{tr('Compose Rich Text Document')}</label>
         <textarea 
           rows={8} value={text} onChange={(e) => setText(e.target.value)}
           className="w-full p-3 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 text-sm focus:outline-none"
@@ -988,7 +996,7 @@ export function WordToPDFConverter() {
         onClick={triggerExport}
         className="btn btn-primary gap-2" style={{ height: '40px', fontSize: '0.875rem' }}
       >
-        <Download className="h-4 w-4" /> Export to PDF
+        <Download className="h-4 w-4" /> {tr('Export to PDF')}
       </button>
     </div>
   );
@@ -998,6 +1006,7 @@ export function WordToPDFConverter() {
 // 49. QR CODE GENERATOR
 // ==========================================
 export function QRCodeGenerator() {
+  const { tr } = useToolUi();
   const [text, setText] = useState('https://hellotools.net');
   const [size, setSize] = useState(256);
   const [margin, setMargin] = useState(4);
@@ -1061,14 +1070,13 @@ export function QRCodeGenerator() {
       <div className="md:col-span-7 bg-gray-50 dark:bg-gray-800/40 p-5 rounded-2xl border border-gray-200/50 dark:border-gray-800/80 space-y-4">
         <div>
           <label htmlFor="qr-text" className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-            QR Code Text or URL
+            {tr('QR Code Text or URL')}
           </label>
           <textarea
             id="qr-text"
             value={text}
             onChange={(e) => setText(e.target.value)}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm focus:outline-none h-20 resize-none font-semibold"
-            placeholder="Type text or paste URL here..."
           />
         </div>
 
@@ -1076,7 +1084,7 @@ export function QRCodeGenerator() {
           {/* Size */}
           <div className="space-y-1.5">
             <div className="flex justify-between text-xs font-semibold text-slate-500">
-              <label htmlFor="qr-size">Size (px)</label>
+              <label htmlFor="qr-size">{tr('Size (px)')}</label>
               <span className="font-mono text-blue-600 dark:text-blue-400 font-bold">{size}px</span>
             </div>
             <input
@@ -1094,8 +1102,8 @@ export function QRCodeGenerator() {
           {/* Margin */}
           <div className="space-y-1.5">
             <div className="flex justify-between text-xs font-semibold text-slate-500">
-              <label htmlFor="qr-margin">Margin (Quiet Zone)</label>
-              <span className="font-mono text-blue-600 dark:text-blue-400 font-bold">{margin} cells</span>
+              <label htmlFor="qr-margin">{tr('Margin (Quiet Zone)')}</label>
+              <span className="font-mono text-blue-600 dark:text-blue-400 font-bold">{margin}</span>
             </div>
             <input
               id="qr-margin"
@@ -1113,7 +1121,7 @@ export function QRCodeGenerator() {
           {/* Error Correction */}
           <div className="space-y-1 sm:col-span-1">
             <label htmlFor="qr-ec" className="block text-xs font-semibold text-slate-500 mb-1.5">
-              Error Correction
+              {tr('Error Correction')}
             </label>
             <select
               id="qr-ec"
@@ -1121,17 +1129,17 @@ export function QRCodeGenerator() {
               onChange={(e) => setErrorCorrectionLevel(e.target.value as 'L' | 'M' | 'Q' | 'H')}
               className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-xs font-semibold focus:outline-none cursor-pointer"
             >
-              <option value="L">Low (7% recovery)</option>
-              <option value="M">Medium (15% recovery)</option>
-              <option value="Q">Quartile (25% recovery)</option>
-              <option value="H">High (30% recovery)</option>
+              <option value="L">{tr('Low (7% recovery)')}</option>
+              <option value="M">{tr('Medium (15% recovery)')}</option>
+              <option value="Q">{tr('Quartile (25% recovery)')}</option>
+              <option value="H">{tr('High (30% recovery)')}</option>
             </select>
           </div>
 
           {/* Fg Color */}
           <div className="space-y-1 sm:col-span-1">
             <label htmlFor="qr-fg" className="block text-xs font-semibold text-slate-500 mb-1.5">
-              QR Color
+              {tr('QR Color')}
             </label>
             <div className="flex gap-2">
               <input
@@ -1153,7 +1161,7 @@ export function QRCodeGenerator() {
           {/* Bg Color */}
           <div className="space-y-1 sm:col-span-1">
             <label htmlFor="qr-bg" className="block text-xs font-semibold text-slate-500 mb-1.5">
-              Background Color
+              {tr('Background Color')}
             </label>
             <div className="flex gap-2">
               <input
@@ -1179,7 +1187,7 @@ export function QRCodeGenerator() {
             className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-all cursor-pointer"
           >
             <Download className="h-4 w-4" />
-            <span>Download</span>
+            <span>{tr('Download')}</span>
           </button>
           
           <button
@@ -1187,7 +1195,7 @@ export function QRCodeGenerator() {
             className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 text-xs font-bold text-slate-700 dark:text-slate-200 border border-gray-200 dark:border-gray-800 hover:bg-gray-100 dark:hover:bg-gray-800/40 rounded-lg transition-all cursor-pointer"
           >
             <Copy className="h-4 w-4" />
-            <span>{copySuccess ? 'Copied!' : 'Copy to Clipboard'}</span>
+            <span>{copySuccess ? tr('Copied!') : tr('Copy to Clipboard')}</span>
           </button>
         </div>
       </div>
@@ -1195,17 +1203,19 @@ export function QRCodeGenerator() {
       {/* Preview Column */}
       <div className="md:col-span-5 flex flex-col items-center justify-center bg-[#1a3c5e] text-white dark:bg-slate-900/40 border border-transparent dark:border-gray-800 p-6 rounded-2xl shadow-md min-h-[300px]">
         <span className="text-xs font-bold uppercase tracking-widest text-blue-200 dark:text-blue-400 mb-4 block">
-          QR Code Preview
+          {tr('QR Code Preview')}
         </span>
         <div className="bg-white p-3 rounded-lg shadow-inner flex items-center justify-center">
           <canvas
             ref={canvasRef}
-            className="rounded bg-white max-w-full"
-            style={{ width: '100%', maxWidth: '256px', height: 'auto' }}
+            width={size}
+            height={size}
+            className="block rounded bg-white max-w-full"
+            style={{ width: `${size}px`, height: 'auto', maxWidth: '256px', aspectRatio: '1 / 1' }}
           />
         </div>
         <span className="text-[10px] text-blue-300 dark:text-blue-400 text-center block mt-4 font-semibold">
-          Point your phone camera to scan the code
+          {tr('Point your phone camera to scan the code')}
         </span>
       </div>
     </div>
@@ -1216,6 +1226,7 @@ export function QRCodeGenerator() {
 // 50. UUID / RANDOM ID GENERATOR
 // ==========================================
 export function UUIDGenerator() {
+  const { tr } = useToolUi();
   const [uuid, setUuid] = useState('');
   const [count, setCount] = useState(5);
   const [list, setList] = useState<string[]>([]);
@@ -1255,14 +1266,14 @@ export function UUIDGenerator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Count to Generate</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Count to Generate')}</label>
           <input 
             type="number" min="1" max="50" value={count} onChange={(e) => setCount(Number(e.target.value))}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
           />
         </div>
         <button onClick={handleGenerate} className="btn btn-primary" style={{ height: '38px', fontSize: '0.8125rem' }}>
-          Regenerate IDs
+          {tr('Regenerate IDs')}
         </button>
       </div>
 

@@ -108,7 +108,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           {children}
         </main>
 
-        <Footer />
+        <Footer locale={locale as Locale} />
 
         {/* Adsterra Site-wide Ad Scripts (Bypassed for Lighthouse) */}
         <AdsterraScripts

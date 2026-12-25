@@ -2,11 +2,13 @@
 
 import React, { useState, useEffect } from 'react';
 import { Percent, Calendar, Calculator, Sparkles, Hash } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 // ==========================================
 // 11. PERCENTAGE CALCULATOR
 // ==========================================
 export function PercentageCalculator() {
+  const { tr } = useToolUi();
   // Sub-tool 1: What is X% of Y
   const [x1, setX1] = useState(15);
   const [y1, setY1] = useState(200);
@@ -79,7 +81,7 @@ export function PercentageCalculator() {
 
       {/* Box 3 */}
       <div className="card p-5 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 rounded-xl space-y-3">
-        <h3 className="font-bold text-gray-800 dark:text-gray-150">Percentage Increase / Decrease</h3>
+        <h3 className="font-bold text-gray-800 dark:text-gray-150">{tr('Percentage Change')}</h3>
         <div className="flex flex-wrap items-center gap-3">
           <span>From</span>
           <input 
@@ -105,6 +107,7 @@ export function PercentageCalculator() {
 // 12. AGE CALCULATOR
 // ==========================================
 export function AgeCalculator() {
+  const { tr } = useToolUi();
   const [dob, setDob] = useState('2000-05-15');
   const [targetDate, setTargetDate] = useState('');
   const [result, setResult] = useState<{ years: number; months: number; days: number } | null>(null);
@@ -126,7 +129,7 @@ export function AgeCalculator() {
     if (isNaN(dDate.getTime()) || isNaN(tDate.getTime())) return;
     if (tDate < dDate) {
       setResult(null);
-      setNextBdayMsg('Target date must be after birth date.');
+      setNextBdayMsg(tr('Target date must be after birth date.'));
       return;
     }
 
@@ -166,9 +169,13 @@ export function AgeCalculator() {
     }
 
     if (bdayMonths === 0 && bdayDays === 0) {
-      setNextBdayMsg('🎉 Happy Birthday! Today is your birthday! 🎉');
+      setNextBdayMsg(tr('🎉 Happy Birthday! Today is your birthday! 🎉'));
     } else {
-      setNextBdayMsg(`Your next birthday will be in ${bdayMonths} month(s) and ${bdayDays} day(s).`);
+      setNextBdayMsg(
+        tr('Your next birthday is in') === 'Your next birthday is in'
+          ? `Your next birthday will be in ${bdayMonths} month(s) and ${bdayDays} day(s).`
+          : `${tr('Your next birthday is in')} ${bdayMonths} ${tr('Months')}, ${bdayDays} ${tr('Days')}`
+      );
     }
   };
 
@@ -180,14 +187,14 @@ export function AgeCalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Date of Birth</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Date of Birth')}</label>
           <input 
             type="date" value={dob} onChange={(e) => setDob(e.target.value)}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Age at the Date of</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Calculate Age on')}</label>
           <input 
             type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm focus:outline-none"
@@ -197,26 +204,26 @@ export function AgeCalculator() {
           onClick={handleReset}
           className="btn btn-outline" style={{ height: '40px', fontSize: '0.875rem' }}
         >
-          ↺ Reset
+          ↺ {tr('Reset')}
         </button>
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-4 text-center">
         {result ? (
           <>
-            <span className="text-xs uppercase tracking-widest opacity-80">Calculated Age</span>
+            <span className="text-xs uppercase tracking-widest opacity-80">{tr('Exact Age')}</span>
             <div className="grid grid-cols-3 gap-2">
               <div className="bg-white/5 border border-white/5 rounded-lg p-3">
                 <span className="text-3xl font-extrabold block">{result.years}</span>
-                <span className="text-[10px] uppercase opacity-75">Years</span>
+                <span className="text-[10px] uppercase opacity-75">{tr('Years')}</span>
               </div>
               <div className="bg-white/5 border border-white/5 rounded-lg p-3">
                 <span className="text-3xl font-extrabold block">{result.months}</span>
-                <span className="text-[10px] uppercase opacity-75">Months</span>
+                <span className="text-[10px] uppercase opacity-75">{tr('Months')}</span>
               </div>
               <div className="bg-white/5 border border-white/5 rounded-lg p-3">
                 <span className="text-3xl font-extrabold block">{result.days}</span>
-                <span className="text-[10px] uppercase opacity-75">Days</span>
+                <span className="text-[10px] uppercase opacity-75">{tr('Days')}</span>
               </div>
             </div>
             <div className="h-px bg-white/10 my-1"></div>
@@ -234,6 +241,7 @@ export function AgeCalculator() {
 // 13. DATE DIFFERENCE CALCULATOR
 // ==========================================
 export function DateDifferenceCalculator() {
+  const { tr, fmtNumber } = useToolUi();
   const [start, setStart] = useState('2026-01-01');
   const [end, setEnd] = useState('2026-12-31');
   const [totalDays, setTotalDays] = useState(0);
@@ -265,9 +273,9 @@ export function DateDifferenceCalculator() {
     }
 
     if (eDate < sDate) {
-      setBreakdown('Start date is after End date. Values swapped in calculation.');
+      setBreakdown(tr('Start date is after End date. Values swapped in calculation.'));
     } else {
-      setBreakdown(`${years} years, ${months} months, and ${dDays} days`);
+      setBreakdown(`${years} ${tr('Years')}, ${months} ${tr('Months')}, ${dDays} ${tr('Days')}`);
     }
   };
 
@@ -279,14 +287,14 @@ export function DateDifferenceCalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Start Date</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Start Date')}</label>
           <input 
             type="date" value={start} onChange={(e) => setStart(e.target.value)}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">End Date</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('End Date')}</label>
           <input 
             type="date" value={end} onChange={(e) => setEnd(e.target.value)}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm focus:outline-none"
@@ -296,12 +304,12 @@ export function DateDifferenceCalculator() {
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-4">
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Total Difference</span>
-          <div className="text-3xl font-extrabold text-white mt-1">{totalDays.toLocaleString()} Days</div>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Total Days')}</span>
+          <div className="text-3xl font-extrabold text-white mt-1">{fmtNumber(totalDays)} {tr('Days')}</div>
         </div>
         <div className="h-px bg-white/10 my-1"></div>
         <div>
-          <span className="text-xs font-bold text-white/80 uppercase">Calendar Breakdown</span>
+          <span className="text-xs font-bold text-white/80 uppercase">{tr('Calendar Breakdown')}</span>
           <div className="text-sm font-semibold text-white/90 mt-1">{breakdown}</div>
         </div>
       </div>
@@ -313,6 +321,7 @@ export function DateDifferenceCalculator() {
 // 14. TIME CALCULATOR
 // ==========================================
 export function TimeCalculator() {
+  const { tr } = useToolUi();
   const [h1, setH1] = useState(2);
   const [m1, setM1] = useState(30);
   const [s1, setS1] = useState(0);
@@ -339,7 +348,7 @@ export function TimeCalculator() {
     const m = Math.floor((diffSeconds % 3600) / 60);
     const s = diffSeconds % 60;
 
-    setResult(`${h} Hours, ${m} Minutes, and ${s} Seconds`);
+    setResult(`${h} ${tr('Hours')}, ${m} ${tr('Minutes')}, ${s} ${tr('Seconds')}`);
   };
 
   useEffect(() => {
@@ -351,18 +360,18 @@ export function TimeCalculator() {
       <div className="space-y-4">
         {/* Time 1 */}
         <div className="border border-gray-100 dark:border-gray-800 p-4 rounded-lg">
-          <span className="font-bold text-gray-700 dark:text-gray-300">Time 1</span>
+          <span className="font-bold text-gray-700 dark:text-gray-300">{tr('Time 1')}</span>
           <div className="grid grid-cols-3 gap-2 mt-2">
             <div>
-              <label className="text-[10px] text-gray-400 block uppercase mb-1">Hr</label>
+              <label className="text-[10px] text-gray-400 block uppercase mb-1">{tr('Hr')}</label>
               <input type="number" value={h1} onChange={(e) => setH1(Number(e.target.value))} className="w-full p-1.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-center" />
             </div>
             <div>
-              <label className="text-[10px] text-gray-400 block uppercase mb-1">Min</label>
+              <label className="text-[10px] text-gray-400 block uppercase mb-1">{tr('Min')}</label>
               <input type="number" value={m1} onChange={(e) => setM1(Number(e.target.value))} className="w-full p-1.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-center" />
             </div>
             <div>
-              <label className="text-[10px] text-gray-400 block uppercase mb-1">Sec</label>
+              <label className="text-[10px] text-gray-400 block uppercase mb-1">{tr('Sec')}</label>
               <input type="number" value={s1} onChange={(e) => setS1(Number(e.target.value))} className="w-full p-1.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-center" />
             </div>
           </div>
@@ -374,30 +383,30 @@ export function TimeCalculator() {
             onClick={() => setOperation('add')}
             className={`px-4 py-1.5 text-xs font-bold rounded-lg ${operation === 'add' ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'}`}
           >
-            ➕ Add
+            ➕ {tr('Add')}
           </button>
           <button 
             onClick={() => setOperation('subtract')}
             className={`px-4 py-1.5 text-xs font-bold rounded-lg ${operation === 'subtract' ? 'bg-[#1a3c5e] text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'}`}
           >
-            ➖ Subtract
+            ➖ {tr('Subtract')}
           </button>
         </div>
 
         {/* Time 2 */}
         <div className="border border-gray-100 dark:border-gray-800 p-4 rounded-lg">
-          <span className="font-bold text-gray-700 dark:text-gray-300">Time 2</span>
+          <span className="font-bold text-gray-700 dark:text-gray-300">{tr('Time 2')}</span>
           <div className="grid grid-cols-3 gap-2 mt-2">
             <div>
-              <label className="text-[10px] text-gray-400 block uppercase mb-1">Hr</label>
+              <label className="text-[10px] text-gray-400 block uppercase mb-1">{tr('Hr')}</label>
               <input type="number" value={h2} onChange={(e) => setH2(Number(e.target.value))} className="w-full p-1.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-center" />
             </div>
             <div>
-              <label className="text-[10px] text-gray-400 block uppercase mb-1">Min</label>
+              <label className="text-[10px] text-gray-400 block uppercase mb-1">{tr('Min')}</label>
               <input type="number" value={m2} onChange={(e) => setM2(Number(e.target.value))} className="w-full p-1.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-center" />
             </div>
             <div>
-              <label className="text-[10px] text-gray-400 block uppercase mb-1">Sec</label>
+              <label className="text-[10px] text-gray-400 block uppercase mb-1">{tr('Sec')}</label>
               <input type="number" value={s2} onChange={(e) => setS2(Number(e.target.value))} className="w-full p-1.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-center" />
             </div>
           </div>
@@ -405,7 +414,7 @@ export function TimeCalculator() {
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-2 text-center">
-        <span className="text-xs font-bold text-white/80 uppercase">Duration Result</span>
+        <span className="text-xs font-bold text-white/80 uppercase">{tr('Duration Result')}</span>
         <div className="text-xl font-extrabold text-white mt-2">{result}</div>
       </div>
     </div>
@@ -416,6 +425,7 @@ export function TimeCalculator() {
 // 15. SCIENTIFIC CALCULATOR
 // ==========================================
 export function ScientificCalculator() {
+  const { tr } = useToolUi();
   const [display, setDisplay] = useState('');
   
   const handleBtn = (val: string) => {
@@ -505,6 +515,7 @@ export function ScientificCalculator() {
 // 16. FRACTION CALCULATOR
 // ==========================================
 export function FractionCalculator() {
+  const { tr } = useToolUi();
   const [num1, setNum1] = useState(1);
   const [den1, setDen1] = useState(2);
   const [num2, setNum2] = useState(1);
@@ -594,7 +605,7 @@ export function FractionCalculator() {
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-2 text-center">
-        <span className="text-xs font-bold text-white/80 uppercase">Calculated Fraction</span>
+        <span className="text-xs font-bold text-white/80 uppercase">{tr('Calculated Fraction')}</span>
         <div className="text-2xl font-mono font-bold text-white mt-2">{result}</div>
       </div>
     </div>
@@ -605,6 +616,7 @@ export function FractionCalculator() {
 // 17. AVERAGE / MEAN CALCULATOR
 // ==========================================
 export function AverageMeanCalculator() {
+  const { tr } = useToolUi();
   const [input, setInput] = useState('5, 12, 18, 23, 38');
   const [stats, setStats] = useState<{ mean: number; median: number; mode: string; range: number; count: number } | null>(null);
 
@@ -647,7 +659,7 @@ export function AverageMeanCalculator() {
       }
     });
 
-    const modeStr = max > 1 ? modes.join(', ') : 'None';
+    const modeStr = max > 1 ? modes.join(', ') : tr('None');
     const range = sorted[count - 1] - sorted[0];
 
     setStats({ mean, median, mode: modeStr, range, count });
@@ -661,7 +673,7 @@ export function AverageMeanCalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Input Numbers (comma separated)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Input Numbers (comma separated)')}</label>
           <textarea 
             rows={4} value={input} onChange={(e) => setInput(e.target.value)}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm focus:outline-none"
@@ -673,15 +685,15 @@ export function AverageMeanCalculator() {
       <div className="bg-[#1a3c5e] text-white p-5 rounded-xl">
         {stats ? (
           <div className="grid grid-cols-2 gap-3.5 text-xs text-white/90">
-            <div>Mean (Average):</div>
+            <div>{tr('Mean (Average)')}:</div>
             <div className="text-right font-mono font-bold text-white">{stats.mean.toFixed(4)}</div>
-            <div>Median:</div>
+            <div>{tr('Median')}:</div>
             <div className="text-right font-mono font-bold text-white">{stats.median}</div>
-            <div>Mode:</div>
+            <div>{tr('Mode')}:</div>
             <div className="text-right font-mono font-bold text-white">{stats.mode}</div>
-            <div>Range:</div>
+            <div>{tr('Range')}:</div>
             <div className="text-right font-mono font-bold text-white">{stats.range}</div>
-            <div>Count:</div>
+            <div>{tr('Count')}:</div>
             <div className="text-right font-mono font-bold text-white">{stats.count}</div>
           </div>
         ) : (
@@ -696,6 +708,7 @@ export function AverageMeanCalculator() {
 // 18. SQUARE ROOT CALCULATOR
 // ==========================================
 export function SquareRootCalculator() {
+  const { tr } = useToolUi();
   const [val, setVal] = useState(16);
   const [rootOrder, setRootOrder] = useState(2); // square root
   const [result, setResult] = useState(0);
@@ -717,14 +730,14 @@ export function SquareRootCalculator() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Input Value</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Input Value')}</label>
           <input 
             type="number" value={val} onChange={(e) => setVal(Number(e.target.value))}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2">Root Order (e.g. 2 for Square, 3 for Cube)</label>
+          <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Root Order (e.g. 2 for Square, 3 for Cube)')}</label>
           <input 
             type="number" value={rootOrder} onChange={(e) => setRootOrder(Number(e.target.value))}
             className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm"
@@ -733,9 +746,9 @@ export function SquareRootCalculator() {
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center gap-2 text-center">
-        <span className="text-xs font-bold text-white/80 uppercase">Calculated Root</span>
+        <span className="text-xs font-bold text-white/80 uppercase">{tr('Calculated Root')}</span>
         <div className="text-3xl font-extrabold text-white mt-2">
-          {isNaN(result) ? 'Complex (Imaginary)' : result}
+          {isNaN(result) ? tr('Complex (Imaginary)') : result}
         </div>
       </div>
     </div>
@@ -746,6 +759,7 @@ export function SquareRootCalculator() {
 // 19. RANDOM NUMBER GENERATOR
 // ==========================================
 export function RandomNumberGenerator() {
+  const { tr } = useToolUi();
   const [min, setMin] = useState(1);
   const [max, setMax] = useState(100);
   const [count, setCount] = useState(5);
@@ -785,31 +799,31 @@ export function RandomNumberGenerator() {
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Min Value</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Min Value')}</label>
             <input type="number" value={min} onChange={(e) => setMin(Number(e.target.value))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Max Value</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Max Value')}</label>
             <input type="number" value={max} onChange={(e) => setMax(Number(e.target.value))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
           </div>
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">Count</label>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2">{tr('Count')}</label>
             <input type="number" min="1" max="1000" value={count} onChange={(e) => setCount(Number(e.target.value))} className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded bg-white dark:bg-gray-900 text-sm" />
           </div>
           <div className="flex items-center gap-2 mt-6">
             <input type="checkbox" id="unique-chk" checked={unique} onChange={(e) => setUnique(e.target.checked)} className="rounded border-gray-300 text-[#1a3c5e]" />
-            <label htmlFor="unique-chk" className="font-semibold text-gray-700 dark:text-gray-300 select-none">Unique numbers only</label>
+            <label htmlFor="unique-chk" className="font-semibold text-gray-700 dark:text-gray-300 select-none">{tr('Unique numbers only')}</label>
           </div>
         </div>
         <button onClick={generate} className="btn btn-primary w-full" style={{ height: '38px', fontSize: '0.8125rem' }}>
-          Regenerate List
+          {tr('Regenerate List')}
         </button>
       </div>
 
       <div className="bg-[#1a3c5e] text-white p-6 rounded-xl flex flex-col justify-center">
-        <span className="text-xs font-bold text-white/80 uppercase mb-3 text-center">Randomized Sequence</span>
+        <span className="text-xs font-bold text-white/80 uppercase mb-3 text-center">{tr('Randomized Sequence')}</span>
         <div className="flex flex-wrap gap-2 justify-center max-h-48 overflow-y-auto p-1">
           {list.map((n, idx) => (
             <span key={idx} className="font-mono font-bold text-base px-3 py-1 bg-white/10 border border-white/5 rounded shadow-sm text-white">

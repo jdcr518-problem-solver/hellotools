@@ -3,8 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import { Clipboard, Check, Trash2, File, Key, RefreshCw, Upload, AlertCircle } from 'lucide-react';
 import md5 from 'blueimp-md5';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 export default function HashGenerator() {
+  const { tr } = useToolUi();
   const [inputText, setInputText] = useState('hello');
   const [md5Hash, setMd5Hash] = useState('');
   const [sha1Hash, setSha1Hash] = useState('');
@@ -208,7 +210,7 @@ export default function HashGenerator() {
         {/* Input Text Section */}
         <div className="space-y-4">
           <label htmlFor="hash-text" className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
-            Text String Input
+            {tr('Text String Input')}
           </label>
           <textarea
             id="hash-text"
@@ -217,7 +219,6 @@ export default function HashGenerator() {
               setInputText(e.target.value);
               setFileName(null);
             }}
-            placeholder="Type text to generate hashes..."
             className="w-full h-32 p-3.5 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent resize-none"
           />
         </div>
@@ -225,7 +226,7 @@ export default function HashGenerator() {
         {/* File Drag-and-Drop Section */}
         <div className="space-y-4">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
-            Or Hash a File (Up to 500MB)
+            {tr('Or Hash a File (Up to 500MB)')}
           </span>
           <div
             onDragOver={handleDragOver}

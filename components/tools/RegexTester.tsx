@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Clipboard, Check, Trash2, HelpCircle, AlertCircle, FileText, Settings, Play } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 interface MatchInfo {
   index: number;
@@ -11,6 +12,7 @@ interface MatchInfo {
 }
 
 export default function RegexTester() {
+  const { tr } = useToolUi();
   const [pattern, setPattern] = useState('(\\d+)');
   const [flags, setFlags] = useState({ g: true, i: false, m: false, s: false });
   const [testString, setTestString] = useState('Hello World 1234, order 5678');
@@ -203,11 +205,11 @@ export default function RegexTester() {
         
         {/* Left Inputs Panel */}
         <div className="lg:col-span-7 bg-gray-50 dark:bg-gray-800/40 p-5 rounded-2xl border border-gray-200/50 dark:border-gray-800/80 space-y-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Regular Expression Parameters</h3>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">{tr('Regular Expression Parameters')}</h3>
 
           {/* Pattern Input */}
           <div className="space-y-1">
-            <label htmlFor="regex-pattern" className="text-xs font-semibold text-slate-500">Pattern</label>
+            <label htmlFor="regex-pattern" className="text-xs font-semibold text-slate-500">{tr('Pattern')}</label>
             <div className="relative flex items-center">
               <span className="absolute left-3 text-slate-400 font-mono font-bold text-sm">/</span>
               <input
@@ -226,7 +228,7 @@ export default function RegexTester() {
 
           {/* Flags checkboxes */}
           <div className="space-y-2">
-            <span className="text-xs font-semibold text-slate-500 block">Expression Flags</span>
+            <span className="text-xs font-semibold text-slate-500 block">{tr('Expression Flags')}</span>
             <div className="flex flex-wrap gap-4 text-xs font-bold">
               
               <label className="flex items-center gap-1.5 cursor-pointer">

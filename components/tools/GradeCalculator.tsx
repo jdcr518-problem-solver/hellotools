@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import { Plus, Trash2, Settings, ChevronDown, ChevronUp, Info, AlertTriangle } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 export default function GradeCalculator() {
+  const { tr } = useToolUi();
   const [activeTab, setActiveTab] = useState<'weighted' | 'points' | 'final'>('weighted');
   const [scaleType, setScaleType] = useState<'standard' | 'plusminus'>('standard');
   const [showScaleEditor, setShowScaleEditor] = useState(false);
@@ -379,7 +381,7 @@ export default function GradeCalculator() {
               : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-350'
           }`}
         >
-          Weighted Grade
+          {tr('Weighted Grade')}
         </button>
         <button
           onClick={() => setActiveTab('points')}
@@ -389,7 +391,7 @@ export default function GradeCalculator() {
               : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-350'
           }`}
         >
-          Points-Based
+          {tr('Points-Based')}
         </button>
         <button
           onClick={() => setActiveTab('final')}
@@ -399,7 +401,7 @@ export default function GradeCalculator() {
               : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-350'
           }`}
         >
-          Final Exam Goal
+          {tr('Final Exam Goal')}
         </button>
       </div>
 
@@ -408,7 +410,7 @@ export default function GradeCalculator() {
         <div className="bg-gray-50 dark:bg-gray-800/40 p-4 rounded-xl border border-gray-200/50 dark:border-gray-800 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Grading Scale</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">{tr('Grading Scale')}</span>
               <div className="flex gap-2">
                 <button
                   type="button"

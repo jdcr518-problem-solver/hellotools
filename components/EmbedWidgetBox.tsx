@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Copy, Check, Code } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 interface EmbedWidgetBoxProps {
   slug: string;
@@ -10,8 +11,17 @@ interface EmbedWidgetBoxProps {
 
 export default function EmbedWidgetBox({ slug, name }: EmbedWidgetBoxProps) {
   const [copied, setCopied] = useState(false);
-  const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://hellotools.net';
-  const embedCode = `<iframe src="${baseUrl}/tools/${slug}?embed=true" width="100%" height="650" style="border:none; overflow:hidden;" allowtransparency="true"></iframe>`;
+  const [baseUrl, setBaseUrl] = useState('https://hellotools.net');
+  const { locale, tr } = useToolUi();
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.origin) {
+      setBaseUrl(window.location.origin);
+    }
+  }, []);
+
+  const localePrefix = locale === 'en' ? '' : `/${locale}`;
+  const embedCode = `<iframe src="${baseUrl}${localePrefix}/tools/${slug}?embed=true" width="100%" height="650" style="border:none; overflow:hidden;" allowtransparency="true"></iframe>`;
 
   const handleCopy = async () => {
     try {
@@ -30,12 +40,14 @@ export default function EmbedWidgetBox({ slug, name }: EmbedWidgetBoxProps) {
           <Code className="h-4.5 w-4.5" />
         </div>
         <h2 className="text-sm font-bold text-gray-900 dark:text-white tracking-wide">
-          Embed this Tool on Your Website
+          {tr('Embed this Tool on Your Website')}
         </h2>
       </div>
       
       <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-        Copy this code snippet to add the {name} to your blog or website for free. It adjusts dynamically to mobile and desktop screens.
+        {locale === 'en'
+          ? `Copy this code snippet to add the ${name} to your blog or website for free. It adjusts dynamically to mobile and desktop screens.`
+          : `${tr('Copy Code')} — ${name}`}
       </p>
 
       <div className="flex items-center gap-3 bg-gray-50 dark:bg-[#070b14] p-3 rounded-xl border border-gray-150 dark:border-blue-950/50 focus-within:ring-2 focus-within:ring-blue-500/10 focus-within:border-blue-500/30 transition-all duration-300">
@@ -61,12 +73,12 @@ export default function EmbedWidgetBox({ slug, name }: EmbedWidgetBoxProps) {
           {copied ? (
             <>
               <Check className="h-3.5 w-3.5 animate-scale-in" />
-              <span>Copied!</span>
+              <span>{tr('Copied!')}</span>
             </>
           ) : (
             <>
               <Copy className="h-3.5 w-3.5" />
-              <span>Copy Code</span>
+              <span>{tr('Copy Code')}</span>
             </>
           )}
         </button>

@@ -2,8 +2,10 @@
 
 import React, { useState } from 'react';
 import { Clipboard, Check, Trash2, FileCode, AlertCircle, Sparkles } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 export default function JSONFormatter() {
+  const { tr, isEn } = useToolUi();
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [indent, setIndent] = useState('2');
@@ -42,11 +44,11 @@ export default function JSONFormatter() {
     // Size checks
     const sizeInBytes = new Blob([rawInput]).size;
     if (sizeInBytes > 5 * 1024 * 1024) {
-      setValidationError('File too large. Maximum supported size is 5MB.');
+      setValidationError(tr('File too large. Maximum supported size is 5MB.'));
       setOutput('');
       return;
     } else if (sizeInBytes > 1 * 1024 * 1024) {
-      setWarningMsg('Large JSON detected — formatting may be slow.');
+      setWarningMsg(tr('Large JSON detected — formatting may be slow.'));
     }
 
     try {
@@ -58,7 +60,7 @@ export default function JSONFormatter() {
         setOutput(JSON.stringify(parsed, null, space));
       }
     } catch (err: any) {
-      setValidationError(err.message || 'Invalid JSON format');
+      setValidationError(isEn ? (err.message || 'Invalid JSON format') : tr('Invalid JSON format. Please check your syntax.'));
       setOutput('');
     }
   };
@@ -71,14 +73,14 @@ export default function JSONFormatter() {
         <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 border border-gray-150 dark:border-gray-800/80 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <label htmlFor="json-input" className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              Input Raw JSON
+              {tr('Input Raw JSON')}
             </label>
             <button
               onClick={handleClear}
               className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg border border-gray-200 text-slate-600 hover:bg-gray-50 dark:border-gray-800 dark:text-slate-355 dark:hover:bg-gray-800/40 transition-all cursor-pointer"
             >
               <Trash2 className="h-3.5 w-3.5" />
-              <span>Clear</span>
+              <span>{tr('Clear')}</span>
             </button>
           </div>
 
@@ -95,7 +97,7 @@ export default function JSONFormatter() {
         <div className="bg-[#1a3c5e] text-white dark:bg-blue-950/20 border border-transparent dark:border-blue-900/30 rounded-2xl p-6 shadow-md space-y-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <label htmlFor="json-output" className="text-xs font-bold uppercase tracking-wider text-blue-200 dark:text-blue-400">
-              Formatted Output
+              {tr('Formatted Output')}
             </label>
             {output && (
               <button
@@ -103,7 +105,7 @@ export default function JSONFormatter() {
                 className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-white hover:bg-gray-100 text-[#1a3c5e] shadow-sm transition-all cursor-pointer"
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Clipboard className="h-3.5 w-3.5" />}
-                <span>{copied ? 'Copied' : 'Copy'}</span>
+                <span>{copied ? tr('Copied!') : tr('Copy')}</span>
               </button>
             )}
           </div>
@@ -123,7 +125,7 @@ export default function JSONFormatter() {
       <div className="bg-gray-50 dark:bg-gray-800/30 border border-gray-200/50 dark:border-gray-800 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <label htmlFor="indent-style" className="text-xs font-bold text-slate-500">
-            Tab Size:
+            {tr('Tab Size')}:
           </label>
           <select
             id="indent-style"
@@ -131,9 +133,9 @@ export default function JSONFormatter() {
             onChange={(e) => setIndent(e.target.value)}
             className="p-2 rounded-lg border border-gray-250 dark:border-gray-800 bg-white dark:bg-gray-900 text-slate-700 dark:text-slate-200 text-xs font-semibold focus:outline-none cursor-pointer"
           >
-            <option value="2">2 Spaces</option>
-            <option value="4">4 Spaces</option>
-            <option value="tab">Tabs</option>
+            <option value="2">{tr('2 Spaces')}</option>
+            <option value="4">{tr('4 Spaces')}</option>
+            <option value="tab">{tr('Tabs')}</option>
           </select>
         </div>
 
@@ -143,7 +145,7 @@ export default function JSONFormatter() {
             className="flex items-center gap-1.5 py-2.5 px-6 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-all cursor-pointer"
           >
             <FileCode className="h-4 w-4" />
-            <span>Beautify</span>
+            <span>{tr('Beautify')}</span>
           </button>
           
           <button
@@ -151,7 +153,7 @@ export default function JSONFormatter() {
             className="flex items-center gap-1.5 py-2.5 px-6 text-xs font-bold text-slate-700 border border-gray-250 bg-white hover:bg-gray-50 dark:text-slate-200 dark:border-gray-800 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all cursor-pointer"
           >
             <Sparkles className="h-4 w-4" />
-            <span>Minify</span>
+            <span>{tr('Minify')}</span>
           </button>
         </div>
       </div>
@@ -175,7 +177,7 @@ export default function JSONFormatter() {
         {!validationError && output && (
           <div className="p-4 rounded-xl bg-green-50 dark:bg-green-950/10 border border-green-200/30 dark:border-green-900/20 text-green-700 dark:text-green-400 text-sm flex items-center gap-2 font-semibold">
             <Check className="h-4 w-4 shrink-0" />
-            <span>JSON is valid and formatted successfully.</span>
+            <span>{tr('JSON is valid and formatted successfully.')}</span>
           </div>
         )}
       </div>

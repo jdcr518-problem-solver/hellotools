@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import { Activity, Flame, Dumbbell, PieChart, Calculator, RefreshCw } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 export default function MacronutrientSplitter() {
+  const { tr, fmtNumber } = useToolUi();
   const [totalCalories, setTotalCalories] = useState<string>('2200');
   const [presetDiet, setPresetDiet] = useState<'fitness' | 'keto' | 'zone' | 'lowcarb' | 'endurance' | 'custom'>('fitness');
 
@@ -89,25 +91,25 @@ export default function MacronutrientSplitter() {
           <div className="flex justify-between items-center pb-2 border-b border-gray-100 dark:border-gray-800">
             <h3 className="font-bold text-base flex items-center gap-2 text-slate-900 dark:text-white">
               <Calculator className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-              Daily Calorie & Macro Target Inputs
+              {tr('Daily Calorie & Macro Target Inputs')}
             </h3>
             <button
               onClick={handleReset}
               className="px-3 py-1 text-xs font-semibold rounded-lg border border-gray-200 dark:border-gray-800 text-slate-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             >
-              ↺ Reset
+              ↺ {tr('Reset')}
             </button>
           </div>
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
-              Daily Target Calories (kcal)
+              {tr('Daily Target Calories (kcal)')}
             </label>
             <input
               type="number"
               value={totalCalories}
               onChange={(e) => setTotalCalories(e.target.value)}
-              placeholder="e.g. 2200"
+              placeholder="2200"
               className="w-full p-2.5 border border-gray-200 dark:border-gray-800 rounded-xl bg-gray-50/50 dark:bg-gray-950/50 text-sm font-semibold focus:outline-none focus:border-blue-500"
             />
           </div>
@@ -115,22 +117,22 @@ export default function MacronutrientSplitter() {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
-                Primary Fitness Goal
+                {tr('Primary Fitness Goal')}
               </label>
               <select
                 value={goal}
                 onChange={(e) => setGoal(e.target.value as any)}
                 className="w-full p-2 border border-gray-200 dark:border-gray-800 rounded-xl bg-gray-50/50 dark:bg-gray-950/50 text-sm font-semibold focus:outline-none focus:border-blue-500"
               >
-                <option value="maintenance">Maintenance</option>
-                <option value="cutting">Fat Loss (-15% Deficit)</option>
-                <option value="bulking">Muscle Gain (+15% Surplus)</option>
+                <option value="maintenance">{tr('Maintenance')}</option>
+                <option value="cutting">{tr('Fat Loss (-15% Deficit)')}</option>
+                <option value="bulking">{tr('Muscle Gain (+15% Surplus)')}</option>
               </select>
             </div>
 
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
-                Meals per Day
+                {tr('Meals per Day')}
               </label>
               <select
                 value={mealsPerDay}
@@ -147,16 +149,16 @@ export default function MacronutrientSplitter() {
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
-              Select Macro Ratio Preset
+              {tr('Select Macro Ratio Preset')}
             </label>
             <div className="grid grid-cols-3 gap-2 text-xs font-bold">
               {[
-                { id: 'fitness', label: 'High Protein' },
+                { id: 'fitness', label: tr('High Protein') },
                 { id: 'zone', label: 'Zone 40/30/30' },
-                { id: 'keto', label: 'Keto Diet' },
-                { id: 'lowcarb', label: 'Low Carb' },
-                { id: 'endurance', label: 'Endurance' },
-                { id: 'custom', label: 'Custom %' },
+                { id: 'keto', label: 'Keto' },
+                { id: 'lowcarb', label: tr('Low Carb') },
+                { id: 'endurance', label: tr('Endurance') },
+                { id: 'custom', label: tr('Custom %') },
               ].map((p) => (
                 <button
                   key={p.id}
@@ -223,10 +225,10 @@ export default function MacronutrientSplitter() {
           <div className="bg-gradient-to-br from-[#1a3c5e] to-[#0f2844] text-white p-6 rounded-2xl shadow-md space-y-4">
             <div>
               <span className="text-xs font-bold text-white/80 uppercase tracking-wider">
-                Total Daily Target Intake
+                {tr('Total Daily Target Intake')}
               </span>
               <div className="text-4xl font-extrabold text-emerald-400 mt-1">
-                {effectiveCalories.toLocaleString()} <span className="text-2xl text-white font-semibold">kcal / day</span>
+                {fmtNumber(effectiveCalories)} <span className="text-2xl text-white font-semibold">kcal</span>
               </div>
             </div>
 
@@ -238,9 +240,9 @@ export default function MacronutrientSplitter() {
                 <div style={{ width: `${fatPct}%` }} className="bg-amber-500 h-full" />
               </div>
               <div className="flex justify-between text-[11px] text-white/70 font-semibold">
-                <span>Pro: {proteinPct}%</span>
-                <span>Carbs: {carbPct}%</span>
-                <span>Fat: {fatPct}%</span>
+                <span>{tr('Protein')}: {proteinPct}%</span>
+                <span>{tr('Carbs')}: {carbPct}%</span>
+                <span>{tr('Fat')}: {fatPct}%</span>
               </div>
             </div>
           </div>
@@ -249,7 +251,7 @@ export default function MacronutrientSplitter() {
           <div className="grid grid-cols-3 gap-3">
             <div className="bg-blue-500/10 border border-blue-500/30 p-3 rounded-2xl text-center space-y-1">
               <span className="font-bold text-blue-600 dark:text-blue-400 block text-xs uppercase">
-                🥩 Protein
+                🥩 {tr('Protein')}
               </span>
               <div className="font-mono font-extrabold text-2xl text-blue-600 dark:text-blue-300">
                 {proteinGrams} g
@@ -261,7 +263,7 @@ export default function MacronutrientSplitter() {
 
             <div className="bg-emerald-500/10 border border-emerald-500/30 p-3 rounded-2xl text-center space-y-1">
               <span className="font-bold text-emerald-600 dark:text-emerald-400 block text-xs uppercase">
-                🌾 Carbs
+                🌾 {tr('Carbs')}
               </span>
               <div className="font-mono font-extrabold text-2xl text-emerald-600 dark:text-emerald-300">
                 {carbGrams} g
@@ -273,7 +275,7 @@ export default function MacronutrientSplitter() {
 
             <div className="bg-amber-500/10 border border-amber-500/30 p-3 rounded-2xl text-center space-y-1">
               <span className="font-bold text-amber-600 dark:text-amber-400 block text-xs uppercase">
-                🥑 Healthy Fat
+                🥑 {tr('Fat')}
               </span>
               <div className="font-mono font-extrabold text-2xl text-amber-600 dark:text-amber-300">
                 {fatGrams} g
@@ -287,23 +289,23 @@ export default function MacronutrientSplitter() {
           {/* Per-Meal Breakdown Card */}
           <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-4 rounded-2xl text-xs space-y-2">
             <h4 className="font-bold text-xs uppercase tracking-wider text-slate-800 dark:text-slate-200">
-              Target Per Meal ({mealsPerDay} meals / day)
+              {tr('Target Per Meal')} ({mealsPerDay})
             </h4>
             <div className="grid grid-cols-4 gap-2 text-center font-mono">
               <div className="p-2 bg-gray-50 dark:bg-gray-950 rounded-xl">
-                <span className="text-slate-400 block text-[10px]">Calories</span>
+                <span className="text-slate-400 block text-[10px]">{tr('Calories')}</span>
                 <span className="font-bold text-slate-800 dark:text-slate-200">{Math.round(effectiveCalories / mealsPerDay)} kcal</span>
               </div>
               <div className="p-2 bg-blue-50/50 dark:bg-blue-950/20 rounded-xl">
-                <span className="text-blue-500 block text-[10px]">Protein</span>
+                <span className="text-blue-500 block text-[10px]">{tr('Protein')}</span>
                 <span className="font-bold text-blue-600 dark:text-blue-400">{Math.round(proteinGrams / mealsPerDay)}g</span>
               </div>
               <div className="p-2 bg-emerald-50/50 dark:bg-emerald-950/20 rounded-xl">
-                <span className="text-emerald-500 block text-[10px]">Carbs</span>
+                <span className="text-emerald-500 block text-[10px]">{tr('Carbs')}</span>
                 <span className="font-bold text-emerald-600 dark:text-emerald-400">{Math.round(carbGrams / mealsPerDay)}g</span>
               </div>
               <div className="p-2 bg-amber-50/50 dark:bg-amber-950/20 rounded-xl">
-                <span className="text-amber-500 block text-[10px]">Fat</span>
+                <span className="text-amber-500 block text-[10px]">{tr('Fat')}</span>
                 <span className="font-bold text-amber-600 dark:text-amber-400">{Math.round(fatGrams / mealsPerDay)}g</span>
               </div>
             </div>

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Sparkles, Trash2, History, RotateCcw, HelpCircle, Info } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 type DiceType = 'd4' | 'd6' | 'd8' | 'd10' | 'd12' | 'd20' | 'd100' | 'custom';
 
@@ -14,6 +15,7 @@ interface RollSession {
 }
 
 export default function DiceRoller() {
+  const { tr, fmtTime } = useToolUi();
   const [diceType, setDiceType] = useState<DiceType>('d6');
   const [customSides, setCustomSides] = useState('20');
   const [numDice, setNumDice] = useState(2);
@@ -124,7 +126,7 @@ export default function DiceRoller() {
           rolls: finalRolls,
           modifier,
           total,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+          timestamp: fmtTime(new Date(), { hour: '2-digit', minute: '2-digit', second: '2-digit' })
         };
 
         setHistory((prev) => [session, ...prev].slice(0, 10));
@@ -295,7 +297,7 @@ export default function DiceRoller() {
           {/* Quantity Slider */}
           <div className="space-y-1.5">
             <div className="flex justify-between text-xs font-semibold text-slate-500">
-              <label htmlFor="num-dice-range">Number of Dice</label>
+              <label htmlFor="num-dice-range">{tr('Number of Dice')}</label>
               <span className="font-mono text-blue-600 dark:text-blue-400 font-bold">{numDice}</span>
             </div>
             <input
@@ -311,7 +313,7 @@ export default function DiceRoller() {
 
           {/* Modifier Input */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-slate-500">Modifier (adds/subtracts to total)</label>
+            <label className="text-xs font-semibold text-slate-500">{tr('Modifier')}</label>
             <div className="flex items-center border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden bg-white dark:bg-gray-900">
               <button
                 type="button"
@@ -343,7 +345,7 @@ export default function DiceRoller() {
             className="w-full flex items-center justify-center gap-2 py-3 px-6 text-sm font-extrabold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-40 disabled:cursor-wait rounded-xl shadow-md hover:shadow-lg transition-all"
           >
             <Sparkles className="h-4 w-4 animate-pulse" />
-            <span>{isRolling ? 'Rolling...' : 'Roll Dice'}</span>
+            <span>{isRolling ? '...' : tr('Roll Dice')}</span>
           </button>
         </div>
 

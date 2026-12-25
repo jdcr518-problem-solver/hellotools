@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { DollarSign, Percent, Calendar, HelpCircle, AlertCircle, Sparkles, Check, TrendingUp, BarChart, ChevronUp, ChevronDown } from 'lucide-react';
+import { useToolUi } from '@/lib/tool-ui-i18n';
 
 interface MonthlyBreakdown {
   month: number;
@@ -12,6 +13,7 @@ interface MonthlyBreakdown {
 }
 
 export default function SavingsGoalCalculator() {
+  const { tr, currency, fmtCurrency } = useToolUi();
   const [calcMode, setCalcMode] = useState<'timeline' | 'deposit'>('timeline');
 
   // Inputs
@@ -187,7 +189,7 @@ export default function SavingsGoalCalculator() {
               : 'text-slate-500'
           }`}
         >
-          Calculate Time to Goal
+          {tr('Calculate Time to Goal')}
         </button>
         <button
           onClick={() => setCalcMode('deposit')}
@@ -197,7 +199,7 @@ export default function SavingsGoalCalculator() {
               : 'text-slate-500'
           }`}
         >
-          Calculate Monthly Deposit
+          {tr('Calculate Monthly Deposit')}
         </button>
       </div>
 
@@ -205,11 +207,11 @@ export default function SavingsGoalCalculator() {
         
         {/* Inputs Column */}
         <div className="lg:col-span-5 bg-white dark:bg-gray-900 rounded-2xl p-6 border border-gray-150 dark:border-gray-800/80 shadow-sm space-y-5">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Goal Parameters</h3>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">{tr('Goal Parameters')}</h3>
 
           {/* Target Goal */}
           <div className="space-y-1">
-            <label htmlFor="target-goal" className="text-xs font-semibold text-slate-500">Savings Target ($)</label>
+            <label htmlFor="target-goal" className="text-xs font-semibold text-slate-500">{tr('Savings Target')} ({currency})</label>
             <div className="relative">
               <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
@@ -224,7 +226,7 @@ export default function SavingsGoalCalculator() {
 
           {/* Current Savings */}
           <div className="space-y-1">
-            <label htmlFor="current-savings" className="text-xs font-semibold text-slate-500">Current Savings ($)</label>
+            <label htmlFor="current-savings" className="text-xs font-semibold text-slate-500">{tr('Current Savings')} ({currency})</label>
             <div className="relative">
               <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
@@ -240,7 +242,7 @@ export default function SavingsGoalCalculator() {
           {/* Monthly Deposit (Time Mode) */}
           {calcMode === 'timeline' && (
             <div className="space-y-1">
-              <label htmlFor="monthly-deposit" className="text-xs font-semibold text-slate-500">Monthly Contribution ($)</label>
+              <label htmlFor="monthly-deposit" className="text-xs font-semibold text-slate-500">{tr('Monthly Contribution')} ({currency})</label>
               <div className="relative">
                 <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
@@ -257,7 +259,7 @@ export default function SavingsGoalCalculator() {
           {/* Target Months (Deposit Mode) */}
           {calcMode === 'deposit' && (
             <div className="space-y-1">
-              <label htmlFor="target-months" className="text-xs font-semibold text-slate-500">Timeframe (Months)</label>
+              <label htmlFor="target-months" className="text-xs font-semibold text-slate-500">{tr('Timeframe (Months)')}</label>
               <div className="relative">
                 <Calendar className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
@@ -273,7 +275,7 @@ export default function SavingsGoalCalculator() {
 
           {/* Interest Rate */}
           <div className="space-y-1">
-            <label htmlFor="interest-rate" className="text-xs font-semibold text-slate-500">Annual Interest Rate (APY %)</label>
+            <label htmlFor="interest-rate" className="text-xs font-semibold text-slate-500">{tr('Annual Interest Rate (APY %)')}</label>
             <div className="relative">
               <Percent className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
@@ -289,18 +291,18 @@ export default function SavingsGoalCalculator() {
 
           {/* Compounding Frequency */}
           <div className="space-y-1">
-            <label htmlFor="compound-frequency" className="text-xs font-semibold text-slate-500">Compound Frequency</label>
+            <label htmlFor="compound-frequency" className="text-xs font-semibold text-slate-500">{tr('Compounding Frequency')}</label>
             <select
               id="compound-frequency"
               value={compoundFreq}
               onChange={(e) => setCompoundFreq(e.target.value)}
               className="w-full p-2 border border-gray-250 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900 text-sm font-semibold focus:outline-none cursor-pointer"
             >
-              <option value="365">Daily</option>
-              <option value="12">Monthly</option>
-              <option value="4">Quarterly</option>
-              <option value="2">Semi-annually</option>
-              <option value="1">Annually</option>
+              <option value="365">{tr('Daily')}</option>
+              <option value="12">{tr('Monthly')}</option>
+              <option value="4">{tr('Quarterly')}</option>
+              <option value="2">{tr('Semi-Annually')}</option>
+              <option value="1">{tr('Annually')}</option>
             </select>
           </div>
 
@@ -317,27 +319,27 @@ export default function SavingsGoalCalculator() {
         <div className="lg:col-span-7 bg-[#1a3c5e] text-white dark:bg-blue-950/20 border border-transparent dark:border-blue-900/30 rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-6">
           
           <div className="space-y-5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-blue-200 dark:text-blue-400">Savings Timeline</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-blue-200 dark:text-blue-400">{tr('Savings Timeline')}</h3>
             
             <div className="grid grid-cols-2 gap-4">
               {calcMode === 'timeline' ? (
                 <div className="bg-blue-900/20 dark:bg-blue-950/40 p-4 rounded-xl border border-blue-800/25 dark:border-blue-900/10">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">Time to Goal</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">{tr('Time to Goal')}</span>
                   <span className="text-2xl font-black font-mono text-white">
-                    {monthsNeeded >= 600 ? '50+ Years' : `${monthsNeeded} Months`}
+                    {monthsNeeded >= 600 ? `50+ ${tr('Years')}` : `${monthsNeeded} ${tr('Months')}`}
                   </span>
                 </div>
               ) : (
                 <div className="bg-blue-900/20 dark:bg-blue-950/40 p-4 rounded-xl border border-blue-800/25 dark:border-blue-900/10">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">Required Monthly Deposit</span>
-                  <span className="text-2xl font-black font-mono text-white">${requiredDeposit.toFixed(2)}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">{tr('Required Monthly Deposit')}</span>
+                  <span className="text-2xl font-black font-mono text-white">{fmtCurrency(requiredDeposit)}</span>
                 </div>
               )}
 
               <div className="bg-blue-900/20 dark:bg-blue-950/40 p-4 rounded-xl border border-blue-800/25 dark:border-blue-900/10">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">Total Interest Earned</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 dark:text-blue-400 block">{tr('Total Interest Earned')}</span>
                 <span className="text-2xl font-black font-mono text-white">
-                  ${interestEarned.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  {fmtCurrency(interestEarned)}
                 </span>
               </div>
             </div>
@@ -345,8 +347,8 @@ export default function SavingsGoalCalculator() {
             {/* Visual ratio progress timeline */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-[10px] font-bold text-blue-200">
-                <span>Start: ${(parseFloat(currentSavings) || 0).toLocaleString()}</span>
-                <span>Target: ${(parseFloat(targetGoal) || 0).toLocaleString()}</span>
+                <span>{tr('Start')}: {fmtCurrency(parseFloat(currentSavings) || 0, 0)}</span>
+                <span>{tr('Target')}: {fmtCurrency(parseFloat(targetGoal) || 0, 0)}</span>
               </div>
               <div className="w-full bg-blue-950/50 rounded-full h-3 overflow-hidden flex border border-blue-800/20">
                 <div
@@ -364,16 +366,16 @@ export default function SavingsGoalCalculator() {
           <div className="bg-blue-900/40 dark:bg-blue-950/60 p-4 rounded-xl border border-blue-600/30 dark:border-blue-900/20 space-y-2">
             <h4 className="text-xs font-bold text-blue-200 flex items-center gap-1.5">
               <TrendingUp className="h-4 w-4 text-green-400" />
-              <span>Investment Breakdown</span>
+              <span>{tr('Investment Breakdown')}</span>
             </h4>
             <div className="grid grid-cols-2 gap-4 text-xs font-semibold text-slate-100">
               <div>
-                <span className="text-[9px] font-bold text-blue-350 block">Your Deposits</span>
-                <span>${(parseFloat(currentSavings) + (calcMode === 'timeline' ? (parseFloat(monthlyDeposit) || 0) : requiredDeposit) * monthsNeeded).toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
+                <span className="text-[9px] font-bold text-blue-350 block">{tr('Your Deposits')}</span>
+                <span>{fmtCurrency(parseFloat(currentSavings) + (calcMode === 'timeline' ? (parseFloat(monthlyDeposit) || 0) : requiredDeposit) * monthsNeeded)}</span>
               </div>
               <div>
-                <span className="text-[9px] font-bold text-blue-350 block">Growth Compound Interest</span>
-                <span>${interestEarned.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
+                <span className="text-[9px] font-bold text-blue-350 block">{tr('Growth Compound Interest')}</span>
+                <span>{fmtCurrency(interestEarned)}</span>
               </div>
             </div>
           </div>
@@ -389,7 +391,7 @@ export default function SavingsGoalCalculator() {
             onClick={() => setShowBreakdown(!showBreakdown)}
             className="w-full p-4 flex justify-between items-center font-bold text-xs uppercase tracking-wider text-slate-500 hover:bg-gray-50 dark:hover:bg-gray-800/20 transition-all select-none cursor-pointer"
           >
-            <span>Milestone Growth Table</span>
+            <span>{tr('Milestone Growth Table')}</span>
             {showBreakdown ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </button>
 
@@ -399,21 +401,21 @@ export default function SavingsGoalCalculator() {
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
                     <tr className="bg-gray-50/50 dark:bg-gray-850/40 border-b border-gray-150 dark:border-gray-800 text-slate-550 font-bold sticky top-0 backdrop-blur-sm z-10">
-                      <th className="p-3">Month</th>
-                      <th className="p-3">Deposit</th>
-                      <th className="p-3">Interest Earned</th>
-                      <th className="p-3">Total Interest</th>
-                      <th className="p-3">End Balance</th>
+                      <th className="p-3">{tr('Month')}</th>
+                      <th className="p-3">{tr('Deposit')}</th>
+                      <th className="p-3">{tr('Interest Earned')}</th>
+                      <th className="p-3">{tr('Total Interest')}</th>
+                      <th className="p-3">{tr('End Balance')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100 dark:divide-gray-800 font-mono font-medium text-slate-650 dark:text-slate-350">
                     {breakdown.map((row) => (
                       <tr key={`savings-row-${row.month}`} className="hover:bg-slate-50/20 dark:hover:bg-gray-850/5">
                         <td className="p-3 font-semibold">{row.month}</td>
-                        <td className="p-3">${row.deposit.toFixed(2)}</td>
-                        <td className="p-3 text-green-600 dark:text-green-450">${row.interestEarned.toFixed(2)}</td>
-                        <td className="p-3 text-slate-450">${row.totalInterest.toFixed(2)}</td>
-                        <td className="p-3 font-bold text-slate-800 dark:text-slate-200">${row.balance.toFixed(2)}</td>
+                        <td className="p-3">{fmtCurrency(row.deposit)}</td>
+                        <td className="p-3 text-green-600 dark:text-green-450">{fmtCurrency(row.interestEarned)}</td>
+                        <td className="p-3 text-slate-450">{fmtCurrency(row.totalInterest)}</td>
+                        <td className="p-3 font-bold text-slate-800 dark:text-slate-200">{fmtCurrency(row.balance)}</td>
                       </tr>
                     ))}
                   </tbody>
