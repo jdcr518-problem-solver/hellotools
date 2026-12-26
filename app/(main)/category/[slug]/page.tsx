@@ -138,7 +138,7 @@ export default async function CategoryPage(props: CategoryPageProps) {
 
   // For now only finance articles exist; expand when health/dev guides are published
   const relevantBlogs = detail.blogCategory
-    ? data.blogs.slice(0, 5) // all current blogs are finance
+    ? data.blogs // all current blogs are finance
     : [];
 
   const { Icon, title, intro } = detail;
