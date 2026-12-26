@@ -169,6 +169,17 @@ export default function EmiScenariosHubView({ locale = DEFAULT_LOCALE }: EmiScen
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
+      {locale === DEFAULT_LOCALE && (
+        <div className="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800 text-xs text-slate-500 dark:text-slate-400">
+          <span>Related reading: </span>
+          <Link
+            href="/blog/choose-best-personal-loan"
+            className="text-[#f97316] hover:underline font-semibold"
+          >
+            How to Choose the Best Personal Loan for Your Needs
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

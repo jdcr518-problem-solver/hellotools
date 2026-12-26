@@ -180,6 +180,17 @@ export default function SavingsGoalScenariosHubView({ locale = DEFAULT_LOCALE }:
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       </div>
+      {locale === DEFAULT_LOCALE && (
+        <div className="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800 text-xs text-slate-500 dark:text-slate-400">
+          <span>Related reading: </span>
+          <Link
+            href="/blog/how-much-will-401k-be-worth-at-65"
+            className="text-[#f97316] hover:underline font-semibold"
+          >
+            How Much Will My 401(k) Be Worth at Age 65? (Formula & Match Guide)
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

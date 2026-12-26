@@ -33,6 +33,8 @@ const CATEGORY_DETAIL: Record<
     metaTitle: string;
     metaDesc: string;
     intro: string;
+    /** Optional guidance block explaining how to choose the right calculator */
+    usageGuide?: string;
     /** Which blog category keywords map to this hub (for fetching articles) */
     blogCategory: string | null;
   }
@@ -45,6 +47,8 @@ const CATEGORY_DETAIL: Record<
       'Explore free, private financial calculators for loan EMI, mortgage payments, compound interest, salary deductions, and retirement planning. No signup needed.',
     intro:
       'Plan loans, forecast investment growth, and calculate tax obligations with full mathematical transparency. Every calculation runs directly inside your web browser — your financial inputs are never stored or transmitted.',
+    usageGuide:
+      'For borrowing decisions, start with the EMI Calculator for general fixed monthly payments, the Mortgage Calculator for home purchases with taxes and down payments, the Auto Loan Calculator for vehicle trade-ins, or the APR Calculator when comparing offers with upfront fees. Use the Amortization Calculator to see month-by-month principal versus interest payoff. For saving and investing, pick the Compound Interest Calculator for lump sums, Savings Goal for monthly targets, or the 401(k) and Retirement calculators for long-term planning. To estimate take-home pay or taxes, choose the Salary, Tax, or Freelancer Quarterly Tax calculators.',
     blogCategory: 'finance',
   },
   health: {
@@ -55,6 +59,8 @@ const CATEGORY_DETAIL: Record<
       'Calculate BMI, daily calorie needs (TDEE), body fat percentage, ideal weight, and pregnancy due dates instantly with verified clinical formulas.',
     intro:
       'Track personal wellness benchmarks using standard World Health Organization (WHO) and clinical formulas. Your physical metrics are computed locally in your browser and are never stored or tracked by our servers.',
+    usageGuide:
+      'Start with the BMI Calculator for a quick height-to-weight screening, then use the Body Fat Percentage or Ideal Weight calculators for fuller body-composition context. For daily nutrition planning, calculate your resting burn with the BMR Calculator, total daily energy expenditure with the Calorie Calculator (TDEE), and daily protein, carb, and fat targets with the Macro Calculator or Macronutrient Splitter. Track hydration with Water Intake, optimize rest with Sleep Cycle, time runs with Running Pace, or estimate key dates using the Pregnancy Due Date and Ovulation calculators.',
     blogCategory: null,
   },
   math: {
@@ -221,6 +227,18 @@ export default async function CategoryPage(props: CategoryPageProps) {
         width={728}
         height={90}
       />
+
+      {/* ── Which Calculator Should I Use? (Finance & Health) ─────────────── */}
+      {detail.usageGuide && (
+        <section className="my-8 p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-sm">
+          <h2 className="text-base font-bold text-gray-900 dark:text-white mb-2">
+            Which {cat.name} calculator should I use?
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            {detail.usageGuide}
+          </p>
+        </section>
+      )}
 
       {/* ── Tools Grid ─────────────────────────────────────────────────────── */}
       <section className="my-10">

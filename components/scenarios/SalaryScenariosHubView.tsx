@@ -223,6 +223,17 @@ export default function SalaryScenariosHubView({
           </Link>
         </div>
       </div>
+      {locale === DEFAULT_LOCALE && (
+        <div className="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800 text-xs text-slate-500 dark:text-slate-400">
+          <span>Related reading: </span>
+          <Link
+            href="/blog/understanding-tax-brackets"
+            className="text-[#f97316] hover:underline font-semibold"
+          >
+            Understanding Progressive Tax Brackets Simply
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

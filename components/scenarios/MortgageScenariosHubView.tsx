@@ -186,6 +186,17 @@ export default function MortgageScenariosHubView({ locale = DEFAULT_LOCALE }: Mo
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       </div>
+      {locale === DEFAULT_LOCALE && (
+        <div className="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800 text-xs text-slate-500 dark:text-slate-400">
+          <span>Related reading: </span>
+          <Link
+            href="/blog/how-much-house-can-i-afford"
+            className="text-[#f97316] hover:underline font-semibold"
+          >
+            How Much House Can I Afford? (28/36 Rule)
+          </Link>
+        </div>
+      )}
     </div>
   );
 }
