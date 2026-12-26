@@ -8,7 +8,7 @@ const PATH = '/tools/mortgage-calculator/scenarios';
 export const metadata: Metadata = {
   title: 'Mortgage Calculator Scenarios and Examples',
   description:
-    'Explore worked mortgage scenarios: estimating home affordability, comparing 15-year vs. 30-year loan terms, and analyzing how larger down payments remove PMI and reduce interest.',
+    'Explore worked mortgage scenarios: home affordability, 15-year vs. 30-year terms, and how larger down payments cut PMI and total interest.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Mortgage Calculator Scenarios and Examples',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Mortgage Calculator Scenarios and Examples',
+    description:
+      'Explore worked mortgage scenarios: home affordability, 15-year vs. 30-year terms, and how larger down payments cut PMI and total interest.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

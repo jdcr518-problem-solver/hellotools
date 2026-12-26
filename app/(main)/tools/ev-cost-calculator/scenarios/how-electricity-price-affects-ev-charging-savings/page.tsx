@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/ev-cost-calculator/scenarios/how-electricity-price-affects-ev-charging-savings';
 
 export const metadata: Metadata = {
-  title: 'How Electricity Price Affects EV Charging Savings – Utility Rate Analysis',
+  title: 'How Electricity Rates Affect EV Savings',
   description:
     'Discover how residential electricity rates from $0.08 to $0.36 per kWh affect annual EV charging expenses, cost per mile, and net savings versus gasoline.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Electricity Price Affects EV Charging Savings',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Electricity Rates Affect EV Savings',
+    description:
+      'Discover how residential electricity rates from $0.08 to $0.36 per kWh affect annual EV charging expenses, cost per mile, and net savings versus gasoline.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

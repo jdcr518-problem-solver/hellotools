@@ -8,7 +8,7 @@ const PATH = '/tools/emi-calculator/scenarios/emi-extra-payment-savings';
 const hreflangLanguages = getScenarioHreflangMap(PATH);
 
 export const metadata: Metadata = {
-  title: 'How Much Interest Can I Save by Paying Extra Each Month?',
+  title: 'Extra Loan Payments: Interest Savings Guide',
   description:
     'Learn how an extra monthly payment above your standard EMI reduces your loan repayment period and total interest. Worked example with a comparison table.',
   alternates: {
@@ -30,6 +30,13 @@ export const metadata: Metadata = {
         alt: 'Extra EMI payment savings',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Extra Loan Payments: Interest Savings Guide',
+    description:
+      'Learn how an extra monthly payment above your standard EMI reduces your loan repayment period and total interest. Worked example with a comparison table.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

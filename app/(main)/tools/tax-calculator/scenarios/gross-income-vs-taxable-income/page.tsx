@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/tax-calculator/scenarios/gross-income-vs-taxable-income';
 
 export const metadata: Metadata = {
-  title: 'Gross Income vs Taxable Income: Understanding What Gets Taxed — HelloTools',
+  title: 'Gross Income vs. Taxable Income Explained',
   description:
     'Learn the difference between gross income and taxable income. See how standard deductions shelter earnings and how the taxable base is determined.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Gross Income vs Taxable Income',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Gross Income vs. Taxable Income Explained',
+    description:
+      'Learn the difference between gross income and taxable income. See how standard deductions shelter earnings and how the taxable base is determined.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

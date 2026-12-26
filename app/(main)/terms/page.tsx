@@ -6,7 +6,7 @@ import { ShieldAlert, CheckCircle, Mail, ChevronRight, Home, AlertTriangle, Scal
 const BASE_URL = 'https://hellotools.net';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service & Disclaimers — HelloTools',
+  title: 'Terms of Service & Disclaimers',
   description: 'Terms of Service and legal disclaimers governing the use of HelloTools. Review our non-advice YMYL financial and medical calculation disclaimers.',
   alternates: {
     canonical: `${BASE_URL}/terms`,

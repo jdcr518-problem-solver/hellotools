@@ -6,9 +6,9 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/salary-calculator/scenarios/gross-salary-vs-take-home-salary';
 
 export const metadata: Metadata = {
-  title: 'Gross Salary vs Take-Home Salary: What You Actually Keep — HelloTools',
+  title: 'Gross Salary vs. Take-Home Pay Explained',
   description:
-    'Learn the difference between gross contractual salary and take-home pay. See how mandatory taxes, FICA withholdings, and payroll deductions impact spendable income.',
+    'Understand the difference between gross salary and take-home pay, including how taxes, FICA, and payroll deductions shape net income.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Gross Salary vs Take-Home Salary',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Gross Salary vs. Take-Home Pay Explained',
+    description:
+      'Understand the difference between gross salary and take-home pay, including how taxes, FICA, and payroll deductions shape net income.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

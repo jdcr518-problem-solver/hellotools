@@ -6,9 +6,9 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/freelancer-tax-calculator/scenarios';
 
 export const metadata: Metadata = {
-  title: 'Freelancer Quarterly Tax Calculator Scenarios and Practical Examples — HelloTools',
+  title: 'Freelancer Tax Scenarios & Examples',
   description:
-    'Explore practical freelancer tax scenarios to calculate reserve percentages, understand Schedule SE 15.3% tax formulas, and see how income fluctuations impact your quarterly vouchers.',
+    'Explore practical freelancer tax scenarios: calculate reserve percentages, 15.3% Schedule SE tax math, and income swings on quarterly dues.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Freelancer Quarterly Tax Calculator Scenarios and Practical Examples',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Freelancer Tax Scenarios & Examples',
+    description:
+      'Explore practical freelancer tax scenarios: calculate reserve percentages, 15.3% Schedule SE tax math, and income swings on quarterly dues.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

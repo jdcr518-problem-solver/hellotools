@@ -8,7 +8,7 @@ const PATH = '/tools/savings-goal-calculator/scenarios';
 export const metadata: Metadata = {
   title: 'Savings Goal Calculator Scenarios and Examples',
   description:
-    'Explore worked savings goal scenarios: how much to save each month, how long it takes to reach your goal, and how inflation affects your target balance. Every scenario includes a step-by-step numerical breakdown.',
+    'Explore worked savings goal scenarios: monthly deposits, time to reach your target, and inflation impacts with step-by-step math.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Savings Goal Calculator Scenarios and Examples',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Savings Goal Calculator Scenarios and Examples',
+    description:
+      'Explore worked savings goal scenarios: monthly deposits, time to reach your target, and inflation impacts with step-by-step math.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

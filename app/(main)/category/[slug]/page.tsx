@@ -40,7 +40,7 @@ const CATEGORY_DETAIL: Record<
   finance: {
     Icon: DollarSign,
     title: 'Finance Calculators',
-    metaTitle: 'Free Online Finance Calculators & Loan Solvers | HelloTools',
+    metaTitle: 'Free Online Finance Calculators & Loan Solvers',
     metaDesc:
       'Explore free, private financial calculators for loan EMI, mortgage payments, compound interest, salary deductions, and retirement planning. No signup needed.',
     intro:
@@ -50,7 +50,7 @@ const CATEGORY_DETAIL: Record<
   health: {
     Icon: Heart,
     title: 'Health & Fitness Calculators',
-    metaTitle: 'Free Health & Fitness Calculators | HelloTools',
+    metaTitle: 'Free Health & Fitness Calculators',
     metaDesc:
       'Calculate BMI, daily calorie needs (TDEE), body fat percentage, ideal weight, and pregnancy due dates instantly with verified clinical formulas.',
     intro:
@@ -60,7 +60,7 @@ const CATEGORY_DETAIL: Record<
   math: {
     Icon: Hash,
     title: 'Math & Time Calculators',
-    metaTitle: 'Free Math, Time & Statistics Calculators | HelloTools',
+    metaTitle: 'Free Math, Time & Statistics Calculators',
     metaDesc:
       'Free online math calculators: percentage change, chronological age, GPA, scientific operations, date difference, and standard deviation.',
     intro:
@@ -70,7 +70,7 @@ const CATEGORY_DETAIL: Record<
   text: {
     Icon: FileText,
     title: 'Text Utility Tools',
-    metaTitle: 'Free Text Utilities & Writing Tools | HelloTools',
+    metaTitle: 'Free Text Utilities & Writing Tools',
     metaDesc:
       'Count words, analyze reading time, convert text case, remove duplicate lines, and format markdown with client-side text utilities.',
     intro:
@@ -80,9 +80,9 @@ const CATEGORY_DETAIL: Record<
   utility: {
     Icon: Cpu,
     title: 'Developer & Utility Tools',
-    metaTitle: 'Free Developer Utilities & Converter Tools | HelloTools',
+    metaTitle: 'Free Developer Utilities & Converter Tools',
     metaDesc:
-      'Secure client-side developer utilities: generate strong passwords, format JSON, encode/decode Base64, test regular expressions, and convert binary representations.',
+      'Secure client-side developer utilities: generate strong passwords, format JSON, encode Base64, test regex, and convert binary data right in your browser.',
     intro:
       'Engineering and developer tools built for security and efficiency. Generate credentials, validate formats, and convert data representations entirely on your device.',
     blogCategory: null,

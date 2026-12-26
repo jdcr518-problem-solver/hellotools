@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/inflation-calculator/scenarios/inflation-adjusted-savings-goal';
 
 export const metadata: Metadata = {
-  title: 'Inflation-Adjusted Savings Goal: Protecting Future Buying Power — HelloTools',
+  title: 'Inflation-Adjusted Savings Goal Scenarios',
   description:
     'Learn why long-term savings goals must be adjusted upward for inflation to maintain purchasing power, with verified calculations and shortfall comparisons.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Inflation-Adjusted Savings Goal',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Inflation-Adjusted Savings Goal Scenarios',
+    description:
+      'Learn why long-term savings goals must be adjusted upward for inflation to maintain purchasing power, with verified calculations and shortfall comparisons.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

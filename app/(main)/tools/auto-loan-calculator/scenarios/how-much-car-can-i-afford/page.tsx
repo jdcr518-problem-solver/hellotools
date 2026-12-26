@@ -6,9 +6,10 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/auto-loan-calculator/scenarios/how-much-car-can-i-afford';
 
 export const metadata: Metadata = {
-  title: 'How Much Car Can I Afford? – Auto Loan Affordability Scenarios',
+  title: 'How Much Car Can I Afford? Loan Scenarios',
   description:
-    'Find out how much car you can afford across price tiers from $25,000 to $55,000. Includes worked step-by-step calculations for monthly payments, sales tax, fees, and interest.',
+    
+    "Find out how much car you can afford from $25,000 to $55,000 with worked step-by-step math for monthly payments, sales tax, and interest.",
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +28,13 @@ export const metadata: Metadata = {
         alt: 'Auto Loan Affordability Calculation',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Much Car Can I Afford? Loan Scenarios',
+    description:
+      'Find out how much car you can afford from $25,000 to $55,000 with worked step-by-step math for monthly payments, sales tax, and interest.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

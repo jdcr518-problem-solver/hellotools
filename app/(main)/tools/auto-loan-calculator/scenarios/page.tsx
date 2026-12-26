@@ -8,7 +8,7 @@ const PATH = '/tools/auto-loan-calculator/scenarios';
 export const metadata: Metadata = {
   title: 'Auto Loan Calculator Scenarios and Examples',
   description:
-    'Explore worked auto loan scenarios: estimating vehicle affordability, comparing down payment vs loan term length, and analyzing trade-in value and sales tax savings.',
+    'Explore worked auto loan scenarios: estimate vehicle affordability, compare down payment vs. loan term, and see trade-in sales tax savings.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Auto Loan Calculator Scenarios and Examples',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Auto Loan Calculator Scenarios and Examples',
+    description:
+      'Explore worked auto loan scenarios: estimate vehicle affordability, compare down payment vs. loan term, and see trade-in sales tax savings.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

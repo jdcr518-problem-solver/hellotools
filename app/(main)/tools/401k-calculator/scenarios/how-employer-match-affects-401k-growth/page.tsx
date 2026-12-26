@@ -6,9 +6,9 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/401k-calculator/scenarios/how-employer-match-affects-401k-growth';
 
 export const metadata: Metadata = {
-  title: 'How Employer Match Affects Your 401(k) Growth — HelloTools',
+  title: 'How Employer Match Affects Your 401(k) Growth',
   description:
-    'Discover how company matching contributions provide an immediate boost to your savings and compound into hundreds of thousands of dollars in extra retirement wealth.',
+    'See how employer matching contributions boost your 401(k) savings and compound into significant extra retirement wealth over time.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Employer Match Affects Your 401(k) Growth',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Employer Match Affects Your 401(k) Growth',
+    description:
+      'See how employer matching contributions boost your 401(k) savings and compound into significant extra retirement wealth over time.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

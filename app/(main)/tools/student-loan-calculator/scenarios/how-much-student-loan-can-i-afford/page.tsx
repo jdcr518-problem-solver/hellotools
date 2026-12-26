@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/student-loan-calculator/scenarios/how-much-student-loan-can-i-afford';
 
 export const metadata: Metadata = {
-  title: 'How Much Student Loan Can I Afford? – Education Debt Scenarios',
+  title: 'How Much Student Loan Can I Afford?',
   description:
     'Find out how much student debt is affordable based on your expected monthly income, starting salary guidelines, and standard 10-year repayment terms.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Student Loan Affordability Calculation',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Much Student Loan Can I Afford?',
+    description:
+      'Find out how much student debt is affordable based on your expected monthly income, starting salary guidelines, and standard 10-year repayment terms.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

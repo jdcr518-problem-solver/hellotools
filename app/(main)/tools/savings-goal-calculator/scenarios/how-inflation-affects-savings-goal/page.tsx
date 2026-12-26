@@ -8,7 +8,7 @@ const PATH = '/tools/savings-goal-calculator/scenarios/how-inflation-affects-sav
 export const metadata: Metadata = {
   title: 'How Inflation Affects Your Savings Goal',
   description:
-    'Learn how a 3% annual inflation rate reduces purchasing power over 1 to 10 years and calculate the adjusted monthly savings required to meet your real financial target.',
+    'See how 3% annual inflation reduces purchasing power over 1 to 10 years and find the adjusted monthly savings needed for your real goal.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Inflation impact on savings goal',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Inflation Affects Your Savings Goal',
+    description:
+      'See how 3% annual inflation reduces purchasing power over 1 to 10 years and find the adjusted monthly savings needed for your real goal.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

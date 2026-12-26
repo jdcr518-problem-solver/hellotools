@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/mortgage-calculator/scenarios/15-year-vs-30-year-mortgage';
 
 export const metadata: Metadata = {
-  title: '15-Year vs 30-Year Mortgage: Monthly Payment and Total Interest Comparison',
+  title: '15-Year vs. 30-Year Mortgage Comparison',
   description:
     'Compare 15-year and 30-year fixed mortgages side by side. See the exact difference in monthly payment and discover how much interest a 15-year term saves you.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: '15-Year vs 30-Year Mortgage Comparison',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '15-Year vs. 30-Year Mortgage Comparison',
+    description:
+      'Compare 15-year and 30-year fixed mortgages side by side. See the exact difference in monthly payment and discover how much interest a 15-year term saves you.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/401k-calculator/scenarios/how-contribution-rate-changes-projected-balance';
 
 export const metadata: Metadata = {
-  title: 'How Contribution Rate Changes Your Projected 401(k) Balance — HelloTools',
+  title: 'How Contribution Rate Affects Your 401(k)',
   description:
     'Compare elective deferral rates from 3% to 15% of salary to evaluate how small percentage increases in regular retirement savings multiply your ending balance.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Contribution Rate Changes Projected Balance',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Contribution Rate Affects Your 401(k)',
+    description:
+      'Compare elective deferral rates from 3% to 15% of salary to evaluate how small percentage increases in regular retirement savings multiply your ending balance.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

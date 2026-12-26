@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/net-worth-calculator/scenarios/how-debt-affects-net-worth';
 
 export const metadata: Metadata = {
-  title: 'How Debt Affects Your Net Worth — Liabilities Analysis — HelloTools',
+  title: 'How Debt Affects Your Net Worth',
   description:
     'Discover how mortgages, student loans, car notes, and credit cards reduce personal net worth and change your debt-to-asset leverage ratio.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Debt Affects Your Net Worth',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Debt Affects Your Net Worth',
+    description:
+      'Discover how mortgages, student loans, car notes, and credit cards reduce personal net worth and change your debt-to-asset leverage ratio.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

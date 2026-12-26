@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/mortgage-calculator/scenarios/how-down-payment-affects-mortgage';
 
 export const metadata: Metadata = {
-  title: 'How Does a Larger Down Payment Change Your Mortgage? – Down Payment Analysis',
+  title: 'How Down Payment Size Affects Your Mortgage',
   description:
     'Compare 5%, 10%, 15%, and 20% down payments on a $300k home. See how 20% eliminates PMI fees, lowers monthly payments, and saves over $37,000 in interest.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Mortgage Down Payment Comparison',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Down Payment Size Affects Your Mortgage',
+    description:
+      'Compare 5%, 10%, 15%, and 20% down payments on a $300k home. See how 20% eliminates PMI fees, lowers monthly payments, and saves over $37,000 in interest.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

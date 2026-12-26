@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/inflation-calculator/scenarios/how-inflation-reduces-purchasing-power';
 
 export const metadata: Metadata = {
-  title: 'How Inflation Reduces Purchasing Power: Real vs Nominal Value — HelloTools',
+  title: 'How Inflation Reduces Purchasing Power',
   description:
     'Learn how persistent annual inflation erodes the real buying power of a fixed dollar amount over 5 to 30 years with verified worked examples.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Inflation Reduces Purchasing Power',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Inflation Reduces Purchasing Power',
+    description:
+      'Learn how persistent annual inflation erodes the real buying power of a fixed dollar amount over 5 to 30 years with verified worked examples.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

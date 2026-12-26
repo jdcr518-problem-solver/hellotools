@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/net-worth-calculator/scenarios/how-to-calculate-net-worth';
 
 export const metadata: Metadata = {
-  title: 'How to Calculate Your Net Worth — Step-by-Step Guide — HelloTools',
+  title: 'How to Calculate Net Worth Step-by-Step',
   description:
     'Learn how to calculate your personal net worth by listing liquid and fixed assets, subtracting all outstanding debt liabilities, and checking your debt ratio.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How to Calculate Your Net Worth',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How to Calculate Net Worth Step-by-Step',
+    description:
+      'Learn how to calculate your personal net worth by listing liquid and fixed assets, subtracting all outstanding debt liabilities, and checking your debt ratio.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

@@ -57,6 +57,12 @@ export const TOOL_LINKING_DATA: Record<string, ToolLinkingMeta> = {
     categoryName: 'Finance',
     articles: [
       {
+        slug: 'how-much-house-can-i-afford',
+        title: 'How Much House Can I Afford? (28/36 Rule)',
+        readingTime: '6 min read',
+        snippet: 'Estimate a safe home budget using the 28/36 debt-to-income rule before locking in a mortgage.',
+      },
+      {
         slug: 'how-to-calculate-loan-amortization-schedule',
         title: 'How to Calculate a Loan Amortization Schedule Step-by-Step',
         readingTime: '5 min read',
@@ -282,6 +288,12 @@ export const TOOL_LINKING_DATA: Record<string, ToolLinkingMeta> = {
         snippet: 'A plain-language guide to how progressive marginal tax rates actually work and affect take-home pay.',
       },
       {
+        slug: 'how-much-house-can-i-afford',
+        title: 'How Much House Can I Afford? (28/36 Rule)',
+        readingTime: '6 min read',
+        snippet: 'See how your gross monthly salary translates into a realistic home purchase budget.',
+      },
+      {
         slug: 'choose-best-personal-loan',
         title: 'How to Choose the Best Personal Loan for Your Needs',
         readingTime: '6 min read',
@@ -466,6 +478,141 @@ export const TOOL_LINKING_DATA: Record<string, ToolLinkingMeta> = {
     articles: [],
   },
 
+  'water-intake-calculator': {
+    disclaimer: 'health',
+    categorySlug: 'health',
+    categoryName: 'Health & Fitness',
+    articles: [],
+  },
+
+  'macro-calculator': {
+    disclaimer: 'health',
+    categorySlug: 'health',
+    categoryName: 'Health & Fitness',
+    articles: [],
+  },
+
+  'running-pace-calculator': {
+    disclaimer: 'health',
+    categorySlug: 'health',
+    categoryName: 'Health & Fitness',
+    articles: [],
+  },
+
+  'sleep-cycle-calculator': {
+    disclaimer: 'health',
+    categorySlug: 'health',
+    categoryName: 'Health & Fitness',
+    articles: [],
+  },
+
+  'bmr-calculator': {
+    disclaimer: 'health',
+    categorySlug: 'health',
+    categoryName: 'Health & Fitness',
+    articles: [],
+  },
+
+  'macronutrient-splitter': {
+    disclaimer: 'health',
+    categorySlug: 'health',
+    categoryName: 'Health & Fitness',
+    articles: [],
+  },
+
+  // ─── MATH & TIME ──────────────────────────────────────────────────────────
+
+  'percentage-calculator': {
+    disclaimer: null,
+    categorySlug: 'math',
+    categoryName: 'Math & Time',
+    articles: [],
+  },
+
+  'age-calculator': {
+    disclaimer: null,
+    categorySlug: 'math',
+    categoryName: 'Math & Time',
+    articles: [],
+  },
+
+  'date-difference-calculator': {
+    disclaimer: null,
+    categorySlug: 'math',
+    categoryName: 'Math & Time',
+    articles: [],
+  },
+
+  'time-calculator': {
+    disclaimer: null,
+    categorySlug: 'math',
+    categoryName: 'Math & Time',
+    articles: [],
+  },
+
+  'scientific-calculator': {
+    disclaimer: null,
+    categorySlug: 'math',
+    categoryName: 'Math & Time',
+    articles: [],
+  },
+
+  'fraction-calculator': {
+    disclaimer: null,
+    categorySlug: 'math',
+    categoryName: 'Math & Time',
+    articles: [],
+  },
+
+  'average-calculator': {
+    disclaimer: null,
+    categorySlug: 'math',
+    categoryName: 'Math & Time',
+    articles: [],
+  },
+
+  'square-root-calculator': {
+    disclaimer: null,
+    categorySlug: 'math',
+    categoryName: 'Math & Time',
+    articles: [],
+  },
+
+  'random-number-generator': {
+    disclaimer: null,
+    categorySlug: 'math',
+    categoryName: 'Math & Time',
+    articles: [],
+  },
+
+  'number-to-words-converter': {
+    disclaimer: null,
+    categorySlug: 'math',
+    categoryName: 'Math & Time',
+    articles: [],
+  },
+
+  'grade-calculator': {
+    disclaimer: null,
+    categorySlug: 'math',
+    categoryName: 'Math & Time',
+    articles: [],
+  },
+
+  'gpa-calculator': {
+    disclaimer: null,
+    categorySlug: 'math',
+    categoryName: 'Math & Time',
+    articles: [],
+  },
+
+  'standard-deviation-calculator': {
+    disclaimer: null,
+    categorySlug: 'math',
+    categoryName: 'Math & Time',
+    articles: [],
+  },
+
   // ─── TEXT UTILITIES ───────────────────────────────────────────────────────
 
   'word-counter': {
@@ -489,6 +636,69 @@ export const TOOL_LINKING_DATA: Record<string, ToolLinkingMeta> = {
     articles: [],
   },
 
+  'case-converter': {
+    disclaimer: null,
+    categorySlug: 'text',
+    categoryName: 'Text Utilities',
+    articles: [],
+  },
+
+  'text-reverser': {
+    disclaimer: null,
+    categorySlug: 'text',
+    categoryName: 'Text Utilities',
+    articles: [],
+  },
+
+  'remove-duplicate-lines': {
+    disclaimer: null,
+    categorySlug: 'text',
+    categoryName: 'Text Utilities',
+    articles: [],
+  },
+
+  'text-sorter': {
+    disclaimer: null,
+    categorySlug: 'text',
+    categoryName: 'Text Utilities',
+    articles: [],
+  },
+
+  'whitespace-remover': {
+    disclaimer: null,
+    categorySlug: 'text',
+    categoryName: 'Text Utilities',
+    articles: [],
+  },
+
+  'word-frequency-counter': {
+    disclaimer: null,
+    categorySlug: 'text',
+    categoryName: 'Text Utilities',
+    articles: [],
+  },
+
+  'palindrome-checker': {
+    disclaimer: null,
+    categorySlug: 'text',
+    categoryName: 'Text Utilities',
+    articles: [],
+  },
+
+  'readability-checker': {
+    disclaimer: null,
+    categorySlug: 'text',
+    categoryName: 'Text Utilities',
+    articles: [],
+  },
+
+  'markdown-editor': {
+    disclaimer: null,
+    categorySlug: 'text',
+    categoryName: 'Text Utilities',
+    articles: [],
+  },
+
   // ─── DEVELOPER / UTILITY ──────────────────────────────────────────────────
 
   'password-generator': {
@@ -506,6 +716,83 @@ export const TOOL_LINKING_DATA: Record<string, ToolLinkingMeta> = {
   },
 
   'json-formatter': {
+    disclaimer: null,
+    categorySlug: 'utility',
+    categoryName: 'Developer & Utility',
+    articles: [],
+  },
+
+  'password-strength-checker': {
+    disclaimer: null,
+    categorySlug: 'utility',
+    categoryName: 'Developer & Utility',
+    articles: [],
+  },
+
+  'unit-converter': {
+    disclaimer: null,
+    categorySlug: 'utility',
+    categoryName: 'Developer & Utility',
+    articles: [],
+  },
+
+  'color-picker': {
+    disclaimer: null,
+    categorySlug: 'utility',
+    categoryName: 'Developer & Utility',
+    articles: [],
+  },
+
+  'aspect-ratio-calculator': {
+    disclaimer: null,
+    categorySlug: 'utility',
+    categoryName: 'Developer & Utility',
+    articles: [],
+  },
+
+  'binary-converter': {
+    disclaimer: null,
+    categorySlug: 'utility',
+    categoryName: 'Developer & Utility',
+    articles: [],
+  },
+
+  'word-to-pdf': {
+    disclaimer: null,
+    categorySlug: 'utility',
+    categoryName: 'Developer & Utility',
+    articles: [],
+  },
+
+  'qr-code-generator': {
+    disclaimer: null,
+    categorySlug: 'utility',
+    categoryName: 'Developer & Utility',
+    articles: [],
+  },
+
+  'uuid-generator': {
+    disclaimer: null,
+    categorySlug: 'utility',
+    categoryName: 'Developer & Utility',
+    articles: [],
+  },
+
+  'dice-roller': {
+    disclaimer: null,
+    categorySlug: 'utility',
+    categoryName: 'Developer & Utility',
+    articles: [],
+  },
+
+  'hash-generator': {
+    disclaimer: null,
+    categorySlug: 'utility',
+    categoryName: 'Developer & Utility',
+    articles: [],
+  },
+
+  'regex-tester': {
     disclaimer: null,
     categorySlug: 'utility',
     categoryName: 'Developer & Utility',

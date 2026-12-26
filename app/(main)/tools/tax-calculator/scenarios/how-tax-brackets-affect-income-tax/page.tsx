@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/tax-calculator/scenarios/how-tax-brackets-affect-income-tax';
 
 export const metadata: Metadata = {
-  title: 'How Tax Brackets Affect Your Income Tax: Progressive Rates Explained — HelloTools',
+  title: 'How Tax Brackets Affect Your Income Tax',
   description:
     'Learn how progressive marginal tax brackets work in practice and discover why entering a higher tax bracket never reduces your total take-home pay.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Tax Brackets Affect Income Tax',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Tax Brackets Affect Your Income Tax',
+    description:
+      'Learn how progressive marginal tax brackets work in practice and discover why entering a higher tax bracket never reduces your total take-home pay.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

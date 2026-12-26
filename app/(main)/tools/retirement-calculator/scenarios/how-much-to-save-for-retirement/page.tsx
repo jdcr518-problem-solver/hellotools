@@ -6,9 +6,10 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/retirement-calculator/scenarios/how-much-to-save-for-retirement';
 
 export const metadata: Metadata = {
-  title: 'How Much Do I Need to Save for Retirement? Scenarios & Calculations',
+  title: 'How Much Do I Need to Save for Retirement?',
   description:
-    'Calculate the projected retirement nest egg across different monthly savings contributions from $100 to $750 with a starting balance of $5,000 at a 7% return over 35 years.',
+    
+    "Project your retirement nest egg across monthly savings of $100 to $750 starting with $5,000 at a 7% annual return over 35 years.",
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +28,13 @@ export const metadata: Metadata = {
         alt: 'Retirement nest egg calculations',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Much Do I Need to Save for Retirement?',
+    description:
+      'Project your retirement nest egg across monthly savings of $100 to $750 starting with $5,000 at a 7% annual return over 35 years.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

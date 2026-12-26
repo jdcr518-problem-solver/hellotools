@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/net-worth-calculator/scenarios/how-savings-and-investments-affect-net-worth';
 
 export const metadata: Metadata = {
-  title: 'How Savings and Investments Affect Net Worth Over Time — HelloTools',
+  title: 'How Savings & Investments Grow Net Worth',
   description:
     'Examine how systematic cash savings, retirement contributions, and investment portfolios expand your personal balance sheet across multi-year milestones.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Savings and Investments Affect Net Worth Over Time',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Savings & Investments Grow Net Worth',
+    description:
+      'Examine how systematic cash savings, retirement contributions, and investment portfolios expand your personal balance sheet across multi-year milestones.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

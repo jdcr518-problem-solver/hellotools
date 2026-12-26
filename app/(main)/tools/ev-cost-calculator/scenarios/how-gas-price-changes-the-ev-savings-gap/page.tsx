@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/ev-cost-calculator/scenarios/how-gas-price-changes-the-ev-savings-gap';
 
 export const metadata: Metadata = {
-  title: 'How Gas Price Changes the EV Savings Gap – Fuel Price Analysis',
+  title: 'How Gas Prices Change EV Cost Savings',
   description:
     'Examine how gasoline pump prices from $2.75 to $5.00 per gallon expand or compress the annual savings gap between EVs and gasoline cars.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Gas Price Changes the EV Savings Gap',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Gas Prices Change EV Cost Savings',
+    description:
+      'Examine how gasoline pump prices from $2.75 to $5.00 per gallon expand or compress the annual savings gap between EVs and gasoline cars.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

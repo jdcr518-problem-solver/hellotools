@@ -515,9 +515,9 @@ export default async function ToolPage(props: ToolPageProps) {
           <section className="border-t border-gray-100 dark:border-gray-800 pt-8 mt-8">
             <p className="text-xs text-gray-400 text-center">
               More tools available in our{' '}
-              <a href="/tools" className="text-[#f97316] hover:underline font-semibold">
+              <Link href="/tools" className="text-[#f97316] hover:underline font-semibold">
                 full calculator directory
-              </a>
+              </Link>
               .
             </p>
           </section>

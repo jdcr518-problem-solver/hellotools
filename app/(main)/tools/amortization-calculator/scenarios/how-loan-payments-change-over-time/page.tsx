@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/amortization-calculator/scenarios/how-loan-payments-change-over-time';
 
 export const metadata: Metadata = {
-  title: 'How Loan Payments Change Over Time: Principal vs. Interest Breakdown',
+  title: 'How Loan Payments Change Over Time',
   description:
     'Learn how loan payments shift from interest-heavy to principal-heavy over time. View worked 30-year amortization milestones and identify the crossover point.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Loan Payments Change Over Time',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Loan Payments Change Over Time',
+    description:
+      'Learn how loan payments shift from interest-heavy to principal-heavy over time. View worked 30-year amortization milestones and identify the crossover point.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

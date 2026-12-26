@@ -6,9 +6,9 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/tax-calculator/scenarios';
 
 export const metadata: Metadata = {
-  title: 'Tax Calculator Scenarios and Practical Examples — HelloTools',
+  title: 'Tax Calculator Scenarios and Practical Examples',
   description:
-    'Explore realistic tax scenarios to understand how progressive brackets work, compare gross versus taxable income, and see how deductions reduce your estimated federal tax.',
+    'Explore realistic tax scenarios: how progressive brackets work, gross vs. taxable income, and how deductions lower estimated federal tax.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Tax Calculator Scenarios and Practical Examples',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Tax Calculator Scenarios and Practical Examples',
+    description:
+      'Explore realistic tax scenarios: how progressive brackets work, gross vs. taxable income, and how deductions lower estimated federal tax.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

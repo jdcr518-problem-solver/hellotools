@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/amortization-calculator/scenarios/how-loan-term-affects-principal-and-interest';
 
 export const metadata: Metadata = {
-  title: 'How Loan Term Affects Principal and Interest: 15-Year vs. 30-Year Comparison',
+  title: 'Loan Term: 15-Year vs. 30-Year Amortization',
   description:
     'Compare 10, 15, 20, and 30-year terms side-by-side. See how a 15-year term saves over $176,000 in interest on a $250,000 loan while building equity 4x faster.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: '15-Year vs 30-Year Amortization Comparison',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Loan Term: 15-Year vs. 30-Year Amortization',
+    description:
+      "Compare 10, 15, 20, and 30-year terms side-by-side. See how a 15-year term saves over $176,000 in interest on a $250,000 loan while building equity 4x faster.",
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

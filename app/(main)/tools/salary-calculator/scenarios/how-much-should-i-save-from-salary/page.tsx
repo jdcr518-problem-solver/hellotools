@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/salary-calculator/scenarios/how-much-should-i-save-from-salary';
 
 export const metadata: Metadata = {
-  title: 'How Much Should I Save From My Salary? Benchmarks and Calculations — HelloTools',
+  title: 'How Much Should I Save From My Salary?',
   description:
     'Calculate how much to save from your paycheck using 10%, 15%, and 20% guidelines. See monthly and annual savings targets based on your salary level.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Much Should I Save From My Salary?',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Much Should I Save From My Salary?',
+    description:
+      'Calculate how much to save from your paycheck using 10%, 15%, and 20% guidelines. See monthly and annual savings targets based on your salary level.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

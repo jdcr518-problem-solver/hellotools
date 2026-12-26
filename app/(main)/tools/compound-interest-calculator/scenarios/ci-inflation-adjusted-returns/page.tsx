@@ -6,9 +6,10 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/compound-interest-calculator/scenarios/ci-inflation-adjusted-returns';
 
 export const metadata: Metadata = {
-  title: 'How Inflation Changes the Future Value of Your Money',
+  title: 'Inflation-Adjusted Compound Interest Returns',
   description:
-    'Understand the difference between nominal future value and real purchasing power. Worked example: $10,000 at 7% compounded monthly over 20 years adjusted for 3% annual inflation. Includes a step-by-step explanation and comparison table.',
+    
+    "Compare nominal value vs. real purchasing power with a worked example: $10,000 at 7% over 20 years adjusted for 3% annual inflation.",
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +28,13 @@ export const metadata: Metadata = {
         alt: 'How inflation affects compound interest future value',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Inflation-Adjusted Compound Interest Returns',
+    description:
+      'Compare nominal value vs. real purchasing power with a worked example: $10,000 at 7% over 20 years adjusted for 3% annual inflation.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

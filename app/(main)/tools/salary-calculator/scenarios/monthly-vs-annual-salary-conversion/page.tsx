@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/salary-calculator/scenarios/monthly-vs-annual-salary-conversion';
 
 export const metadata: Metadata = {
-  title: 'Monthly vs Annual Salary Conversion: How to Convert Pay Accurately — HelloTools',
+  title: 'Monthly vs. Annual Salary Conversion Guide',
   description:
     'Convert monthly salary to annual, bi-weekly, weekly, and hourly pay accurately. Avoid the 4-week month mistake with verified payroll conversion formulas.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Monthly vs Annual Salary Conversion',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Monthly vs. Annual Salary Conversion Guide',
+    description:
+      'Convert monthly salary to annual, bi-weekly, weekly, and hourly pay accurately. Avoid the 4-week month mistake with verified payroll conversion formulas.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

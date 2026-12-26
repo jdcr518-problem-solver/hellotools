@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/inflation-calculator/scenarios/how-much-will-prices-rise-over-time';
 
 export const metadata: Metadata = {
-  title: 'How Much Will Prices Rise Over Time? Projecting Future Costs — HelloTools',
+  title: 'How Much Will Prices Rise Over Time?',
   description:
     'Calculate how current living expenses and product prices increase over multi-year horizons using compound annual inflation modeling.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Much Will Prices Rise Over Time',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Much Will Prices Rise Over Time?',
+    description:
+      'Calculate how current living expenses and product prices increase over multi-year horizons using compound annual inflation modeling.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

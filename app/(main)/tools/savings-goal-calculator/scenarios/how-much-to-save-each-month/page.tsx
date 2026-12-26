@@ -6,9 +6,10 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/savings-goal-calculator/scenarios/how-much-to-save-each-month';
 
 export const metadata: Metadata = {
-  title: 'How Much Should I Save Each Month to Reach My Goal?',
+  title: 'How Much to Save Each Month for Your Goal',
   description:
-    'Find the required monthly savings deposit to grow $1,000 into $10,000 across 1 to 5 years at 5% APY compounded monthly. Includes verified step-by-step calculations and a timeline comparison table.',
+    
+    "Find the monthly deposit needed to grow $1,000 into $10,000 over 1 to 5 years at 5% APY compounded monthly with worked examples.",
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +28,13 @@ export const metadata: Metadata = {
         alt: 'Required monthly savings calculation',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Much to Save Each Month for Your Goal',
+    description:
+      'Find the monthly deposit needed to grow $1,000 into $10,000 over 1 to 5 years at 5% APY compounded monthly with worked examples.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

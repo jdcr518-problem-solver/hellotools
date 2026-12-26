@@ -8,7 +8,7 @@ const PATH = '/tools/amortization-calculator/scenarios';
 export const metadata: Metadata = {
   title: 'Amortization Calculator Scenarios and Examples',
   description:
-    'Explore worked amortization scenarios: track how payment allocation shifts from interest to principal over time, see how interest rates dictate borrowing costs, and compare 15-year vs 30-year terms.',
+    'Explore worked amortization scenarios: see how payments shift from interest to principal, rate impacts, and 15-year vs. 30-year loan terms.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Amortization Calculator Scenarios and Examples',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Amortization Calculator Scenarios and Examples',
+    description:
+      'Explore worked amortization scenarios: see how payments shift from interest to principal, rate impacts, and 15-year vs. 30-year loan terms.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

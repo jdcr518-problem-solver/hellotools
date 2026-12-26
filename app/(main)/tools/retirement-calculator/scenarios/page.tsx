@@ -6,9 +6,9 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/retirement-calculator/scenarios';
 
 export const metadata: Metadata = {
-  title: 'Retirement Savings Calculator Scenarios and Examples',
+  title: 'Retirement Savings Scenarios & Examples',
   description:
-    'Explore worked retirement savings scenarios: how much you need to save, how starting age and monthly contributions affect your nest egg, and how inflation changes your future target.',
+    'Explore worked retirement scenarios: how much to save, how starting age affects growth, and how inflation changes your future target.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Retirement Savings Calculator Scenarios and Examples',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Retirement Savings Scenarios & Examples',
+    description:
+      'Explore worked retirement scenarios: how much to save, how starting age affects growth, and how inflation changes your future target.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

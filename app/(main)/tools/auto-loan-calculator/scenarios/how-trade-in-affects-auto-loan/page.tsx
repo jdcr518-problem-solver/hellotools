@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/auto-loan-calculator/scenarios/how-trade-in-affects-auto-loan';
 
 export const metadata: Metadata = {
-  title: 'How Trade-In Value Affects Your Auto Loan – Scenarios & Tax Savings',
+  title: 'How Trade-In Value Affects Your Auto Loan',
   description:
     'Learn how trading in your vehicle cuts state sales tax, lowers loan principal, and reduces both monthly payments and total interest over time.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Trade-In Auto Loan Calculations',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Trade-In Value Affects Your Auto Loan',
+    description:
+      'Learn how trading in your vehicle cuts state sales tax, lowers loan principal, and reduces both monthly payments and total interest over time.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

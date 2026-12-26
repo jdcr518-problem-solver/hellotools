@@ -10,7 +10,7 @@ const hreflangLanguages = getScenarioHreflangMap(PATH);
 export const metadata: Metadata = {
   title: 'EMI Calculator Scenarios and Examples',
   description:
-    'Explore practical EMI calculator scenarios: affordability by income, 3-year vs 5-year loan comparisons, and how extra monthly payments reduce total interest. Each page uses a worked numerical example.',
+    'Explore practical EMI scenarios: income-based affordability, 3-year vs. 5-year loans, and extra monthly payment savings with worked math.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
     languages: hreflangLanguages,
@@ -30,6 +30,13 @@ export const metadata: Metadata = {
         alt: 'EMI Calculator Scenarios and Examples',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'EMI Calculator Scenarios and Examples',
+    description:
+      'Explore practical EMI scenarios: income-based affordability, 3-year vs. 5-year loans, and extra monthly payment savings with worked math.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

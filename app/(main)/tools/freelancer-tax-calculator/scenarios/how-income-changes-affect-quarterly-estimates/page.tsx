@@ -6,9 +6,10 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/freelancer-tax-calculator/scenarios/how-income-changes-affect-quarterly-estimates';
 
 export const metadata: Metadata = {
-  title: 'How Income Changes Affect Your Quarterly Estimate — HelloTools',
+  title: 'How Income Affects Quarterly Tax Estimates',
   description:
-    'Compare low ($35k), moderate ($80k), and high ($150k) freelance income scenarios to see why quarterly estimated tax vouchers rise faster than gross earnings due to progressive brackets.',
+    
+    "Compare $35k, $80k, and $150k freelance income scenarios to see why quarterly estimated tax payments rise faster under progressive brackets.",
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +28,13 @@ export const metadata: Metadata = {
         alt: 'How Income Changes Affect Quarterly Estimates',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Income Affects Quarterly Tax Estimates',
+    description:
+      'Compare $35k, $80k, and $150k freelance income scenarios to see why quarterly estimated tax payments rise faster under progressive brackets.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

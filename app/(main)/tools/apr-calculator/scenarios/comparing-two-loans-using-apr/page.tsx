@@ -6,9 +6,9 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/apr-calculator/scenarios/comparing-two-loans-using-apr';
 
 export const metadata: Metadata = {
-  title: 'Comparing Two Loans Using APR — HelloTools',
+  title: 'Comparing Two Loans Using APR',
   description:
-    'Compare loan offers with different stated interest rates and upfront fees. Learn how to identify the true lowest-cost borrowing option and calculate break-even horizons.',
+    'Compare loan offers with different stated rates and upfront fees. Learn how to spot the lowest true borrowing cost and break-even point.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Comparing Two Loans Using APR',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Comparing Two Loans Using APR',
+    description:
+      'Compare loan offers with different stated rates and upfront fees. Learn how to spot the lowest true borrowing cost and break-even point.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

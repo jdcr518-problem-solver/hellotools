@@ -6,9 +6,9 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/freelancer-tax-calculator/scenarios/how-quarterly-estimated-payments-are-calculated';
 
 export const metadata: Metadata = {
-  title: 'How Quarterly Estimated Payments Are Calculated: Step-by-Step — HelloTools',
+  title: 'How Quarterly Estimated Taxes Are Calculated',
   description:
-    'Discover the exact formula sequence behind quarterly estimated tax vouchers: gross revenue, business write-offs, 15.3% SE tax, standard deductions, and 4 periodic payment vouchers.',
+    'See the exact step-by-step formula for quarterly estimated taxes: gross revenue, deductions, 15.3% SE tax, and four periodic payments.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Quarterly Estimated Payments Are Calculated',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Quarterly Estimated Taxes Are Calculated',
+    description:
+      'See the exact step-by-step formula for quarterly estimated taxes: gross revenue, deductions, 15.3% SE tax, and four periodic payments.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

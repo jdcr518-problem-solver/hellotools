@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/student-loan-calculator/scenarios/how-loan-term-affects-student-loan-cost';
 
 export const metadata: Metadata = {
-  title: 'How Loan Term Affects Monthly Payments and Total Interest',
+  title: 'How Loan Term Affects Student Loan Cost',
   description:
     'Compare 5, 10, 15, 20, and 25-year student loan terms on a $35,000 balance. See the trade-off between lower monthly payments and total interest charges.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Student Loan Term Comparison',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Loan Term Affects Student Loan Cost',
+    description:
+      'Compare 5, 10, 15, 20, and 25-year student loan terms on a $35,000 balance. See the trade-off between lower monthly payments and total interest charges.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

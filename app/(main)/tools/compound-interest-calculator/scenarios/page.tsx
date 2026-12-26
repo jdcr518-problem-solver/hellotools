@@ -6,9 +6,9 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/compound-interest-calculator/scenarios';
 
 export const metadata: Metadata = {
-  title: 'Compound Interest Calculator Scenarios and Examples',
+  title: 'Compound Interest Scenarios & Examples',
   description:
-    'Explore worked compound interest scenarios: how a lump sum grows over time, how compounding frequency affects your balance, and how inflation reduces purchasing power. Every example includes a step-by-step numerical breakdown.',
+    'Explore worked compound interest scenarios: lump-sum growth, compounding frequency, and inflation impact with step-by-step calculations.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Compound Interest Calculator Scenarios and Examples',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Compound Interest Scenarios & Examples',
+    description:
+      'Explore worked compound interest scenarios: lump-sum growth, compounding frequency, and inflation impact with step-by-step calculations.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

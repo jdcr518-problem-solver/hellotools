@@ -6,9 +6,9 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/freelancer-tax-calculator/scenarios/how-much-to-set-aside-from-each-payment';
 
 export const metadata: Metadata = {
-  title: 'How Much Should I Set Aside From Each Freelance Payment? — HelloTools',
+  title: 'How Much Freelancers Should Set Aside for Tax',
   description:
-    'Learn how to establish a consistent percentage reserve from every freelance invoice to reliably cover self-employment tax, federal income tax, and quarterly estimated payments.',
+    'Learn how to set aside a consistent percentage from each freelance invoice to cover self-employment tax, federal tax, and quarterly payments.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Much to Set Aside From Freelance Payment',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Much Freelancers Should Set Aside for Tax',
+    description:
+      'Learn how to set aside a consistent percentage from each freelance invoice to cover self-employment tax, federal tax, and quarterly payments.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

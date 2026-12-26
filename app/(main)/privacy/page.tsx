@@ -6,7 +6,7 @@ import { Shield, Lock, Eye, Mail, ChevronRight, Home, CheckCircle2, AlertCircle,
 const BASE_URL = 'https://hellotools.net';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — HelloTools',
+  title: 'Privacy Policy',
   description: 'HelloTools Privacy Policy. Read how our client-side calculators ensure zero numeric data collection, cookie usage policies, and Google AdSense compliance.',
   alternates: {
     canonical: `${BASE_URL}/privacy`,

@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/tax-calculator/scenarios/how-deductions-change-estimated-tax';
 
 export const metadata: Metadata = {
-  title: 'How Deductions Change Your Estimated Tax: Savings & Shelter Analysis — HelloTools',
+  title: 'How Deductions Change Your Estimated Tax',
   description:
     'Discover how claiming standard or itemized deductions lowers taxable income and shelters earnings at your marginal tax bracket to generate real tax savings.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Deductions Change Estimated Tax',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Deductions Change Your Estimated Tax',
+    description:
+      'Discover how claiming standard or itemized deductions lowers taxable income and shelters earnings at your marginal tax bracket to generate real tax savings.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

@@ -6,7 +6,7 @@ import Link from 'next/link';
 const BASE_URL = 'https://hellotools.net';
 
 export const metadata: Metadata = {
-  title: 'About HelloTools — Free, Private & Instant Online Utilities',
+  title: 'About HelloTools — Free & Private Utilities',
   description: 'Learn about HelloTools, founded by Abdul Rehman. Discover our mission to provide lightning-fast, private, client-side calculators with zero data logging.',
   alternates: {
     canonical: `${BASE_URL}/about`,

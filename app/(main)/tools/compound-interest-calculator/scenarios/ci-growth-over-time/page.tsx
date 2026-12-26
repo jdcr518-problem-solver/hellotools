@@ -6,9 +6,10 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/compound-interest-calculator/scenarios/ci-growth-over-time';
 
 export const metadata: Metadata = {
-  title: 'How Much Will a Lump-Sum Investment Grow Over Time?',
+  title: 'How a Lump-Sum Investment Grows Over Time',
   description:
-    'See how $10,000 at 7% annual interest compounded monthly grows over 5, 10, 15, and 20 years. Includes a step-by-step worked example, comparison table, and a plain-language explanation of compound interest growth.',
+    
+    "See how $10,000 at 7% compounded monthly grows over 5, 10, 15, and 20 years with step-by-step math and a clear growth comparison table.",
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +28,13 @@ export const metadata: Metadata = {
         alt: 'Lump-sum investment growth over time',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How a Lump-Sum Investment Grows Over Time',
+    description:
+      'See how $10,000 at 7% compounded monthly grows over 5, 10, 15, and 20 years with step-by-step math and a clear growth comparison table.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

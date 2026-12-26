@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/student-loan-calculator/scenarios/how-interest-rate-changes-student-loan-cost';
 
 export const metadata: Metadata = {
-  title: 'How Interest Rate Changes Your Student Loan Cost',
+  title: 'How Interest Rates Affect Student Loan Cost',
   description:
     'Compare 4.5%, 6.5%, 8.0%, and 10.0% APR on a $40,000 student loan over 10 years. See how interest rates change monthly installments and total borrowing costs.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Student Loan Interest Rate Comparison',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Interest Rates Affect Student Loan Cost',
+    description:
+      'Compare 4.5%, 6.5%, 8.0%, and 10.0% APR on a $40,000 student loan over 10 years. See how interest rates change monthly installments and total borrowing costs.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

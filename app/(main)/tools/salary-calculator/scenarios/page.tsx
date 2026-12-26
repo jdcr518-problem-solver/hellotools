@@ -8,7 +8,7 @@ const PATH = '/tools/salary-calculator/scenarios';
 export const metadata: Metadata = {
   title: 'Salary Calculator Scenarios and Examples',
   description:
-    'Explore realistic wage and salary scenarios to see how hourly, monthly, and annual wages convert, understand gross versus take-home pay, and establish targeted savings plans.',
+    'Explore realistic salary scenarios: convert hourly, monthly, and annual pay, compare gross vs. net income, and plan targeted savings.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Salary Calculator Scenarios and Examples',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Salary Calculator Scenarios and Examples',
+    description:
+      'Explore realistic salary scenarios: convert hourly, monthly, and annual pay, compare gross vs. net income, and plan targeted savings.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

@@ -31,6 +31,13 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Much EMI Can I Afford on My Monthly Income?',
+    description:
+      'Learn how lenders use an income-to-EMI ratio to determine loan affordability. Worked examples for $3,000–$7,000 monthly incomes at 8% per annum.',
+    images: ['https://hellotools.net/og-image.png'],
+  },
   robots: { index: true, follow: true },
 };
 

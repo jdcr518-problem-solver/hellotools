@@ -6,9 +6,9 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/net-worth-calculator/scenarios';
 
 export const metadata: Metadata = {
-  title: 'Net Worth Calculator Scenarios and Practical Examples — HelloTools',
+  title: 'Net Worth Calculator Scenarios & Examples',
   description:
-    'Explore practical net worth scenarios to analyze how asset accumulation, mortgage liabilities, student debt, and cash savings determine your personal balance sheet.',
+    'Explore practical net worth scenarios showing how assets, mortgages, student loans, and cash savings shape your personal balance sheet.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Net Worth Calculator Scenarios and Practical Examples',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Net Worth Calculator Scenarios & Examples',
+    description:
+      'Explore practical net worth scenarios showing how assets, mortgages, student loans, and cash savings shape your personal balance sheet.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

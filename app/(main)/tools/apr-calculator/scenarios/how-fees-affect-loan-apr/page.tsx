@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/apr-calculator/scenarios/how-fees-affect-loan-apr';
 
 export const metadata: Metadata = {
-  title: 'How Fees Affect the APR of a Loan — HelloTools',
+  title: 'How Fees Affect the APR of a Loan',
   description:
     'Discover how upfront financing charges, origination points, and loan duration determine your effective APR and total out-of-pocket borrowing costs.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Fees Affect the APR of a Loan',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Fees Affect the APR of a Loan',
+    description:
+      'Discover how upfront financing charges, origination points, and loan duration determine your effective APR and total out-of-pocket borrowing costs.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

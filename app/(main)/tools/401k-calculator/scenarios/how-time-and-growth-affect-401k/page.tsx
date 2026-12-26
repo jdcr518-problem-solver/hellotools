@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/401k-calculator/scenarios/how-time-and-growth-affect-401k';
 
 export const metadata: Metadata = {
-  title: 'How Time and Investment Growth Affect Your 401(k) — HelloTools',
+  title: 'How Time & Growth Affect Your 401(k) Balance',
   description:
     'Examine how compound interest accelerates over 20 to 40 years, why starting 10 years earlier doubles your nest egg, and compare results across return rates.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Time and Investment Growth Affect Your 401(k)',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Time & Growth Affect Your 401(k) Balance',
+    description:
+      'Examine how compound interest accelerates over 20 to 40 years, why starting 10 years earlier doubles your nest egg, and compare results across return rates.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

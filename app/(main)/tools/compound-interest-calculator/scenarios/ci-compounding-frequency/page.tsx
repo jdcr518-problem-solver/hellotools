@@ -6,9 +6,10 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/compound-interest-calculator/scenarios/ci-compounding-frequency';
 
 export const metadata: Metadata = {
-  title: 'How Compounding Frequency Affects Your Final Balance',
+  title: 'How Compounding Frequency Affects Growth',
   description:
-    'Compare the final balance of $5,000 at 8% for 15 years when compounded annually, quarterly, monthly, and daily. Explains the difference between nominal rate and effective annual rate (EAR) with a worked numerical example.',
+    
+    "Compare $5,000 at 8% for 15 years compounded annually, quarterly, monthly, and daily, plus how nominal rate differs from effective annual rate.",
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +28,13 @@ export const metadata: Metadata = {
         alt: 'Compounding frequency comparison',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Compounding Frequency Affects Growth',
+    description:
+      'Compare $5,000 at 8% for 15 years compounded annually, quarterly, monthly, and daily, plus how nominal rate differs from effective annual rate.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

@@ -33,11 +33,11 @@
       ],
       "relatedSlugs": [
         "compound-interest-calculator",
-        "simple-interest-calculator",
+        "amortization-calculator",
         "mortgage-calculator",
         "salary-calculator"
       ],
-      "seoTitle": "EMI Calculator - Free Online EMI Calculator | HelloTools",
+      "seoTitle": "EMI Calculator - Monthly Loan Payments",
       "seoDescription": "Calculate your monthly loan payments instantly. Enter principal, interest rate, and tenure. Free emi calculator — no signup, no download required. Get instan...",
       "seoHowToUse": "Follow these steps to use the EMI Calculator:\n1. Enter the principal loan amount you wish to borrow in the principal input field.\n2. Specify the annual interest rate offered by your lender in the percentage field.\n3. Input the loan tenure in either years or months, depending on your repayment scheme.\n4. View the calculated monthly EMI amount, total interest payable, and total amount payable.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator uses the reducing balance method to calculate equal installments by dividing annual rates by twelve and compounding them over the monthly repayment terms.",
@@ -99,12 +99,12 @@
         }
       ],
       "relatedSlugs": [
-        "simple-interest-calculator",
+        "inflation-calculator",
         "emi-calculator",
         "retirement-calculator",
         "salary-calculator"
       ],
-      "seoTitle": "Compound Interest Calculator - Free Online Compound Interest Calculator | HelloTools",
+      "seoTitle": "Compound Interest Calculator & Growth Chart",
       "seoDescription": "Calculate your compound interest earnings instantly. Enter principal, rate, time, and frequency. Free compound interest calculator — no signup, no download r...",
       "seoHowToUse": "Follow these steps to use the Compound Interest Calculator:\n1. Enter the initial principal amount or starting balance of your investment account.\n2. Provide the annual interest rate percentage that your asset yields over time.\n3. Specify the investment period in years to estimate long-term compound growth.\n4. Choose the compounding frequency, such as monthly, quarterly, or annually, to see compound results.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator applies the compound interest formula, raising the sum of one plus the periodic rate to the power of total periods, to compute accumulated returns.",
@@ -171,7 +171,7 @@
         "discount-calculator",
         "tip-calculator"
       ],
-      "seoTitle": "Simple Interest Calculator - Free Online Simple Interest Calculator | HelloTools",
+      "seoTitle": "Simple Interest Calculator - Principal & Rate",
       "seoDescription": "Calculate your simple interest yields instantly. Enter principal sum, rate, and time. Free simple interest calculator — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Simple Interest Calculator:\n1. Enter the principal amount of the loan or initial deposit in the currency field.\n2. Input the annual flat interest rate percentage to be applied to the principal.\n3. Specify the time duration of the loan or deposit in days, months, or years.\n4. Read the total simple interest accrued and the final cumulative account balance.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator multiplies the principal balance by the annual rate and the time duration, showing linear growth without compounding the interest.",
@@ -234,11 +234,11 @@
       ],
       "relatedSlugs": [
         "emi-calculator",
-        "compound-interest-calculator",
+        "apr-calculator",
         "salary-calculator",
         "tax-calculator"
       ],
-      "seoTitle": "Mortgage Calculator - Free Online Mortgage Calculator | HelloTools",
+      "seoTitle": "Mortgage Calculator - Monthly Home Payments",
       "seoDescription": "Calculate your monthly mortgage costs instantly. Enter home value, down payment, and mortgage rate. Free mortgage calculator — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Mortgage Calculator:\n1. Input the purchase price or value of the home you intend to buy.\n2. Enter your down payment in either currency amount or percentage of home value.\n3. Input the annual mortgage interest rate and select the amortization period in years.\n4. Review the monthly principal and interest, plus optional taxes, insurance, and PMI.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator evaluates the amortization schedule by calculating monthly mortgage installments based on loan principal, interest rates, and loan tenure.",
@@ -305,7 +305,7 @@
         "retirement-calculator",
         "emi-calculator"
       ],
-      "seoTitle": "Salary Calculator - Free Online Salary Calculator | HelloTools",
+      "seoTitle": "Salary Calculator - Hourly to Annual Pay",
       "seoDescription": "Calculate your salary conversions instantly. Enter hourly wage or annual earnings. Free salary calculator — no signup, no download required. Get instant sala...",
       "seoHowToUse": "Follow these steps to use the Salary Calculator:\n1. Enter your wage amount in the input field based on your current payment structure.\n2. Select the time period corresponding to the wage entered, such as hourly or weekly.\n3. Specify the average working hours per week to customize conversions accurately.\n4. Analyze the corresponding breakdown of hourly, weekly, bi-weekly, monthly, and annual gross earnings.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator converts input earnings to an annualized gross baseline and then distributes the sum proportionally across all standard payment frequencies.",
@@ -369,10 +369,10 @@
       "relatedSlugs": [
         "salary-calculator",
         "retirement-calculator",
-        "discount-calculator",
+        "freelancer-tax-calculator",
         "mortgage-calculator"
       ],
-      "seoTitle": "Tax Calculator - Free Online Tax Calculator | HelloTools",
+      "seoTitle": "Income Tax Calculator - Bracket Estimator",
       "seoDescription": "Calculate your income tax liabilities instantly. Enter gross annual income and deductions. Free tax calculator — no signup, no download required. Get instant...",
       "seoHowToUse": "Follow these steps to use the Tax Calculator:\n1. Enter your total gross annual income or taxable salary in the principal input field.\n2. Input any standard or itemized deductions to lower your overall taxable income base.\n3. Review the progressive tax brackets applied to your income level based on standard filing.\n4. Examine the total tax owed, effective tax rate percentage, and final take-home salary.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator routes your taxable income through progressive brackets, applying the corresponding marginal rate to each segment to compute total tax.",
@@ -439,7 +439,7 @@
         "simple-interest-calculator",
         "salary-calculator"
       ],
-      "seoTitle": "Discount Calculator - Free Online Discount Calculator | HelloTools",
+      "seoTitle": "Discount Calculator - Sale Price & Savings",
       "seoDescription": "Calculate your shopping discounts instantly. Enter original price, discount percent, and tax rate. Free discount calculator — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Discount Calculator:\n1. Enter the original retail price of the item before any discount or tax.\n2. Specify the percentage discount offered on the product tag in the input box.\n3. Input the local sales tax percentage if you wish to calculate final checkout costs.\n4. Review the total savings, discounted net price, and final tax-adjusted total price.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator subtracts the discount fraction from the original price and applies the sales tax percentage to the remaining discounted subtotal.",
@@ -506,7 +506,7 @@
         "simple-interest-calculator",
         "currency-converter"
       ],
-      "seoTitle": "Tip Calculator - Free Online Tip Calculator | HelloTools",
+      "seoTitle": "Tip Calculator - Split Bills & Gratuity",
       "seoDescription": "Calculate your restaurant bill splits instantly. Enter bill total, tip rate, and guest count. Free tip calculator — no signup, no download required. Get inst...",
       "seoHowToUse": "Follow these steps to use the Tip Calculator:\n1. Enter the total bill subtotal from your restaurant receipt in the input field.\n2. Specify the gratuity or tip percentage you wish to leave for the staff.\n3. Input the total number of guests sharing the bill to split the cost evenly.\n4. Review the calculated tip amount, total bill with tip, and individual payment shares.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator multiplies the bill subtotal by the tip rate to find gratuity, adds it to the bill, and divides by the guest count.",
@@ -571,9 +571,9 @@
         "compound-interest-calculator",
         "salary-calculator",
         "tax-calculator",
-        "mortgage-calculator"
+        "401k-calculator"
       ],
-      "seoTitle": "Retirement Calculator - Free Online Retirement Calculator | HelloTools",
+      "seoTitle": "Retirement Calculator - Nest Egg Projection",
       "seoDescription": "Calculate your retirement nest eggs instantly. Enter current age, target age, savings, and contributions. Free retirement calculator — no signup, no download...",
       "seoHowToUse": "Follow these steps to use the Retirement Calculator:\n1. Enter your current age and your desired target retirement age in the fields.\n2. Input your current savings balance along with your recurring monthly contributions.\n3. Specify the expected annual rate of return on your investment portfolio.\n4. Analyze the projected retirement nest egg value, cumulative contributions, and compound earnings.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator accumulates savings using a monthly compounding investment formula, adding contributions at the end of each period to project future value.",
@@ -640,7 +640,7 @@
         "tip-calculator",
         "emi-calculator"
       ],
-      "seoTitle": "Currency Converter - Free Online Currency Converter | HelloTools",
+      "seoTitle": "Currency Converter - Live Exchange Rates",
       "seoDescription": "Calculate your currency exchanges instantly. Enter source currency, target currency, and amount. Free currency converter — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Currency Converter:\n1. Select the source currency you currently hold from the dropdown menu.\n2. Enter the monetary amount you wish to convert in the numeric input box.\n3. Select the target currency you wish to receive from the second dropdown.\n4. View the converted exchange amount calculated based on standard reference rates.\n\nEnter the value and select the units to convert. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The tool converts the input amount to a USD base value and multiplies it by the exchange rate coefficient of the target currency.",
@@ -705,9 +705,9 @@
         "fraction-calculator",
         "scientific-calculator",
         "discount-calculator",
-        "average-calculator"
+        "number-to-words-converter"
       ],
-      "seoTitle": "Percentage Calculator - Free Online Percentage Calculator | HelloTools",
+      "seoTitle": "Percentage Calculator - Increase & Change",
       "seoDescription": "Calculate your percentage calculations instantly. Enter values, parts, wholes, or change rates. Free percentage calculator — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Percentage Calculator:\n1. Choose the appropriate sub-tool for finding percent, percentage change, or ratios.\n2. Input the values representing the part and the whole into their fields.\n3. If evaluating growth, enter the original and final values for percent change.\n4. Read the calculated percentage value, increase/decrease percentage, or ratio output.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator performs basic division of parts by wholes multiplied by 100, or solves algebraic percent equations for the target variables.",
@@ -774,7 +774,7 @@
         "pregnancy-calculator",
         "running-pace-calculator"
       ],
-      "seoTitle": "Age Calculator - Free Online Age Calculator | HelloTools",
+      "seoTitle": "Age Calculator - Exact Years, Months & Days",
       "seoDescription": "Calculate your exact calendar age instantly. Enter date of birth and target date. Free age calculator — no signup, no download required. Get instant exact ca...",
       "seoHowToUse": "Follow these steps to use the Age Calculator:\n1. Select your month, day, and year of birth from the calendar dropdowns.\n2. Specify the target calculation date (defaults to today’s date in the browser).\n3. Press the calculate trigger to process the date differences in our engine.\n4. Analyze your exact age displayed in years, months, weeks, days, and hours.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator computes the chronological difference between two calendar dates, adjusting dynamically for leap years and variable month counts.",
@@ -841,7 +841,7 @@
         "pregnancy-calculator",
         "sleep-cycle-calculator"
       ],
-      "seoTitle": "Date Difference Calculator - Free Online Date Difference Calculator | HelloTools",
+      "seoTitle": "Date Difference Calculator - Days Between",
       "seoDescription": "Calculate your days between dates instantly. Enter start date and end date. Free date difference calculator — no signup, no download required. Get instant da...",
       "seoHowToUse": "Follow these steps to use the Date Difference Calculator:\n1. Select the starting date of your target period from the calendar widget.\n2. Select the ending date of the period in the second calendar field.\n3. Choose whether to include the end date in the calculations (adds 1 day).\n4. Review the total days, weeks, months, or years elapsed between dates.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator converts both inputs to UTC timestamps and calculates the absolute millisecond difference, dividing it by the daily conversion constant.",
@@ -908,7 +908,7 @@
         "running-pace-calculator",
         "sleep-cycle-calculator"
       ],
-      "seoTitle": "Time Calculator - Free Online Time Calculator | HelloTools",
+      "seoTitle": "Time Calculator - Add & Subtract Duration",
       "seoDescription": "Calculate your time additions instantly. Enter hours, minutes, seconds, and actions. Free time calculator — no signup, no download required. Get instant time...",
       "seoHowToUse": "Follow these steps to use the Time Calculator:\n1. Input the hours, minutes, and seconds for your first time duration value.\n2. Choose the operation you wish to perform (addition or subtraction).\n3. Input the hours, minutes, and seconds for your second time duration value.\n4. Review the total accumulated time formatted in standard time units.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator converts all inputs to cumulative seconds, performs the selected arithmetic operation, and formats the result back to hours, minutes, and seconds.",
@@ -975,7 +975,7 @@
         "square-root-calculator",
         "average-calculator"
       ],
-      "seoTitle": "Scientific Calculator - Free Online Scientific Calculator | HelloTools",
+      "seoTitle": "Scientific Calculator - Trig, Log & Powers",
       "seoDescription": "Calculate your algebraic equations instantly. Enter mathematical operations and expressions. Free scientific calculator — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Scientific Calculator:\n1. Input numbers and operators using your keyboard or the on-screen calculator keys.\n2. Utilize scientific functions such as sine, cosine, tangent, log, or exponent keys.\n3. Verify the written mathematical expression in the active calculator formula display.\n4. Press the equals button to evaluate the expression and print the output.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator evaluates standard mathematical expressions client-side using JavaScript’s parser and Math module, respecting parenthetical precedence order.",
@@ -1042,7 +1042,7 @@
         "square-root-calculator",
         "average-calculator"
       ],
-      "seoTitle": "Fraction Calculator - Free Online Fraction Calculator | HelloTools",
+      "seoTitle": "Fraction Calculator - Add, Multiply & Reduce",
       "seoDescription": "Calculate your fraction operations instantly. Enter numerators, denominators, and operators. Free fraction calculator — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Fraction Calculator:\n1. Input the numerator and denominator values for your first fraction.\n2. Select the arithmetic operator (addition, subtraction, multiplication, division) from the menu.\n3. Input the numerator and denominator values for the second fraction.\n4. Analyze the resulting fraction, simplified form, and decimal equivalent value.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator calculates the common denominator to perform the arithmetic and uses the greatest common divisor to simplify the result.",
@@ -1107,9 +1107,9 @@
         "percentage-calculator",
         "scientific-calculator",
         "square-root-calculator",
-        "random-number-generator"
+        "standard-deviation-calculator"
       ],
-      "seoTitle": "Average Calculator - Free Online Average Calculator | HelloTools",
+      "seoTitle": "Average Calculator - Mean, Median & Mode",
       "seoDescription": "Calculate your mean and stats instantly. Enter comma-separated list of numbers. Free average calculator — no signup, no download required. Get instant mean a...",
       "seoHowToUse": "Follow these steps to use the Average Calculator:\n1. Enter your list of numbers into the large text area input field.\n2. Ensure all numbers are separated using commas or standard whitespaces.\n3. Review the calculated mathematical average (mean) displayed in the output.\n4. Analyze the statistical median, mode, range, and standard deviation results.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator sums all parsed array numbers, divides by the total count to find the mean, sorts to find the median, and evaluates frequency for the mode.",
@@ -1176,7 +1176,7 @@
         "percentage-calculator",
         "average-calculator"
       ],
-      "seoTitle": "Square Root Calculator - Free Online Square Root Calculator | HelloTools",
+      "seoTitle": "Square Root Calculator - Exact & Decimal",
       "seoDescription": "Calculate your radical calculations instantly. Enter base number and root degree. Free square root calculator — no signup, no download required. Get instant ...",
       "seoHowToUse": "Follow these steps to use the Square Root Calculator:\n1. Enter the base number of which you want to find the root in the input field.\n2. Select the root degree, such as square root (2) or cube root (3).\n3. If desired, specify a custom root degree for advanced algebraic evaluations.\n4. Review the calculated root value and perfect square classification status.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator computes the exponential power of the base raised to the reciprocal of the root degree using standard floating-point functions.",
@@ -1240,10 +1240,10 @@
       "relatedSlugs": [
         "uuid-generator",
         "password-generator",
-        "average-calculator",
+        "dice-roller",
         "scientific-calculator"
       ],
-      "seoTitle": "Random Number Generator - Free Online Random Number Generator | HelloTools",
+      "seoTitle": "Random Number Generator - Custom Range",
       "seoDescription": "Calculate your random number lists instantly. Enter minimum bound, maximum bound, and count. Free random number generator — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Random Number Generator:\n1. Input the minimum and maximum boundaries of your desired number range.\n2. Specify how many random numbers you wish to generate in a single sequence.\n3. Toggle the duplicate setting to allow or restrict repeating numbers in lists.\n4. Click the generate button to view your custom list of random integers.\n\nChoose your preferences and generate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The tool utilizes the browser’s pseudo-random number generator, scaling decimal inputs to the integer range between the specified boundaries.",
@@ -1310,7 +1310,7 @@
         "scientific-calculator",
         "uuid-generator"
       ],
-      "seoTitle": "Number to Words Converter - Free Online Number to Words Converter | HelloTools",
+      "seoTitle": "Number to Words Converter - Checks & Spelling",
       "seoDescription": "Calculate your number spellings instantly. Enter integer or decimal digits. Free number to words converter — no signup, no download required. Get instant num...",
       "seoHowToUse": "Follow these steps to use the Number to Words Converter:\n1. Enter the numeric digits or integer values in the primary input field.\n2. If writing checks, include decimal cents to format the output as currency.\n3. Observe the English word translation generated automatically as you type.\n4. Copy the spelled-out text description for checks, invoices, or educational writing.\n\nEnter the value and select the units to convert. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The tool breaks down digits into groups of thousands, matching each cluster to unit, tens, and hundreds dictionaries to compile the spelled description.",
@@ -1375,9 +1375,9 @@
         "character-counter",
         "case-converter",
         "word-frequency-counter",
-        "readability-checker"
+        "lorem-ipsum-generator"
       ],
-      "seoTitle": "Word Counter - Free Online Word Counter | HelloTools",
+      "seoTitle": "Word Counter - Words, Sentences & Read Time",
       "seoDescription": "Calculate your word length checks instantly. Enter raw text paragraph inputs. Free word counter — no signup, no download required. Get instant word length ch...",
       "seoHowToUse": "Follow these steps to use the Word Counter:\n1. Type or paste your text document into the main text area container.\n2. Review the real-time word count and character count displays.\n3. Observe additional metrics like sentence counts and paragraph totals.\n4. Check the estimated reading time value to gauge target audience engagement.\n\nPaste or type your text to process it instantly. This tool processes your entered text locally in your browser.",
       "seoHowItWorks": "The tool splits the text content using regular expression patterns at whitespace and word boundaries to count words, sentences, and letters.",
@@ -1444,7 +1444,7 @@
         "whitespace-remover",
         "word-frequency-counter"
       ],
-      "seoTitle": "Character Counter - Free Online Character Counter | HelloTools",
+      "seoTitle": "Character Counter - Letters, Spaces & Limits",
       "seoDescription": "Calculate your character limit checks instantly. Enter text area string inputs. Free character counter — no signup, no download required. Get instant charact...",
       "seoHowToUse": "Follow these steps to use the Character Counter:\n1. Paste or type the text you want to measure inside the editor workspace.\n2. Check the total character count including spaces for social media guidelines.\n3. Check the character count excluding spaces to measure raw string length.\n4. Observe the line count and byte size values for programming data inputs.\n\nPaste or type your text to process it instantly. This tool processes your entered text locally in your browser.",
       "seoHowItWorks": "The tool measures the length property of the text string directly in Javascript, filtering out whitespace characters to get spaces-excluded statistics.",
@@ -1511,7 +1511,7 @@
         "whitespace-remover",
         "text-reverser"
       ],
-      "seoTitle": "Case Converter - Free Online Case Converter | HelloTools",
+      "seoTitle": "Case Converter - Upper, Lower & Title Case",
       "seoDescription": "Calculate your text case changes instantly. Enter input text strings and conversion options. Free case converter — no signup, no download required. Get insta...",
       "seoHowToUse": "Follow these steps to use the Case Converter:\n1. Paste your formatted or unformatted text into the case converter block.\n2. Select the target casing format button (e.g. UPPERCASE, lowercase).\n3. Choose sentence case or title case to instantly clean paragraph headlines.\n4. Copy the converted text results directly from the output window.\n\nPaste or type your text to process it instantly. This tool processes your entered text locally in your browser.",
       "seoHowItWorks": "The tool transforms strings using letter-case replacement routines, applying capitalizations based on word boundaries or sentence-ending periods.",
@@ -1578,7 +1578,7 @@
         "palindrome-checker",
         "text-sorter"
       ],
-      "seoTitle": "Text Reverser - Free Online Text Reverser | HelloTools",
+      "seoTitle": "Text Reverser - Flip Words & Characters",
       "seoDescription": "Calculate your text reversals instantly. Enter text strings and reversal modes. Free text reverser — no signup, no download required. Get instant text revers...",
       "seoHowToUse": "Follow these steps to use the Text Reverser:\n1. Input the text you want to reverse inside the primary text box.\n2. Select whether to reverse the letter sequence or the word order.\n3. Alternatively, select the line reverser to flip lists upside down.\n4. Copy the reversed text outputs for puzzles, codes, or formatting.\n\nPaste or type your text to process it instantly. This tool processes your entered text locally in your browser.",
       "seoHowItWorks": "The tool splits characters or words into array segments, applies array reversal functions, and joins the elements back into a single string.",
@@ -1645,7 +1645,7 @@
         "word-counter",
         "base64-converter"
       ],
-      "seoTitle": "Remove Duplicate Lines - Free Online Remove Duplicate Lines | HelloTools",
+      "seoTitle": "Remove Duplicate Lines - Deduplicate Lists",
       "seoDescription": "Calculate your list deduplications instantly. Enter lists of text lines. Free remove duplicate lines — no signup, no download required. Get instant list dedu...",
       "seoHowToUse": "Follow these steps to use the Remove Duplicate Lines:\n1. Paste your list or log document (one item per line) into the editor.\n2. Configure settings to ignore trailing spaces or empty lines.\n3. Click the deduplicate trigger to clear repeating list elements.\n4. Review the clean list of unique lines and the duplicate count statistics.\n\nPaste or type your text to process it instantly. This tool processes your entered text locally in your browser.",
       "seoHowItWorks": "The tool splits the text input into an array of lines, passes the array through a unique JavaScript Set object, and recombines the lines.",
@@ -1712,7 +1712,7 @@
         "word-counter",
         "base64-converter"
       ],
-      "seoTitle": "Text Sorter - Free Online Text Sorter | HelloTools",
+      "seoTitle": "Text Sorter - Alphabetize Lines & Lists",
       "seoDescription": "Calculate your list sorting calculations instantly. Enter list text lines and sorting parameters. Free text sorter — no signup, no download required. Get ins...",
       "seoHowToUse": "Follow these steps to use the Text Sorter:\n1. Paste your list of items or text values, one per line, into the input box.\n2. Select whether to sort alphabetically (A-Z) or in reverse (Z-A).\n3. Toggle optional numeric sorting or sort items by line length.\n4. Copy the sorted list output to format inventories or names.\n\nPaste or type your text to process it instantly. This tool processes your entered text locally in your browser.",
       "seoHowItWorks": "The tool parses text into an array of lines, applies sorting comparison functions (alphabetical or float-based numeric), and outputs the joined lines.",
@@ -1779,7 +1779,7 @@
         "text-sorter",
         "word-counter"
       ],
-      "seoTitle": "Whitespace Remover - Free Online Whitespace Remover | HelloTools",
+      "seoTitle": "Whitespace Remover - Strip Extra Spaces",
       "seoDescription": "Calculate your text spacing cleanups instantly. Enter raw text block inputs. Free whitespace remover — no signup, no download required. Get instant text spac...",
       "seoHowToUse": "Follow these steps to use the Whitespace Remover:\n1. Type or paste your spacing-heavy text inside the editor window.\n2. Choose to remove extra double spaces, tabs, or blank newlines.\n3. Select whether to trim leading and trailing spaces at the margins.\n4. Copy the clean text from the results field for tidy documents.\n\nPaste or type your text to process it instantly. This tool processes your entered text locally in your browser.",
       "seoHowItWorks": "The tool applies regular expressions to replace multiple consecutive spaces with a single space, stripping blank margins or tabs based on configs.",
@@ -1846,7 +1846,7 @@
         "readability-checker",
         "case-converter"
       ],
-      "seoTitle": "Word Frequency Counter - Free Online Word Frequency Counter | HelloTools",
+      "seoTitle": "Word Frequency Counter - Keyword Density",
       "seoDescription": "Calculate your keyword density analysis instantly. Enter text documents and word settings. Free word frequency counter — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Word Frequency Counter:\n1. Paste your English or alphanumeric text into the input area.\n2. The tool extracts alphanumeric words using standard word-boundary matching and tabulates occurrence counts.\n3. Analyze the generated frequency table listing words by count.\n4. Review keyword density percentages based on total matched words in the passage.\n\nPaste or type your text to process it instantly. This tool processes your entered text locally in your browser.",
       "seoHowItWorks": "The tool converts text to lowercase, extracts alphanumeric words and contraction tokens using word-boundary regular expressions, tallies occurrences in a frequency map, and computes density percentages relative to total parsed words.",
@@ -1913,7 +1913,7 @@
         "case-converter",
         "readability-checker"
       ],
-      "seoTitle": "Palindrome Checker - Free Online Palindrome Checker | HelloTools",
+      "seoTitle": "Palindrome Checker - Words & Phrases",
       "seoDescription": "Calculate your palindrome verifications instantly. Enter word or sentence strings. Free palindrome checker — no signup, no download required. Get instant pal...",
       "seoHowToUse": "Follow these steps to use the Palindrome Checker:\n1. Enter the word, phrase, or sentence you want to test in the text box.\n2. Observe the real-time palindrome classification indicator.\n3. Check the cleaned letter view showing the letters evaluated by the engine.\n4. Test complex sentences that read the same backward and forward.\n\nPaste or type your text to process it instantly. This tool processes your entered text locally in your browser.",
       "seoHowItWorks": "The tool strips non-alphanumeric characters and spacing, converts to lowercase, reverses the characters, and checks equality with the original.",
@@ -1980,7 +1980,7 @@
         "character-counter",
         "palindrome-checker"
       ],
-      "seoTitle": "Readability Checker - Free Online Readability Checker | HelloTools",
+      "seoTitle": "Readability Checker - Flesch-Kincaid Score",
       "seoDescription": "Calculate your readability grade checks instantly. Enter raw copy or draft paragraphs. Free readability checker — no signup, no download required. Get instan...",
       "seoHowToUse": "Follow these steps to use the Readability Checker:\n1. Paste your content drafts, essays, or blog posts in the input panel.\n2. Verify that your text has at least one complete sentence to check.\n3. Analyze the Flesch Reading Ease score output scale (0 to 100).\n4. Check the equivalent school grade level required to read your text.\n\nPaste or type your text to process it instantly. This tool processes your entered text locally in your browser.",
       "seoHowItWorks": "The tool evaluates readability using the Flesch-Kincaid index, computing average sentence length and syllable count ratios to grade complexity.",
@@ -2047,7 +2047,7 @@
         "ideal-weight-calculator",
         "macro-calculator"
       ],
-      "seoTitle": "BMI Calculator - Free Online BMI Calculator | HelloTools",
+      "seoTitle": "BMI Calculator - Body Mass Index & Range",
       "seoDescription": "Calculate your body mass index stats instantly. Enter weight, height, and unit systems. Free bmi calculator — no signup, no download required. Get instant bo...",
       "seoHowToUse": "Follow these steps to use the BMI Calculator:\n1. Select your preferred measurement system: Metric or Imperial.\n2. Enter your weight in kilograms or pounds in the weight input.\n3. Input your height in centimeters or feet/inches in the height field.\n4. Read your calculated BMI score, category, and healthy weight ranges.\n\nEnter your measurements to calculate the estimate. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator divides weight in kilograms by height in meters squared, or applies the imperial scaling factor of 703 to height-weight ratios.",
@@ -2128,9 +2128,9 @@
         "bmi-calculator",
         "body-fat-calculator",
         "macro-calculator",
-        "ideal-weight-calculator"
+        "bmr-calculator"
       ],
-      "seoTitle": "TDEE Calorie Calculator - Free Online TDEE Calorie Calculator | HelloTools",
+      "seoTitle": "TDEE Calorie Calculator - Daily Energy Needs",
       "seoDescription": "Calculate your daily calorie budgets instantly. Enter age, weight, height, and activity level. Free tdee calorie calculator — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the TDEE Calorie Calculator:\n1. Enter your age, select your gender, and input weight and height.\n2. Select your weekly physical activity level from the dropdown choices.\n3. Review your Basal Metabolic Rate (BMR) for baseline calories.\n4. Analyze your Total Daily Energy Expenditure (TDEE) for fitness targets.\n\nEnter your measurements to calculate the estimate. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator estimates BMR using the Mifflin-St Jeor equation and applies physical activity coefficients to determine daily calorie expenditure.",
@@ -2213,7 +2213,7 @@
         "ideal-weight-calculator",
         "macro-calculator"
       ],
-      "seoTitle": "Body Fat Calculator - Free Online Body Fat Calculator | HelloTools",
+      "seoTitle": "Body Fat Calculator - US Navy Method",
       "seoDescription": "Calculate your body fat calculations instantly. Enter gender, height, neck, and waist dimensions. Free body fat calculator — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Body Fat Calculator:\n1. Select your gender and enter your height in centimeters or inches.\n2. Measure your neck circumference and input the value in the field.\n3. Input your waist circumference (and hips for females) measured at standard boundaries.\n4. Review your body fat percentage, fat mass, and lean body mass.\n\nEnter your measurements to calculate the estimate. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator uses log-based ratios of waist, neck, hip, and height parameters conforming to the standard US Navy body fat estimation equations.",
@@ -2280,7 +2280,7 @@
         "date-difference-calculator",
         "water-intake-calculator"
       ],
-      "seoTitle": "Pregnancy Due Date Calculator - Free Online Pregnancy Due Date Calculator | HelloTools",
+      "seoTitle": "Pregnancy Due Date Calculator & Timeline",
       "seoDescription": "Calculate your pregnancy timeline projects instantly. Enter last menstrual period date and cycle days. Free pregnancy due date calculator — no signup, no dow...",
       "seoHowToUse": "Follow these steps to use the Pregnancy Due Date Calculator:\n1. Select the first day of your last menstrual period (LMP) in the date widget.\n2. Input your average menstrual cycle length (defaults to 28 days).\n3. Click calculate to project your estimated date of delivery.\n4. Analyze the baby due date, conception timeline, and current pregnancy week.\n\nEnter your measurements to calculate the estimate. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator calculates delivery dates using Naegele’s Rule, adding exactly 280 days (40 weeks) to the last period start date.",
@@ -2347,7 +2347,7 @@
         "age-calculator",
         "water-intake-calculator"
       ],
-      "seoTitle": "Ovulation Calculator - Free Online Ovulation Calculator | HelloTools",
+      "seoTitle": "Ovulation Calculator - Fertile Window Tracker",
       "seoDescription": "Calculate your fertile window timelines instantly. Enter last period start date and cycle duration. Free ovulation calculator — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Ovulation Calculator:\n1. Select the start date of your last menstrual period from the calendar.\n2. Provide your average cycle length in days (ranging from 21 to 35).\n3. Press calculate to project your cycle fertile window dates.\n4. Examine your peak ovulation day and the fertile window timeline.\n\nEnter your measurements to calculate the estimate. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator subtracts 14 days from the next expected period start to find ovulation, marking a 6-day fertile window preceding ovulation.",
@@ -2414,7 +2414,7 @@
         "pregnancy-calculator",
         "sleep-cycle-calculator"
       ],
-      "seoTitle": "Water Intake Calculator - Free Online Water Intake Calculator | HelloTools",
+      "seoTitle": "Water Intake Calculator - Daily Hydration",
       "seoDescription": "Calculate your daily hydration targets instantly. Enter body weight and daily exercise time. Free water intake calculator — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Water Intake Calculator:\n1. Enter your body weight in kilograms or pounds in the weight box.\n2. Input the duration of your daily physical exercise in minutes.\n3. Observe the daily baseline water volume target generated by the tool.\n4. Review hydration requirements in ounces, liters, and standard cups.\n\nEnter your measurements to calculate the estimate. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator takes half your weight in ounces as a baseline, adding 12 ounces of water for every 30 minutes of physical exercise.",
@@ -2481,7 +2481,7 @@
         "body-fat-calculator",
         "macro-calculator"
       ],
-      "seoTitle": "Ideal Weight Calculator - Free Online Ideal Weight Calculator | HelloTools",
+      "seoTitle": "Ideal Weight Calculator - Healthy Body Range",
       "seoDescription": "Calculate your ideal weight estimations instantly. Enter gender, height, and formula comparison. Free ideal weight calculator — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Ideal Weight Calculator:\n1. Select your gender in the primary option selectors.\n2. Enter your height in centimeters or standard feet and inches.\n3. Check the ideal weight results printed in the output display.\n4. Compare ideal weight scores from Devine, Robinson, Miller, and Hamwi equations.\n\nEnter your measurements to calculate the estimate. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator evaluates ideal weight by applying height-based constants (e.g. Devine assigns 50kg for men at 5ft plus 2.3kg per extra inch).",
@@ -2545,10 +2545,10 @@
       "relatedSlugs": [
         "calorie-calculator",
         "bmi-calculator",
-        "ideal-weight-calculator",
+        "macronutrient-splitter",
         "running-pace-calculator"
       ],
-      "seoTitle": "Macronutrient Calculator - Free Online Macronutrient Calculator | HelloTools",
+      "seoTitle": "Macro Calculator - Protein, Carbs & Fats",
       "seoDescription": "Calculate your macro splits instantly. Enter daily calories, weight goals, and diet types. Free macronutrient calculator — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Macronutrient Calculator:\n1. Enter your daily target calorie budget in the input box.\n2. Choose your preferred diet macro split (e.g. keto, low carb, balanced).\n3. If desired, adjust specific custom macronutrient ratios in the fields.\n4. Examine the grams of protein, carbohydrates, and fats required daily.\n\nEnter your measurements to calculate the estimate. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator distributes target calories by ratio percentages, converting protein/carbs at 4 calories/gram and fats at 9 calories/gram.",
@@ -2615,7 +2615,7 @@
         "calorie-calculator",
         "time-calculator"
       ],
-      "seoTitle": "Running Pace Calculator - Free Online Running Pace Calculator | HelloTools",
+      "seoTitle": "Running Pace Calculator - Split & Finish Time",
       "seoDescription": "Calculate your running pace calculations instantly. Enter distance, time, and pace values. Free running pace calculator — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Running Pace Calculator:\n1. Select which variable to calculate: Pace, Time, or Distance.\n2. Enter the two known values in the corresponding calculation fields.\n3. Input the target distance using standard miles or kilometer units.\n4. Review the calculated third variable along with speed and split stats.\n\nEnter your measurements to calculate the estimate. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator utilizes basic rate-time-distance formulas, converting time to seconds to perform division and formatting outputs.",
@@ -2682,7 +2682,7 @@
         "date-difference-calculator",
         "time-calculator"
       ],
-      "seoTitle": "Sleep Calculator - Free Online Sleep Calculator | HelloTools",
+      "seoTitle": "Sleep Cycle Calculator - Best Bedtime & Wake",
       "seoDescription": "Calculate your sleep cycle schedules instantly. Enter target wake time or target sleep time. Free sleep calculator — no signup, no download required. Get ins...",
       "seoHowToUse": "Follow these steps to use the Sleep Calculator:\n1. Select whether to calculate wake times or bedtimes.\n2. Input the specific time you plan to sleep or need to wake up.\n3. Review the lists of optimal sleep cycles generated in the output.\n4. Select a time to fall asleep to wake up refreshed at cycle boundaries.\n\nEnter your measurements to calculate the estimate. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The calculator counts backward or forward in 90-minute sleep cycle intervals, adding 15 minutes average time required to fall asleep.",
@@ -2749,7 +2749,7 @@
         "base64-converter",
         "binary-converter"
       ],
-      "seoTitle": "Password Generator - Free Online Password Generator | HelloTools",
+      "seoTitle": "Password Generator - Strong & Random Keys",
       "seoDescription": "Calculate your secure random passwords instantly. Enter length and character set switches. Free password generator — no signup, no download required. Get ins...",
       "seoHowToUse": "Follow these steps to use the Password Generator:\n1. Adjust the password length slider to your desired character count.\n2. Toggle checkboxes for uppercase, lowercase, numbers, and symbols.\n3. Press the generate key to create a secure password string.\n4. Copy the random password output to secure your online profiles.\n\nChoose your preferences and generate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The tool selects indices from selected character pools using client-side cryptographic random number generator arrays to block predictability.",
@@ -2816,7 +2816,7 @@
         "base64-converter",
         "binary-converter"
       ],
-      "seoTitle": "Password Strength Checker - Free Online Password Strength Checker | HelloTools",
+      "seoTitle": "Password Strength Checker - Entropy Score",
       "seoDescription": "Calculate your password security checks instantly. Enter password character strings. Free password strength checker — no signup, no download required.",
       "seoHowToUse": "Follow these steps to use the Password Strength Checker:\n1. Type or paste your password string into the inspection box.\n2. Observe the real-time security score and strength color indicator.\n3. Check the calculation of password entropy bits displayed below.\n4. Review the estimated time required for computers to crack the code.\n\nEnter your values to calculate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The tool calculates password entropy by assessing length and character pool options, checking values against common weak patterns.",
@@ -2883,7 +2883,7 @@
         "binary-converter",
         "percentage-calculator"
       ],
-      "seoTitle": "Unit Converter - Free Online Unit Converter | HelloTools",
+      "seoTitle": "Unit Converter - Length, Weight & Temp",
       "seoDescription": "Calculate your unit conversions instantly. Enter category, inputs, and target units. Free unit converter — no signup, no download required. Get instant unit ...",
       "seoHowToUse": "Follow these steps to use the Unit Converter:\n1. Choose the conversion category (length, weight, temperature, speed).\n2. Input the numeric value you wish to convert in the source field.\n3. Select the current unit and the desired target unit from the menus.\n4. Read the converted unit value printed instantly in the results.\n\nEnter the value and select the units to convert. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The tool multiplies the input value by established scientific ratios relative to a base unit (e.g. meter for length) to perform conversions.",
@@ -2950,7 +2950,7 @@
         "binary-converter",
         "base64-converter"
       ],
-      "seoTitle": "Color Picker & Converter - Free Online Color Picker & Converter | HelloTools",
+      "seoTitle": "Color Picker - HEX, RGB & HSL Converter",
       "seoDescription": "Calculate your color conversions instantly. Enter HEX, RGB, HSL colors or palettes. Free color picker & converter — no signup, no download required. Get inst...",
       "seoHowToUse": "Follow these steps to use the Color Picker & Converter:\n1. Select a custom color using the visual color palette panel.\n2. Alternatively, enter color code strings (HEX, RGB, or HSL) in the fields.\n3. Observe the translated color formats updated dynamically.\n4. Copy HEX or HSL codes for web designs or styling stylesheets.\n\nEnter the value and select the units to convert. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The tool executes colorspace translation matrices, mapping red, green, blue channels to hue, saturation, and lightness coordinates.",
@@ -3022,7 +3022,7 @@
       "seoExample": "For example, let's look at entering 1920 × 1080 and a target of 1280 × 720. By entering these values into the tool, you will get a confirmed proportion match at 16:9 with a scale factor of 0.67× instantly.",
       "quickAnswer": "An aspect ratio calculator determines proportional width and height dimensions for photography, video displays, and responsive web layouts, maintaining exact visual scaling without stretching or distortion.",
       "mainUseCase": "aspect ratio calculation and dimension conversion",
-      "seoTitle": "Aspect Ratio Calculator - Free Online Aspect Ratio Calculator | HelloTools",
+      "seoTitle": "Aspect Ratio Calculator - Resize & Crop",
       "seoFaqs": [
         {
           "q": "How do I find the aspect ratio of an image?",
@@ -3083,7 +3083,7 @@
         "password-strength-checker",
         "color-picker"
       ],
-      "seoTitle": "Binary to Text Converter - Free Online Binary to Text Converter | HelloTools",
+      "seoTitle": "Binary to Text Converter - ASCII & UTF-8",
       "seoDescription": "Calculate your binary translations instantly. Enter binary bytes or text characters. Free binary to text converter — no signup, no download required. Get ins...",
       "seoHowToUse": "Follow these steps to use the Binary to Text Converter:\n1. Paste binary strings (zero and one groups) in the decoder window.\n2. Read the decoded plain English text generated in the output box.\n3. Alternatively, write text in the encoder box to view binary blocks.\n4. Use spaces to separate byte blocks for readable binary arrays.\n\nPaste or type your text to process it instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The tool parses binary sequences into 8-bit byte arrays, converting binary integers to character codes and rebuilding strings.",
@@ -3150,7 +3150,7 @@
         "password-strength-checker",
         "uuid-generator"
       ],
-      "seoTitle": "Base64 Converter - Free Online Base64 Converter | HelloTools",
+      "seoTitle": "Base64 Encoder & Decoder - Text to Base64",
       "seoDescription": "Calculate your base64 translations instantly. Enter ASCII text or valid base64 strings. Free base64 converter — no signup, no download required. Get instant ...",
       "seoHowToUse": "Follow these steps to use the Base64 Converter:\n1. Paste your text string into the Base64 encoder input panel.\n2. Observe the Base64 characters generated in the output window.\n3. For decoding, paste Base64 code in the decoder field.\n4. Copy the clean decoded text string for API configurations.\n\nPaste or type your text to process it instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The tool converts binary inputs to 6-bit index characters using browser-native window.btoa and window.atob translation APIs.",
@@ -3217,7 +3217,7 @@
         "base64-converter",
         "word-counter"
       ],
-      "seoTitle": "Word to PDF Converter - Free Online Word to PDF Converter | HelloTools",
+      "seoTitle": "Word to PDF Converter - Client-Side Export",
       "seoDescription": "Calculate your document exports instantly. Enter document text and styling templates. Free word to pdf converter — no signup, no download required. Get insta...",
       "seoHowToUse": "Follow these steps to use the Word to PDF Converter:\n1. Type or edit your text document inside the rich text editor field.\n2. Configure paragraph layout, headings, and lists in the workspace.\n3. Click the export to PDF button to compile the document structure.\n4. Save the generated high-resolution PDF file to your local computer.\n\nEnter the value and select the units to convert. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The tool prepares stylesheet print layouts and triggers browser print systems to export styled text canvases to PDF files.",
@@ -3284,7 +3284,7 @@
         "password-generator",
         "word-to-pdf"
       ],
-      "seoTitle": "QR Code Generator - Free Online QR Code Generator | HelloTools",
+      "seoTitle": "QR Code Generator - Custom URL & Text QR",
       "seoDescription": "Calculate your qr code creation instantly. Enter URL, text, or configuration fields. Free qr code generator — no signup, no download required. Get instant qr...",
       "seoHowToUse": "Follow these steps to use the QR Code Generator:\n1. Enter the website URL, email, or text you want to store in the code.\n2. Adjust the sizing parameters and error correction level selectors.\n3. Verify the QR code image that generates automatically in the canvas.\n4. Save or download the generated QR code image file to your device.\n\nChoose your preferences and generate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The tool compiles the input string into a standard QR matrix grid, drawing the dots and anchors on a client-side Canvas element.",
@@ -3351,7 +3351,7 @@
         "base64-converter",
         "qr-code-generator"
       ],
-      "seoTitle": "UUID Generator - Free Online UUID Generator | HelloTools",
+      "seoTitle": "UUID Generator - Random v4 Identifiers",
       "seoDescription": "Calculate your random ID lists instantly. Enter ID count and version specifications. Free uuid generator — no signup, no download required. Get instant rando...",
       "seoHowToUse": "Follow these steps to use the UUID Generator:\n1. Specify how many UUID version 4 codes you wish to generate.\n2. Click the generate button to run the random generator engine.\n3. Analyze the list of generated universally unique identifiers.\n4. Copy the UUID lists to use in database records or testing logs.\n\nChoose your preferences and generate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "The tool generates cryptographically random numbers to fill the 128-bit RFC 4122 v4 UUID hexadecimal template format.",
@@ -3403,10 +3403,10 @@
       "relatedSlugs": [
         "percentage-calculator",
         "scientific-calculator",
-        "average-calculator",
+        "gpa-calculator",
         "random-number-generator"
       ],
-      "seoTitle": "Free Grade Calculator — Weighted, Points & Final Exam | HelloTools",
+      "seoTitle": "Grade Calculator - Weighted & Final Exam",
       "seoDescription": "Calculate your grade by weighted categories, total points earned, or find out what you need on your final exam. Free, instant, no signup needed.",
       "seoHowToUse": "Follow these steps to use the Grade Calculator:\n1. Choose your mode: Weighted, Points, or Final Exam Goal.\n2. For Weighted mode, enter each category name, your grade, and its weight. The tool automatically normalizes weights if they do not sum to 100%.\n3. For Points mode, enter points earned and max points for each assignment.\n4. For Final Exam Goal, enter your current grade, target grade, and the final exam's weight to calculate the required score.\n5. Click 'Calculate Grade' to see your result.\n\nEnter your values to calculate the result instantly.",
       "seoHowItWorks": "The tool uses client-side JavaScript to perform calculations instantly inside your browser. For weighted grades, it calculates the sum of all weighted scores divided by total weights. For point-based grades, it divides total earned points by total max points. For final exam planning, it back-calculates the required final score to achieve the target class grade based on the relative weights.",
@@ -3506,7 +3506,7 @@
           }
         ]
       },
-      "seoTitle": "GPA Calculator – Free Online Grade Point Average Tool | HelloTools",
+      "seoTitle": "GPA Calculator - College & High School",
       "seoFaqs": [
         {
           "q": "How does this GPA calculator compute my GPA?",
@@ -3600,7 +3600,7 @@
           }
         ]
       },
-      "seoTitle": "Dice Roller – Free Online Virtual Dice Simulator | HelloTools",
+      "seoTitle": "Dice Roller - Virtual D6, D20 & Multi-Dice",
       "seoFaqs": [
         {
           "q": "What types of dice can I roll with this dice roller?",
@@ -3654,7 +3654,8 @@
       "relatedSlugs": [
         "emi-calculator",
         "mortgage-calculator",
-        "simple-interest-calculator"
+        "simple-interest-calculator",
+        "ev-cost-calculator"
       ],
       "seoDescription": "Calculate monthly car payments and total loan cost with this free auto loan calculator. Includes taxes and fees. Instant, private results.",
       "seoHowToUse": "Follow these steps to use the Auto Loan Calculator:\n1. Input the vehicle price, down payment (as a fixed amount or percentage), and trade-in allowance.\n2. Enter the Annual Interest Rate (APR) and select your preferred loan term (in months).\n3. Input the local sales tax rate and fees (title, registration, docs).\n4. Choose whether to roll sales tax and fees into the loan principal.\n5. Click 'Calculate Auto Loan' to view the monthly payment, upfront cash due, and amortization schedule.\n\nEnter your values to calculate the result instantly.",
@@ -3690,7 +3691,7 @@
           }
         ]
       },
-      "seoTitle": "Auto Loan Calculator – Free Online Car Loan Calculator | HelloTools",
+      "seoTitle": "Auto Loan Calculator - Car Payment Estimator",
       "seoFaqs": [
         {
           "q": "What is a good interest rate for an auto loan?",
@@ -3746,7 +3747,7 @@
         "uuid-generator",
         "hash-generator"
       ],
-      "seoDescription": "Format, validate, and minify JSON instantly in your browser. Free online JSON formatter with error detection, copy and clear buttons, and configurable indentation.",
+      "seoDescription": "Format, validate, and minify JSON instantly in your browser. Free online JSON formatter with error detection, copy controls, and custom indentation.",
       "seoHowToUse": "Follow these steps to use the JSON Formatter:\n1. Paste raw or minified JSON into the input box.\n2. Select indent style (2 spaces, 4 spaces, or tab).\n3. Click 'Format' to prettify or 'Minify' to compress.\n4. Validation errors appear in red with the exact line and column number.\n5. Click 'Copy' to copy the result to your clipboard.\n\nPaste or type your text to process it instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "This tool parses your JSON using the browser's native JSON.parse() to validate structure. For formatting, it uses JSON.stringify() with an indent parameter. All processing happens locally in your browser tab.",
       "seoExample": "For example, pasting '{\"name\":\"John\",\"age\":30}' and clicking Format outputs:\n{\n  \"name\": \"John\",\n  \"age\": 30\n}",
@@ -3780,7 +3781,7 @@
           }
         ]
       },
-      "seoTitle": "JSON Formatter – Free Online JSON Validator & Beautifier | HelloTools",
+      "seoTitle": "JSON Formatter & Validator",
       "seoFaqs": [
         {
           "q": "What does this JSON formatter do?",
@@ -3836,7 +3837,7 @@
         "base64-converter",
         "json-formatter"
       ],
-      "seoDescription": "Free online hash generator supporting MD5, SHA-1, SHA-256, and SHA-512. Hash any text string or file instantly. All processing is local — your data never leaves your browser.",
+      "seoDescription": "Free online hash generator for MD5, SHA-1, SHA-256, and SHA-512. Hash text or files instantly in your browser — no data ever leaves your device.",
       "seoHowToUse": "Follow these steps to use the Hash Generator:\n1. Type or paste text into the input box.\n2. All four hashes (MD5, SHA-1, SHA-256, SHA-512) update in real time.\n3. Click 'Copy' next to any hash to copy it to your clipboard.\n4. To hash a file, drag and drop it into the file area or click the file picker.\n\nChoose your preferences and generate the result instantly. This tool performs calculations locally in your browser.",
       "seoHowItWorks": "MD5 hashes are computed using the battle-tested blueimp-md5 library. SHA-1, SHA-256, and SHA-512 use the browser's native WebCrypto API (window.crypto.subtle.digest). All computations run locally in your browser.",
       "seoExample": "For example, hashing the string 'hello' produces: MD5: 5d41402abc4b2a76b9719d911017c592 | SHA-256: 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
@@ -3870,7 +3871,7 @@
           }
         ]
       },
-      "seoTitle": "Hash Generator – Free Online MD5, SHA-1, SHA-256 Tool | HelloTools",
+      "seoTitle": "Hash Generator - MD5, SHA-1, SHA-256 & 512",
       "seoFaqs": [
         {
           "q": "Which hash algorithms does this hash generator support?",
@@ -3926,7 +3927,7 @@
         "word-counter",
         "hash-generator"
       ],
-      "seoDescription": "Free online JavaScript regex tester with live match highlighting, flag support (g, i, m, s), capture group display, and ReDoS protection. No registration needed.",
+      "seoDescription": "Free online JavaScript regex tester with live match highlighting, flag support (g, i, m, s), capture groups, and ReDoS protection. Private and instant.",
       "seoHowToUse": "Follow these steps to use the Regex Tester:\n1. Enter your regular expression pattern in the Pattern field.\n2. Check any combination of flags: g (global), i (case-insensitive), m (multiline), s (dotAll).\n3. Type or paste your test string into the Test String box.\n4. Matched portions are highlighted in real time and a match count is shown below.\n\nPaste or type your text to process it instantly.",
       "seoHowItWorks": "Pattern matching runs using JavaScript's native RegExp object. To prevent browser freezes from complex patterns, matching is executed with a 2-second timeout. If a pattern exceeds this limit, a warning is displayed.",
       "seoExample": "For example, the pattern (\\d+) with flag g applied to the string 'Order 1234, ref 5678' will find 2 matches: '1234' and '5678', displayed in the capture group table.",
@@ -3960,7 +3961,7 @@
           }
         ]
       },
-      "seoTitle": "Regex Tester – Free Online Regular Expression Tool | HelloTools",
+      "seoTitle": "Regex Tester - Live JavaScript Match Debugger",
       "seoFaqs": [
         {
           "q": "What regular expression flavors does this regex tester support?",
@@ -4046,7 +4047,7 @@
           }
         ]
       },
-      "seoTitle": "Student Loan Calculator – Free Online Education Loan Calculator | HelloTools",
+      "seoTitle": "Student Loan Calculator - Repayment & Cost",
       "seoFaqs": [
         {
           "q": "What types of student loans can I model with this calculator?",
@@ -4132,7 +4133,7 @@
           }
         ]
       },
-      "seoTitle": "Savings Goal Calculator – Free Online Savings Planner | HelloTools",
+      "seoTitle": "Savings Goal Calculator - Monthly Deposits",
       "seoFaqs": [
         {
           "q": "How does this savings goal calculator work?",
@@ -4218,7 +4219,7 @@
           }
         ]
       },
-      "seoTitle": "Net Worth Calculator – Free Online Personal Finance Tool | HelloTools",
+      "seoTitle": "Net Worth Calculator - Assets vs. Liabilities",
       "seoFaqs": [
         {
           "q": "What counts as an asset in this net worth calculator?",
@@ -4270,7 +4271,7 @@
         "word-counter",
         "regex-tester"
       ],
-      "seoDescription": "Write, edit, and preview Markdown with live HTML preview and export tools. Free client-side Markdown editor.",
+      "seoDescription": "Write, edit, and preview Markdown with live HTML preview, formatting shortcuts, and export options. Free client-side Markdown editor with no signup.",
       "seoHowToUse": "Follow these steps to use the Markdown Editor:\n1. Type or paste your raw text in the editor area.\n2. Click formatting shortcut keys in the toolbar (Bold, Italic, Link, List) to auto-wrap selections.\n3. Switch tabs between Editor, Split View, and Preview modes.\n4. Click 'Copy HTML' to copy the parsed, safe output instantly.\n\nPaste or type your text to process it instantly. This tool processes your entered text locally in your browser.",
       "seoHowItWorks": "This tool compiles Markdown elements into valid HTML on the fly. It utilizes the marked parser configured for GitHub Flavored Markdown, and routes the HTML through DOMPurify to sanitise output and eliminate security issues.",
       "seoExample": "For example, typing '# Hello' produces the HTML '<h1>Hello</h1>', styled automatically inside the dark theme output container.",
@@ -4304,7 +4305,7 @@
           }
         ]
       },
-      "seoTitle": "Markdown Editor – Free Online Markdown Preview Tool | HelloTools",
+      "seoTitle": "Markdown Editor - Live HTML Preview & Export",
       "seoFaqs": [
         {
           "q": "What is Markdown and what can I use this editor for?",
@@ -4390,7 +4391,7 @@
           }
         ]
       },
-      "seoTitle": "Lorem Ipsum Generator – Free Online Placeholder Text Tool | HelloTools",
+      "seoTitle": "Lorem Ipsum Generator - Placeholder Text",
       "seoFaqs": [
         {
           "q": "What is Lorem Ipsum and why is it used in design?",
@@ -4442,7 +4443,7 @@
         "body-fat-calculator",
         "ideal-weight-calculator"
       ],
-      "seoDescription": "Calculate BMR and TDEE with professional fitness equations. Toggle between Mifflin-St Jeor, Harris-Benedict, and Katch-McArdle body fat metrics. Free and private.",
+      "seoDescription": "Calculate BMR and TDEE with clinical fitness equations: Mifflin-St Jeor, Harris-Benedict, and Katch-McArdle body fat formulas. Free and private.",
       "seoHowToUse": "Follow these steps to use the BMR Calculator:\n1. Choose Metric (kg/cm) or Imperial (lbs/in) units.\n2. Select Mifflin-St Jeor, Harris-Benedict, or Katch-McArdle formulas.\n3. Input your weight, age, and activity multipliers.\n4. Input body fat % to see LBM distribution and updated metabolic charts.\n\nEnter your measurements to calculate the estimate.",
       "seoHowItWorks": "This calculator runs selected BMR formulas using weight, height, and age parameters. If body fat % is present in Katch mode, it derives LBM and uses it as the sole metabolic multiplier. TDEE is computed by applying activity multipliers (1.2 to 1.9).",
       "seoExample": "For example, a 25-year-old male weighing 70kg at 175cm height has a BMR of approximately 1,630 kcal/day under Mifflin-St Jeor.",
@@ -4476,7 +4477,7 @@
           }
         ]
       },
-      "seoTitle": "BMR Calculator – Free Online Basal Metabolic Rate Calculator | HelloTools",
+      "seoTitle": "BMR Calculator - Basal Metabolic Rate",
       "seoFaqs": [
         {
           "q": "What is BMR and what does this calculator measure?",
@@ -4562,7 +4563,7 @@
           }
         ]
       },
-      "seoTitle": "Standard Deviation Calculator – Free Online Statistics Tool | HelloTools",
+      "seoTitle": "Standard Deviation Calculator - Variance",
       "seoFaqs": [
         {
           "q": "What is the difference between population and sample standard deviation?",
@@ -4615,7 +4616,7 @@
         "net-worth-calculator",
         "savings-goal-calculator"
       ],
-      "seoTitle": "Freelancer Tax Calculator – Free Online Self-Employment Tax Tool | HelloTools",
+      "seoTitle": "Freelancer Tax Calculator - Quarterly SE Tax",
       "seoDescription": "Estimate quarterly self-employment tax and federal income tax as a freelancer. Free 1099 tax calculator with instant results.",
       "seoHowToUse": "To calculate your estimated 1099 quarterly taxes, enter your annual gross freelance or contract revenue into the gross income field. Add your total eligible business write-offs (such as software subscriptions, home office, gear, and travel) to determine your net profit. Select your tax filing status to apply standard deduction benchmarks, and toggle state income tax if applicable. The calculator automatically computes your 15.3% self-employment tax, 50% SE deduction, estimated federal income tax, and exact 4x quarterly voucher payments due April 15, June 15, September 15, and January 15.",
       "seoHowItWorks": "Our calculation engine processes your 1099 earnings using official IRS self-employment guidelines. Net business income is multiplied by 92.35% to establish SE taxable income, then subjected to 12.4% Social Security tax (capped at $168,600) and 2.9% Medicare tax. Half of the resulting SE tax is subtracted from your adjusted gross income before applying federal progressive tax brackets and standard deductions.",
@@ -4668,7 +4669,7 @@
         "unit-converter",
         "simple-interest-calculator"
       ],
-      "seoTitle": "EV Charging vs Gas Cost Calculator - Electric Vehicle Savings | HelloTools",
+      "seoTitle": "EV vs. Gas Cost Calculator - Charging Savings",
       "seoDescription": "Compare EV charging costs versus gas car fuel expenses. Calculate annual net savings, cost per mile, and 5-10 year cumulative savings for free.",
       "seoHowToUse": "To compare electric vehicle charging expenses against gasoline costs, enter your estimated annual driving mileage. Specify your EV's energy efficiency (kWh per 100 miles) and your home electricity rate per kilowatt-hour. Then enter your gas vehicle's MPG rating and current gas price per gallon. The calculator instantly evaluates fuel costs per mile, annual expenditure differences, and cumulative 5-year and 10-year savings.",
       "seoHowItWorks": "The EV Cost Calculator computes total annual electricity consumption by dividing annual miles by 100 and multiplying by the kWh efficiency factor. That result is multiplied by your local electric utility rate. Gas expenditure is calculated by dividing annual miles by MPG and multiplying by gasoline price. The tool then calculates net savings, percentage reductions, and cost per mile metrics instantly client-side.",
@@ -4721,7 +4722,7 @@
         "bmi-calculator",
         "ideal-weight-calculator"
       ],
-      "seoTitle": "Macronutrient Splitter - Custom Macro Ratio Calculator | HelloTools",
+      "seoTitle": "Macronutrient Splitter - Custom Macro Ratios",
       "seoDescription": "Free Macronutrient Splitter. Calculate exact daily protein, carb, and fat targets in grams for Keto, Zone, High Protein, and Custom fitness diets.",
       "seoHowToUse": "Enter your target daily calories and select whether your primary goal is maintenance, fat loss (-15% calorie deficit), or muscle building (+15% surplus). Choose a popular diet preset (High Protein, Keto, Zone, Low Carb, or Endurance) or use the custom percentage sliders to adjust your macro distribution. The calculator instantly generates exact target grams, calorie totals, and per-meal portion goals.",
       "seoHowItWorks": "Our Macronutrient Splitter calculates total energy requirements by adjusting your base calorie input according to your chosen fitness goal. It then allocates total calories to protein, carbohydrate, and fat according to your selected percentage ratios. Finally, it converts energy values into physical grams using standard nutritional energy equivalents (4 kcal/g for protein and carbs, 9 kcal/g for fat).",
@@ -4816,7 +4817,7 @@
           }
         ]
       },
-      "seoTitle": "Amortization Calculator – Free Online Loan Schedule Calculator | HelloTools",
+      "seoTitle": "Amortization Calculator - Loan Schedule",
       "seoFaqs": [
         {
           "q": "What is a loan amortization schedule?",
@@ -4903,7 +4904,7 @@
           }
         ]
       },
-      "seoTitle": "Inflation Calculator – Free Online Finance Calculator | HelloTools",
+      "seoTitle": "Inflation Calculator - Purchasing Power",
       "seoFaqs": [
         {
           "q": "What data source is used for historical inflation calculations?",
@@ -4990,7 +4991,7 @@
           }
         ]
       },
-      "seoTitle": "APR Calculator – Free Online Loan APR Calculator | HelloTools",
+      "seoTitle": "APR Calculator - True Loan Cost with Fees",
       "seoFaqs": [
         {
           "q": "What is the difference between interest rate and APR?",
@@ -5077,7 +5078,7 @@
           }
         ]
       },
-      "seoTitle": "401(k) Calculator – Free Online Retirement Calculator | HelloTools",
+      "seoTitle": "401(k) Calculator - Match & Growth Forecast",
       "seoFaqs": [
         {
           "q": "What is an employer match and why does it matter?",

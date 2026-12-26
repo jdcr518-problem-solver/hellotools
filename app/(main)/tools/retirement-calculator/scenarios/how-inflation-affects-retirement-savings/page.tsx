@@ -6,9 +6,9 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/retirement-calculator/scenarios/how-inflation-affects-retirement-savings';
 
 export const metadata: Metadata = {
-  title: 'How Inflation Changes Your Retirement Savings Target | Real vs Nominal',
+  title: 'How Inflation Affects Retirement Savings',
   description:
-    'Learn how inflation erodes future purchasing power over 20 to 40 years, comparing nominal retirement nest eggs with real inflation-adjusted wealth at 3% annual inflation.',
+    'See how 3% annual inflation erodes purchasing power over 20 to 40 years, comparing nominal retirement balances with real adjusted wealth.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Inflation impact on retirement savings',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Inflation Affects Retirement Savings',
+    description:
+      'See how 3% annual inflation erodes purchasing power over 20 to 40 years, comparing nominal retirement balances with real adjusted wealth.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

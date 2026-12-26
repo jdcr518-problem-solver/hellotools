@@ -6,9 +6,9 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/retirement-calculator/scenarios/how-much-to-save-each-month-for-retirement';
 
 export const metadata: Metadata = {
-  title: 'How Much Should I Save Each Month for Retirement? Age & Horizon Guide',
+  title: 'Monthly Retirement Savings by Starting Age',
   description:
-    'Compare projected retirement balances when saving $300 a month starting at ages 25, 30, 35, 40, and 45. See how starting earlier multiplies your compound growth.',
+    'Compare projected retirement balances when saving $300/month starting at ages 25, 30, 35, 40, and 45 to see the power of starting early.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Monthly retirement savings and starting age comparison',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Monthly Retirement Savings by Starting Age',
+    description:
+      'Compare projected retirement balances when saving $300/month starting at ages 25, 30, 35, 40, and 45 to see the power of starting early.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/amortization-calculator/scenarios/how-interest-rate-affects-amortization';
 
 export const metadata: Metadata = {
-  title: 'How Interest Rate Affects Total Loan Cost and Payment Amortization',
+  title: 'How Interest Rate Affects Loan Amortization',
   description:
     'Compare how interest rates from 4.0% to 8.5% impact monthly installments, total interest paid, and early principal reduction on a $100,000 loan.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'How Interest Rate Affects Total Loan Cost',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Interest Rate Affects Loan Amortization',
+    description:
+      "Compare how interest rates from 4.0% to 8.5% impact monthly installments, total interest paid, and early principal reduction on a $100,000 loan.",
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

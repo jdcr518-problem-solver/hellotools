@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/apr-calculator/scenarios/apr-vs-interest-rate-difference';
 
 export const metadata: Metadata = {
-  title: 'APR vs Interest Rate: What Is the Difference? — HelloTools',
+  title: 'APR vs Interest Rate: What Is the Difference?',
   description:
     'Learn why stated interest rates and APR diverge when upfront fees are charged. See worked numerical examples of how fees and terms impact real borrowing costs.',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'APR vs Interest Rate: What Is the Difference?',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'APR vs Interest Rate: What Is the Difference?',
+    description:
+      'Learn why stated interest rates and APR diverge when upfront fees are charged. See worked numerical examples of how fees and terms impact real borrowing costs.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

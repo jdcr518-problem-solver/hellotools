@@ -28,6 +28,13 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Long Will It Take to Reach My Savings Goal?',
+    description:
+      "Compare how monthly contributions of $100, $150, $200, $300, and $500 affect your timeline to reach a $10,000 savings goal with 5% APY compounded monthly.",
+    images: ['https://hellotools.net/og-image.png'],
+  },
   robots: { index: true, follow: true },
 };
 

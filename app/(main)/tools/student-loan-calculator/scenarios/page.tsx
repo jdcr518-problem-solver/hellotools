@@ -8,7 +8,7 @@ const PATH = '/tools/student-loan-calculator/scenarios';
 export const metadata: Metadata = {
   title: 'Student Loan Calculator Scenarios and Examples',
   description:
-    'Explore worked student loan scenarios: estimating affordable debt by starting salary, comparing 5- to 25-year repayment terms, and evaluating interest rate sensitivity.',
+    'Explore worked student loan scenarios: affordable debt by salary, 5- to 25-year repayment terms, and interest rate cost sensitivity.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Student Loan Calculator Scenarios and Examples',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Student Loan Calculator Scenarios and Examples',
+    description:
+      'Explore worked student loan scenarios: affordable debt by salary, 5- to 25-year repayment terms, and interest rate cost sensitivity.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

@@ -6,7 +6,7 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/auto-loan-calculator/scenarios/larger-down-payment-vs-longer-loan-term';
 
 export const metadata: Metadata = {
-  title: 'Larger Down Payment vs Longer Loan Term – Auto Loan Scenarios',
+  title: 'Larger Down Payment vs. Longer Auto Loan Term',
   description:
     'Compare monthly car payments and lifetime interest costs between larger down payments and longer repayment terms (36, 48, 60, and 72 months).',
   alternates: {
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'Down Payment vs Loan Term Comparison',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Larger Down Payment vs. Longer Auto Loan Term',
+    description:
+      'Compare monthly car payments and lifetime interest costs between larger down payments and longer repayment terms (36, 48, 60, and 72 months).',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

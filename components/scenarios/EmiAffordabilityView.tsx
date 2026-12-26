@@ -416,7 +416,7 @@ export default function EmiAffordabilityView({ locale = DEFAULT_LOCALE }: EmiAff
           <span>{homeLabel}</span>
         </Link>
         <ChevronRight className="h-3 w-3" aria-hidden="true" />
-        <Link href={`${prefix}/#finance`} className="hover:text-gray-950 dark:hover:text-white">{financeLabel}</Link>
+        <Link href={locale === DEFAULT_LOCALE ? '/category/finance' : `${prefix}/#finance`} className="hover:text-gray-950 dark:hover:text-white">{financeLabel}</Link>
         <ChevronRight className="h-3 w-3" aria-hidden="true" />
         <Link href={`${prefix}/tools/emi-calculator`} className="hover:text-gray-950 dark:hover:text-white">{toolName}</Link>
         <ChevronRight className="h-3 w-3" aria-hidden="true" />

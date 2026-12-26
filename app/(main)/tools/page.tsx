@@ -9,13 +9,13 @@ import { ChevronRight, Home, Calculator, Sparkles, Shield, Lock, Zap, BookOpen, 
 const BASE_URL = 'https://hellotools.net';
 
 export const metadata: Metadata = {
-  title: 'All Free Online Calculators & Tools — Complete Directory',
+  title: 'All Free Calculators & Online Tools',
   description: 'Browse the complete directory of 71+ free online calculators and web tools across finance, mathematics, health, text manipulation, and developer utilities.',
   alternates: {
     canonical: `${BASE_URL}/tools`,
   },
   openGraph: {
-    title: 'All Free Online Calculators & Tools — Complete Directory',
+    title: 'All Free Calculators & Online Tools',
     description: 'Browse 71+ free online calculators and web tools across finance, math, health, text, and utilities.',
     url: `${BASE_URL}/tools`,
     type: 'website',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'All Free Online Calculators & Tools — Complete Directory',
+    title: 'All Free Calculators & Online Tools',
     description: 'Browse 71+ free online calculators and web tools across finance, math, health, text, and utilities.',
     images: [`${BASE_URL}/og-image.png`],
   },

@@ -6,9 +6,9 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/ev-cost-calculator/scenarios/ev-vs-gas-cost-for-10000-miles-per-year';
 
 export const metadata: Metadata = {
-  title: 'EV vs Gas Cost for 10,000 Miles Per Year – Charging Savings Analysis',
+  title: 'EV vs. Gas Cost for 10,000 Miles Per Year',
   description:
-    'Compare annual EV charging costs versus gasoline expenses for 10,000 miles per year. Includes verified step-by-step calculations and multi-mileage comparison tiers.',
+    'Compare annual EV charging vs. gasoline costs for 10,000 miles per year with worked calculations and multi-mileage savings comparisons.',
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
         alt: 'EV vs Gas Cost for 10,000 Miles Per Year',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'EV vs. Gas Cost for 10,000 Miles Per Year',
+    description:
+      'Compare annual EV charging vs. gasoline costs for 10,000 miles per year with worked calculations and multi-mileage savings comparisons.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };

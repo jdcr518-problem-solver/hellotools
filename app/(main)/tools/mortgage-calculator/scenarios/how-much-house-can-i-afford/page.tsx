@@ -6,9 +6,10 @@ import ScenarioJsonLd from '@/components/scenarios/ScenarioJsonLd';
 const PATH = '/tools/mortgage-calculator/scenarios/how-much-house-can-i-afford';
 
 export const metadata: Metadata = {
-  title: 'How Much House Can I Afford? – Mortgage Affordability Scenarios',
+  title: 'How Much House Can I Afford? Scenarios',
   description:
-    'Find out how much house you can afford across price tiers from $250k to $500k. Includes worked step-by-step calculations for principal, interest, taxes, and insurance.',
+    
+    "Find out how much house you can afford from $250k to $500k with step-by-step math for principal, interest, property taxes, and insurance.",
   alternates: {
     canonical: `https://hellotools.net${PATH}`,
   },
@@ -27,6 +28,13 @@ export const metadata: Metadata = {
         alt: 'Mortgage Affordability Calculation',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'How Much House Can I Afford? Scenarios',
+    description:
+      'Find out how much house you can afford from $250k to $500k with step-by-step math for principal, interest, property taxes, and insurance.',
+    images: ['https://hellotools.net/og-image.png'],
   },
   robots: { index: true, follow: true },
 };
