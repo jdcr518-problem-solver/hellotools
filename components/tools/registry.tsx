@@ -93,7 +93,7 @@ import APRCalculator from './APRCalculator';
 import FourOhOneKCalculator from './FourOhOneKCalculator';
 
 export const toolsRegistry: Record<string, React.ComponentType> = {
-  // Finance (14 tools)
+  // Finance (20 tools)
   'emi-calculator': EMICalculator,
   'compound-interest-calculator': CompoundInterestCalculator,
   'simple-interest-calculator': SimpleInterestCalculator,
@@ -109,12 +109,13 @@ export const toolsRegistry: Record<string, React.ComponentType> = {
   'savings-goal-calculator': SavingsGoalCalculator,
   'net-worth-calculator': NetWorthCalculator,
   'freelancer-tax-calculator': FreelancerTaxCalculator,
+  'ev-cost-calculator': EVCostCalculator,
   'amortization-calculator': AmortizationCalculator,
   'inflation-calculator': InflationCalculator,
   'apr-calculator': APRCalculator,
   '401k-calculator': FourOhOneKCalculator,
 
-  // Math (10 tools)
+  // Math (13 tools)
   'percentage-calculator': PercentageCalculator,
   'age-calculator': AgeCalculator,
   'date-difference-calculator': DateDifferenceCalculator,
@@ -129,7 +130,7 @@ export const toolsRegistry: Record<string, React.ComponentType> = {
   'gpa-calculator': GPACalculator,
   'standard-deviation-calculator': StandardDeviationCalculator,
 
-  // Text (10 tools)
+  // Text (12 tools)
   'word-counter': WordCounter,
   'character-counter': CharacterCounter,
   'case-converter': CaseConverter,
@@ -143,7 +144,7 @@ export const toolsRegistry: Record<string, React.ComponentType> = {
   'markdown-editor': MarkdownEditor,
   'lorem-ipsum-generator': LoremIpsumGenerator,
 
-  // Health (10 tools)
+  // Health (12 tools)
   'bmi-calculator': BMICalculator,
   'calorie-calculator': CalorieCalculatorTDEE,
   'body-fat-calculator': BodyFatPercentageCalculator,
@@ -157,7 +158,7 @@ export const toolsRegistry: Record<string, React.ComponentType> = {
   'bmr-calculator': BMRCalculator,
   'macronutrient-splitter': MacronutrientSplitter,
 
-  // Utility (10 tools)
+  // Utility (14 tools)
   'password-generator': PasswordGenerator,
   'password-strength-checker': PasswordStrengthChecker,
   'unit-converter': UnitConverter,
@@ -171,6 +172,5 @@ export const toolsRegistry: Record<string, React.ComponentType> = {
   'dice-roller': DiceRoller,
   'json-formatter': JSONFormatter,
   'hash-generator': HashGenerator,
-  'regex-tester': RegexTester,
-  'ev-cost-calculator': EVCostCalculator
+  'regex-tester': RegexTester
 };
