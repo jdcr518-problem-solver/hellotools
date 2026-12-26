@@ -58,7 +58,6 @@ import { getToolTranslation } from '@/lib/pilot-translations';
 
 interface LocaleToolPageProps {
   params: Promise<{ locale: string; slug: string }>;
-  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 /**
@@ -93,26 +92,10 @@ export async function generateMetadata(props: LocaleToolPageProps): Promise<Meta
   const content = getToolTranslation(slug, locale as Locale);
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hellotools.net';
   const hreflangLanguages = getHreflangMap(slug);
-  const resolvedSearchParams = props.searchParams ? await props.searchParams : {};
-  const isEmbed = resolvedSearchParams.embed === 'true';
 
   const rawLocaleTitle = content.seoTitle || `${content.name} — ${config.nativeName} | HelloTools`;
   // Strip trailing '| HelloTools' so layout title.template doesn't produce a double suffix
   const cleanLocaleTitle = rawLocaleTitle.replace(/\s*\|\s*HelloTools\s*$/i, '');
-
-  if (isEmbed) {
-    return {
-      title: `${content.name} (Embed) — HelloTools`,
-      description: content.seoDescription || content.description,
-      alternates: {
-        canonical: `${baseUrl}/${locale}/tools/${slug}`,
-      },
-      robots: {
-        index: false,
-        follow: false,
-      },
-    };
-  }
 
   return {
     title: cleanLocaleTitle,
@@ -146,7 +129,6 @@ export async function generateMetadata(props: LocaleToolPageProps): Promise<Meta
 
 export default async function LocaleToolPage(props: LocaleToolPageProps) {
   const resolvedParams = await props.params;
-  const resolvedSearchParams = props.searchParams ? await props.searchParams : {};
   const { locale, slug } = resolvedParams;
 
   // Guard: invalid locale or non-pilot tool → 404
@@ -154,7 +136,6 @@ export default async function LocaleToolPage(props: LocaleToolPageProps) {
     notFound();
   }
 
-  const isEmbed = resolvedSearchParams.embed === 'true';
   const ToolComponent = toolsRegistry[slug];
 
   if (!ToolComponent) {
@@ -174,43 +155,6 @@ export default async function LocaleToolPage(props: LocaleToolPageProps) {
 
   // Localized category name
   const categoryName = t(common, `categories.${categoryKey}`) || categoryKey;
-
-  if (isEmbed) {
-    return (
-      <div className="p-4 bg-transparent">
-        {/* DOM-level noindex and canonical link for embedded iframes */}
-        <meta name="robots" content="noindex, nofollow" />
-        <link rel="canonical" href={`${baseUrl}/${locale}/tools/${slug}`} />
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `
-          header, footer { display: none !important; }
-          body { background: transparent !important; }
-          main { padding: 0 !important; }
-        `,
-          }}
-        />
-        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm max-w-2xl mx-auto animate-fade-in">
-          <div className="mb-4">
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-1.5 justify-center">
-              <span>{content.name}</span>
-            </h3>
-          </div>
-          <ToolComponent />
-          <div className="mt-4 text-center">
-            <a
-              href={`${baseUrl}/${locale}/tools/${slug}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[10px] text-gray-400 hover:text-blue-500 hover:underline transition-colors font-medium"
-            >
-              Powered by HelloTools ({config.nativeName})
-            </a>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   const faqsToUse = content.faqs && content.faqs.length > 0 ? content.faqs : [];
 

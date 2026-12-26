@@ -32,7 +32,6 @@ import EvCostScenariosSection from '@/components/EvCostScenariosSection';
 
 interface ToolPageProps {
   params: Promise<{ slug: string }>;
-  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 // Pre-generate all 71 tool routes at build time
@@ -48,8 +47,6 @@ export async function generateMetadata(
   props: ToolPageProps
 ): Promise<Metadata> {
   const resolvedParams = await props.params;
-  const resolvedSearchParams = props.searchParams ? await props.searchParams : {};
-  const isEmbed = resolvedSearchParams.embed === 'true';
   const data = getDbData();
   const tool = data.tools.find((t) => t.slug === resolvedParams?.slug);
   const baseUrl = 'https://hellotools.net';
@@ -66,20 +63,6 @@ export async function generateMetadata(
   const seoDescription = tool.seoDescription || tool.description;
 
   const hreflangLanguages = getHreflangMap(tool.slug);
-
-  if (isEmbed) {
-    return {
-      title: `${tool.name} (Embed) — HelloTools`,
-      description: seoDescription,
-      alternates: {
-        canonical: `${baseUrl}/tools/${tool.slug}`,
-      },
-      robots: {
-        index: false,
-        follow: false,
-      },
-    };
-  }
 
   return {
     title: seoTitle,
@@ -119,8 +102,6 @@ export async function generateMetadata(
 
 export default async function ToolPage(props: ToolPageProps) {
   const resolvedParams = await props.params;
-  const resolvedSearchParams = props.searchParams ? await props.searchParams : {};
-  const isEmbed = resolvedSearchParams.embed === 'true';
   const data = getDbData();
   const tool = data.tools.find((t) => t.slug === resolvedParams?.slug);
   const baseUrl = 'https://hellotools.net';
@@ -133,39 +114,6 @@ export default async function ToolPage(props: ToolPageProps) {
   const linking = TOOL_LINKING_DATA[resolvedParams?.slug];
 
   const ToolComponent = toolsRegistry[resolvedParams?.slug];
-
-  if (isEmbed) {
-    return (
-      <div className="p-4 bg-transparent">
-        {/* DOM-level noindex and canonical link for embedded iframes */}
-        <meta name="robots" content="noindex, nofollow" />
-        <link rel="canonical" href={`${baseUrl}/tools/${tool.slug}`} />
-        <style dangerouslySetInnerHTML={{ __html: `
-          header, footer { display: none !important; }
-          body { background: transparent !important; }
-          main { padding: 0 !important; }
-        ` }} />
-        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm max-w-2xl mx-auto animate-fade-in">
-          <div className="mb-4">
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-1.5 justify-center">
-              <span>{tool.name}</span>
-            </h3>
-          </div>
-          <ToolComponent />
-          <div className="mt-4 text-center">
-            <a 
-              href={`${baseUrl}/tools/${tool.slug}`} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="text-[10px] text-gray-400 hover:text-blue-500 hover:underline transition-colors font-medium"
-            >
-              Powered by HelloTools
-            </a>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   if (!ToolComponent) {
     notFound();

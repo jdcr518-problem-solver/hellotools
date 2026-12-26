@@ -21,7 +21,7 @@ export default function EmbedWidgetBox({ slug, name }: EmbedWidgetBoxProps) {
   }, []);
 
   const localePrefix = locale === 'en' ? '' : `/${locale}`;
-  const embedCode = `<iframe src="${baseUrl}${localePrefix}/tools/${slug}?embed=true" width="100%" height="650" style="border:none; overflow:hidden;" allowtransparency="true"></iframe>`;
+  const embedCode = `<iframe src="${baseUrl}${localePrefix}/embed/${slug}" width="100%" height="650" style="border:none; overflow:hidden;" allowtransparency="true"></iframe>`;
 
   const handleCopy = async () => {
     try {

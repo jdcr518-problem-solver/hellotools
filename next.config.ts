@@ -26,6 +26,30 @@ const nextConfig: NextConfig = {
         destination: '/:locale',
         permanent: false,
       },
+      {
+        source: '/tools/:slug',
+        has: [
+          {
+            type: 'query',
+            key: 'embed',
+            value: 'true',
+          },
+        ],
+        destination: '/embed/:slug',
+        permanent: true,
+      },
+      {
+        source: '/:locale(es|de|fr|pt|ja)/tools/:slug',
+        has: [
+          {
+            type: 'query',
+            key: 'embed',
+            value: 'true',
+          },
+        ],
+        destination: '/:locale/embed/:slug',
+        permanent: true,
+      },
     ];
   },
   async headers() {
@@ -55,6 +79,24 @@ const nextConfig: NextConfig = {
             value: 'true',
           },
         ],
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      {
+        source: '/embed/:slug*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      {
+        source: '/:locale(es|de|fr|pt|ja)/embed/:slug*',
         headers: [
           {
             key: 'X-Robots-Tag',
