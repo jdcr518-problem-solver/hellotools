@@ -261,28 +261,44 @@ export default function SavingsGoalTimelineView({
         </section>
 
         {/* Navigation links */}
-        <div className="flex flex-col sm:flex-row gap-4">
-          <Link
-            href={`${prefix}/tools/savings-goal-calculator`}
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-[#1a3c5e] dark:bg-blue-600 hover:bg-[#112942] dark:hover:bg-blue-700 px-4 py-2.5 rounded-lg transition-colors"
-          >
-            Open Savings Goal Calculator
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          <Link
-            href={`${prefix}/tools/savings-goal-calculator/scenarios`}
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1a3c5e] dark:text-blue-400 hover:text-[#f97316] dark:hover:text-[#f97316] px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors"
-          >
-            View All Savings Goal Scenarios
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          <Link
-            href={`${prefix}/tools/simple-interest-calculator`}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-[#f97316] dark:hover:text-[#f97316] px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors"
-          >
-            Simple Interest Calculator
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+        <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 space-y-4">
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={`${prefix}/tools/savings-goal-calculator`}
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-[#1a3c5e] dark:bg-blue-600 hover:bg-[#112942] dark:hover:bg-blue-700 px-4 py-2.5 rounded-lg transition-colors"
+            >
+              Open Savings Goal Calculator
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href={`${prefix}/tools/savings-goal-calculator/scenarios`}
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1a3c5e] dark:text-blue-400 hover:text-[#f97316] dark:hover:text-[#f97316] px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors"
+            >
+              View All Savings Goal Scenarios
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href={`${prefix}/tools/simple-interest-calculator`}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-[#f97316] dark:hover:text-[#f97316] px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors"
+            >
+              Simple Interest Calculator
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="pt-3 border-t border-gray-100 dark:border-gray-800 flex flex-wrap gap-x-5 gap-y-2 text-xs">
+            <Link
+              href={`${prefix}/tools/savings-goal-calculator/scenarios/how-much-to-save-each-month`}
+              className="text-[#f97316] hover:underline font-semibold"
+            >
+              How Much Should I Save Each Month?
+            </Link>
+            <Link
+              href={`${prefix}/tools/savings-goal-calculator/scenarios/how-inflation-affects-savings-goal`}
+              className="text-[#f97316] hover:underline font-semibold"
+            >
+              How Inflation Affects Your Savings Goal
+            </Link>
+          </div>
         </div>
       </div>
     </div>

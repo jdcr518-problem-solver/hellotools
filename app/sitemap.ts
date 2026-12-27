@@ -98,7 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }
     }
 
-    // 8. Compound Interest Calculator scenario pages (English + Localized)
+    // 8. Compound Interest Calculator scenario pages (English only; localized are noindex)
     const ciScenarioPaths = [
       '/tools/compound-interest-calculator/scenarios',
       '/tools/compound-interest-calculator/scenarios/ci-growth-over-time',
@@ -113,7 +113,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    // 9. Savings Goal Calculator scenario pages (English + Localized)
+    // 9. Savings Goal Calculator scenario pages (English only; localized are noindex)
     const savingsGoalScenarioPaths = [
       '/tools/savings-goal-calculator/scenarios',
       '/tools/savings-goal-calculator/scenarios/how-much-to-save-each-month',
@@ -128,7 +128,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    // 10. Retirement Savings Calculator scenario pages (English + Localized)
+    // 10. Retirement Savings Calculator scenario pages (English only; localized are noindex)
     const retirementScenarioPaths = [
       '/tools/retirement-calculator/scenarios',
       '/tools/retirement-calculator/scenarios/how-much-to-save-for-retirement',
@@ -143,7 +143,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    // 11. Mortgage Calculator scenario pages (English + Localized)
+    // 11. Mortgage Calculator scenario pages (English only; localized are noindex)
     const mortgageScenarioPaths = [
       '/tools/mortgage-calculator/scenarios',
       '/tools/mortgage-calculator/scenarios/how-much-house-can-i-afford',
@@ -158,7 +158,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    // 12. Auto Loan Calculator scenario pages (English + Localized)
+    // 12. Auto Loan Calculator scenario pages (English only; localized are noindex)
     const autoLoanScenarioPaths = [
       '/tools/auto-loan-calculator/scenarios',
       '/tools/auto-loan-calculator/scenarios/how-much-car-can-i-afford',
@@ -173,7 +173,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    // 13. Amortization Calculator scenario pages (English + Localized)
+    // 13. Amortization Calculator scenario pages (English only; localized are noindex)
     const amortizationScenarioPaths = [
       '/tools/amortization-calculator/scenarios',
       '/tools/amortization-calculator/scenarios/how-loan-payments-change-over-time',
@@ -188,7 +188,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    // 14. Student Loan Calculator scenario pages (English + Localized)
+    // 14. Student Loan Calculator scenario pages (English only; localized are noindex)
     const studentLoanScenarioPaths = [
       '/tools/student-loan-calculator/scenarios',
       '/tools/student-loan-calculator/scenarios/how-much-student-loan-can-i-afford',
@@ -203,7 +203,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    // 15. APR Calculator scenario pages (English + Localized)
+    // 15. APR Calculator scenario pages (English only; localized are noindex)
     const aprScenarioPaths = [
       '/tools/apr-calculator/scenarios',
       '/tools/apr-calculator/scenarios/apr-vs-interest-rate-difference',
@@ -218,7 +218,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    // 16. Salary Calculator scenario pages (English + Localized)
+    // 16. Salary Calculator scenario pages (English only; localized are noindex)
     const salaryScenarioPaths = [
       '/tools/salary-calculator/scenarios',
       '/tools/salary-calculator/scenarios/gross-salary-vs-take-home-salary',
@@ -233,7 +233,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    // 17. Tax Calculator scenario pages (English + Localized)
+    // 17. Tax Calculator scenario pages (English only; localized are noindex)
     const taxScenarioPaths = [
       '/tools/tax-calculator/scenarios',
       '/tools/tax-calculator/scenarios/how-tax-brackets-affect-income-tax',
@@ -248,7 +248,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    // 18. Inflation Calculator scenario pages (English + Localized)
+    // 18. Inflation Calculator scenario pages (English only; localized are noindex)
     const inflationScenarioPaths = [
       '/tools/inflation-calculator/scenarios',
       '/tools/inflation-calculator/scenarios/how-inflation-reduces-purchasing-power',
@@ -263,7 +263,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    // 19. 401(k) Calculator scenario pages (English + Localized)
+    // 19. 401(k) Calculator scenario pages (English only; localized are noindex)
     const fourOhOneKScenarioPaths = [
       '/tools/401k-calculator/scenarios',
       '/tools/401k-calculator/scenarios/how-employer-match-affects-401k-growth',
@@ -278,7 +278,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    // 20. Freelancer Quarterly Tax Calculator scenario pages (English + Localized)
+    // 20. Freelancer Quarterly Tax Calculator scenario pages (English only; localized are noindex)
     const freelancerTaxScenarioPaths = [
       '/tools/freelancer-tax-calculator/scenarios',
       '/tools/freelancer-tax-calculator/scenarios/how-much-to-set-aside-from-each-payment',
@@ -293,7 +293,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    // 21. Net Worth Calculator scenario pages (English + Localized)
+    // 21. Net Worth Calculator scenario pages (English only; localized are noindex)
     const netWorthScenarioPaths = [
       '/tools/net-worth-calculator/scenarios',
       '/tools/net-worth-calculator/scenarios/how-to-calculate-net-worth',
@@ -308,7 +308,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-    // 22. EV Charging vs Gas Cost Calculator scenario pages (English + Localized)
+    // 22. EV Charging vs Gas Cost Calculator scenario pages (English only; localized are noindex)
     const evCostScenarioPaths = [
       '/tools/ev-cost-calculator/scenarios',
       '/tools/ev-cost-calculator/scenarios/ev-vs-gas-cost-for-10000-miles-per-year',

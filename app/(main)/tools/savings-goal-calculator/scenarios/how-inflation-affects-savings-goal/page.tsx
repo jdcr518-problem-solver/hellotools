@@ -56,12 +56,20 @@ export default function HowInflationAffectsSavingsGoalPage() {
             "a": "Most central banks target an annual inflation rate of approximately 2% to 3%. Historical long-term averages in developed economies often range between 2.5% and 3.5%."
           },
           {
+            "q": "How do I calculate my exact real rate of return after inflation?",
+            "a": "Use the Fisher equation: Real Return = ((1 + Nominal APY) ÷ (1 + Inflation Rate)) − 1. For a 5% APY and 3% inflation, your exact real return is (1.05 ÷ 1.03) − 1 = 1.94%, slightly lower than the rough 5% − 3% = 2.00% approximation."
+          },
+          {
             "q": "Where can I calculate historical or projected inflation figures?",
             "a": "You can use the HelloTools Inflation Calculator, which provides official BLS Consumer Price Index (CPI-U) data as well as custom future inflation projections."
           },
           {
             "q": "Are high-yield savings accounts enough to beat inflation?",
             "a": "When central bank interest rates are high, high-yield savings accounts often offer rates that match or slightly exceed inflation. However, taxes on interest income can reduce your net return, making long-term goals beyond 5–10 years better suited for diversified investment accounts."
+          },
+          {
+            "q": "Should I adjust a short-term emergency fund goal for inflation?",
+            "a": "For goals under 12 to 24 months, 3% annual inflation reduces purchasing power by only 2.9% to 5.7%. Keeping your emergency fund in a liquid high-yield account and reviewing the target once a year is usually simpler and more practical than compounding monthly inflation adjustments."
           }
         ]}
       />

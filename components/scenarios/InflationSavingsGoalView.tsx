@@ -371,14 +371,25 @@ export default function InflationSavingsGoalView({
             </Link>
           </div>
 
-          <div className="pt-4 border-t border-gray-100 dark:border-gray-800 text-xs text-slate-500 dark:text-slate-400">
-            <span>Related reading: </span>
-            <Link
-              href="/blog/how-much-will-401k-be-worth-at-65"
-              className="text-[#f97316] hover:underline font-semibold"
-            >
-              How Much Will My 401(k) Be Worth at Age 65?
-            </Link>
+          <div className="pt-4 border-t border-gray-100 dark:border-gray-800 text-xs text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1">
+            <span>
+              Related scenario:{' '}
+              <Link
+                href={`${prefix}/tools/savings-goal-calculator/scenarios/how-inflation-affects-savings-goal`}
+                className="text-[#f97316] hover:underline font-semibold"
+              >
+                How Inflation Affects Your Savings Goal
+              </Link>
+            </span>
+            <span>
+              Related reading:{' '}
+              <Link
+                href="/blog/how-much-will-401k-be-worth-at-65"
+                className="text-[#f97316] hover:underline font-semibold"
+              >
+                How Much Will My 401(k) Be Worth at Age 65?
+              </Link>
+            </span>
           </div>
         </div>
       </div>

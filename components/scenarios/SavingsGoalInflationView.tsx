@@ -55,6 +55,53 @@ const ROWS = PERIODS.map((p) => {
   };
 });
 
+/* ── Pre-compute 5-year inflation rate sensitivity table ────────────────── */
+const SENSITIVITY_RATES = [2, 3, 4, 5, 6] as const;
+const FIVE_YEAR_NOMINAL_DEPOSIT = ROWS[3].monthlyDepositNominal;
+const RATE_SENSITIVITY_ROWS = SENSITIVITY_RATES.map((rate) => {
+  const realValue = inflationAdjusted(NOMINAL_TARGET, rate, 5);
+  const inflatedTarget = Math.round(NOMINAL_TARGET * Math.pow(1 + rate / 100, 5) * 100) / 100;
+  const reqAdjusted = calculateRequiredMonthlyDeposit(inflatedTarget, INITIAL_SAVINGS, APR, COMPOUND_FREQ, 60);
+  const realReturnPct = Math.round((((1 + APR / 100) / (1 + rate / 100)) - 1) * 10000) / 100;
+
+  return {
+    rate,
+    realValue,
+    lossPct: Math.round(((NOMINAL_TARGET - realValue) / NOMINAL_TARGET) * 1000) / 10,
+    inflatedTarget,
+    monthlyDepositAdjusted: reqAdjusted.requiredDeposit,
+    extraMonthlyNeeded: Math.round((reqAdjusted.requiredDeposit - FIVE_YEAR_NOMINAL_DEPOSIT) * 100) / 100,
+    realReturnPct,
+  };
+});
+
+const INFLATION_SCENARIO_FAQS = [
+  {
+    q: 'Does the live Savings Goal Calculator adjust for inflation automatically?',
+    a: 'The main Savings Goal Calculator computes nominal future balances based on your chosen APY. To plan for inflation, you can either enter an inflation-adjusted target goal amount or enter a "real return" rate (your APY minus expected inflation).',
+  },
+  {
+    q: 'What is a reasonable long-term inflation assumption?',
+    a: 'Most central banks target an annual inflation rate of approximately 2% to 3%. Historical long-term averages in developed economies often range between 2.5% and 3.5%.',
+  },
+  {
+    q: 'How do I calculate my exact real rate of return after inflation?',
+    a: 'Use the Fisher equation: Real Return = ((1 + Nominal APY) ÷ (1 + Inflation Rate)) − 1. For a 5% APY and 3% inflation, your exact real return is (1.05 ÷ 1.03) − 1 = 1.94%, slightly lower than the rough 5% − 3% = 2.00% approximation.',
+  },
+  {
+    q: 'Where can I calculate historical or projected inflation figures?',
+    a: 'You can use the HelloTools Inflation Calculator, which provides official BLS Consumer Price Index (CPI-U) data as well as custom future inflation projections.',
+  },
+  {
+    q: 'Are high-yield savings accounts enough to beat inflation?',
+    a: 'When central bank interest rates are high, high-yield savings accounts often offer rates that match or slightly exceed inflation. However, taxes on interest income can reduce your net return, making long-term goals beyond 5–10 years better suited for diversified investment accounts.',
+  },
+  {
+    q: 'Should I adjust a short-term emergency fund goal for inflation?',
+    a: 'For goals under 12 to 24 months, 3% annual inflation reduces purchasing power by only 2.9% to 5.7%. Keeping your emergency fund in a liquid high-yield account and reviewing the target once a year is usually simpler and more practical than compounding monthly inflation adjustments.',
+  },
+];
+
 export default function SavingsGoalInflationView({
   locale = DEFAULT_LOCALE,
 }: SavingsGoalInflationViewProps) {
@@ -189,8 +236,15 @@ export default function SavingsGoalInflationView({
 
           <div className="space-y-3 text-xs text-slate-600 dark:text-slate-300">
             <p>
-              To maintain the exact purchasing power of $10,000 over 5 years, you need to save an extra <strong>$23.42 per month</strong> ($151.60 vs. $128.18). Because your savings account earns 5% interest while inflation runs at 3%, your real rate of return is positive (+2%), which helps you outpace inflation.
+              To maintain the exact purchasing power of $10,000 over 5 years, you need to save an extra <strong>$23.42 per month</strong> ($151.60 vs. $128.18). Because your savings account earns 5% interest while inflation runs at 3%, your real rate of return is positive, which helps you outpace inflation.
             </p>
+            <div className="bg-gray-50 dark:bg-gray-800/40 rounded-xl p-4 border border-gray-200 dark:border-gray-800 space-y-2 font-mono text-[12px] text-slate-700 dark:text-slate-200">
+              <p><span className="font-sans font-bold text-slate-500 dark:text-slate-400">Step 1 (Inflation multiplier):</span> 1.03^5 = 1.159274 (+15.9% cumulative price rise)</p>
+              <p><span className="font-sans font-bold text-slate-500 dark:text-slate-400">Step 2 (Adjusted target):</span> $10,000 × 1.159274 = {formatSavingsValue(ROWS[3].inflatedTarget)}</p>
+              <p><span className="font-sans font-bold text-slate-500 dark:text-slate-400">Step 3 (Real value of nominal $10k):</span> $10,000 ÷ 1.159274 = {formatSavingsValue(ROWS[3].purchasingPowerOf10k)} (-{ROWS[3].purchasingLossPct}%)</p>
+              <p><span className="font-sans font-bold text-slate-500 dark:text-slate-400">Step 4 (Fisher real return):</span> (1.05 ÷ 1.03) − 1 = 1.94% per year (approx. 2.00%)</p>
+              <p><span className="font-sans font-bold text-slate-500 dark:text-slate-400">Step 5 (Monthly deposit gap):</span> {formatSavingsValue(ROWS[3].monthlyDepositAdjusted)} − {formatSavingsValue(ROWS[3].monthlyDepositNominal)} = +{formatSavingsValue(ROWS[3].extraMonthlyNeeded)}/mo</p>
+            </div>
           </div>
         </section>
 
@@ -234,6 +288,55 @@ export default function SavingsGoalInflationView({
           </p>
         </section>
 
+        {/* Section 3b – Inflation Rate Sensitivity (2% to 6% over 5 Years) */}
+        <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+            Inflation Rate Sensitivity: 2% to 6% Over 5 Years
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
+            Even if your savings account stays fixed at 5% APY, a 1-percentage-point shift in inflation significantly changes your real return and required monthly contribution.
+          </p>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr className="border-b border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/40 text-slate-600 dark:text-slate-400 font-bold">
+                  <th className="p-3">Annual Inflation</th>
+                  <th className="p-3">Real Return (5% APY)</th>
+                  <th className="p-3">Real Value of $10k</th>
+                  <th className="p-3">5-Yr Adjusted Target</th>
+                  <th className="p-3">Adjusted Save/Mo</th>
+                  <th className="p-3">Extra vs. Nominal</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-800 font-mono text-slate-700 dark:text-slate-300">
+                {RATE_SENSITIVITY_ROWS.map((row) => (
+                  <tr
+                    key={row.rate}
+                    className={
+                      row.rate === INFLATION_RATE_PCT
+                        ? 'bg-orange-50/40 dark:bg-orange-950/20'
+                        : 'hover:bg-slate-50/40 dark:hover:bg-gray-800/20'
+                    }
+                  >
+                    <td className="p-3 font-sans font-semibold text-gray-900 dark:text-white">{row.rate}.00%</td>
+                    <td className={`p-3 font-bold ${row.realReturnPct >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
+                      {row.realReturnPct > 0 ? '+' : ''}{row.realReturnPct.toFixed(2)}%
+                    </td>
+                    <td className="p-3">{formatSavingsValue(row.realValue)} (-{row.lossPct}%)</td>
+                    <td className="p-3 font-bold text-gray-900 dark:text-white">{formatSavingsValue(row.inflatedTarget)}</td>
+                    <td className="p-3 font-bold text-[#f97316]">{formatSavingsValue(row.monthlyDepositAdjusted)}/mo</td>
+                    <td className="p-3 text-emerald-600 dark:text-emerald-400">+{formatSavingsValue(row.extraMonthlyNeeded)}/mo</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-slate-400 dark:text-slate-500 mt-4">
+            Notice that at 5% inflation and 5% APY, your real return is exactly 0.00%—meaning interest only preserves purchasing power rather than growing it.
+          </p>
+        </section>
+
         {/* Section 4 – Strategic takeaways */}
         <section className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 sm:p-8 shadow-sm">
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
@@ -264,24 +367,7 @@ export default function SavingsGoalInflationView({
             Frequently Asked Questions
           </h2>
           <div className="space-y-5 divide-y divide-gray-100 dark:divide-gray-800">
-            {[
-              {
-                q: 'Does the live Savings Goal Calculator adjust for inflation automatically?',
-                a: 'The main Savings Goal Calculator computes nominal future balances based on your chosen APY. To plan for inflation, you can either enter an inflation-adjusted target goal amount or enter a "real return" rate (your APY minus expected inflation).',
-              },
-              {
-                q: 'What is a reasonable long-term inflation assumption?',
-                a: 'Most central banks target an annual inflation rate of approximately 2% to 3%. Historical long-term averages in developed economies often range between 2.5% and 3.5%.',
-              },
-              {
-                q: 'Where can I calculate historical or projected inflation figures?',
-                a: 'You can use the HelloTools Inflation Calculator, which provides official BLS Consumer Price Index (CPI-U) data as well as custom future inflation projections.',
-              },
-              {
-                q: 'Are high-yield savings accounts enough to beat inflation?',
-                a: 'When central bank interest rates are high, high-yield savings accounts often offer rates that match or slightly exceed inflation. However, taxes on interest income can reduce your net return, making long-term goals beyond 5–10 years better suited for diversified investment accounts.',
-              },
-            ].map((faq, i) => (
+            {INFLATION_SCENARIO_FAQS.map((faq, i) => (
               <div key={i} className={i === 0 ? '' : 'pt-5'}>
                 <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-1.5">{faq.q}</h3>
                 <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">{faq.a}</p>
@@ -291,28 +377,55 @@ export default function SavingsGoalInflationView({
         </section>
 
         {/* Navigation links */}
-        <div className="flex flex-col sm:flex-row gap-4">
-          <Link
-            href={`${prefix}/tools/savings-goal-calculator`}
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-[#1a3c5e] dark:bg-blue-600 hover:bg-[#112942] dark:hover:bg-blue-700 px-4 py-2.5 rounded-lg transition-colors"
-          >
-            Open Savings Goal Calculator
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          <Link
-            href={`${prefix}/tools/savings-goal-calculator/scenarios`}
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1a3c5e] dark:text-blue-400 hover:text-[#f97316] dark:hover:text-[#f97316] px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors"
-          >
-            View All Savings Goal Scenarios
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          <Link
-            href={`/tools/inflation-calculator`}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-[#f97316] dark:hover:text-[#f97316] px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors"
-          >
-            Inflation Calculator
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+        <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 space-y-4">
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={`${prefix}/tools/savings-goal-calculator`}
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-[#1a3c5e] dark:bg-blue-600 hover:bg-[#112942] dark:hover:bg-blue-700 px-4 py-2.5 rounded-lg transition-colors"
+            >
+              Open Savings Goal Calculator
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href={`${prefix}/tools/savings-goal-calculator/scenarios`}
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1a3c5e] dark:text-blue-400 hover:text-[#f97316] dark:hover:text-[#f97316] px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors"
+            >
+              View All Savings Goal Scenarios
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href={`${prefix}/tools/inflation-calculator`}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-[#f97316] dark:hover:text-[#f97316] px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors"
+            >
+              Inflation Calculator
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="pt-3 border-t border-gray-100 dark:border-gray-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2">
+              Related Scenarios
+            </span>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
+              <Link
+                href={`${prefix}/tools/savings-goal-calculator/scenarios/how-much-to-save-each-month`}
+                className="text-[#f97316] hover:underline font-semibold"
+              >
+                How Much Should I Save Each Month?
+              </Link>
+              <Link
+                href={`${prefix}/tools/savings-goal-calculator/scenarios/how-long-to-reach-savings-goal`}
+                className="text-[#f97316] hover:underline font-semibold"
+              >
+                How Long Will It Take to Reach My Goal?
+              </Link>
+              <Link
+                href={`${prefix}/tools/inflation-calculator/scenarios/inflation-adjusted-savings-goal`}
+                className="text-[#f97316] hover:underline font-semibold"
+              >
+                Inflation-Adjusted $100k Savings Goal
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </div>
